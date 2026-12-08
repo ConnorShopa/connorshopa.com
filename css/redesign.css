@@ -2472,7 +2472,7 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
 }
 
 
-/* narrower cards: the phone sits above the words, both centred in the card; the tab list moves to the top left */
+/* narrower cards: the phone sits above the words, both centred in the card; the tab list sits centred on the left side */
 @media (min-width: 701px) { @container (max-width: 1000px) {
   #view-touchtunes.scrollView .pg.split { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content; row-gap: 3.4cqh; justify-items: center; align-items: start; align-content: start; padding: 14cqh 5cqw 0; }
   #view-touchtunes.scrollView .pg.split .pgMedia { order: -1; grid-row: 1; justify-self: center; align-self: end; }
@@ -2481,8 +2481,8 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
   .ttLine { white-space: normal; }
   .phoneBlank { height: min(44cqh, calc(62cqh - 150px)); }
   #view-touchtunes .pg.split .pgMedia img, #view-touchtunes .pg.split .pgMedia video { max-height: min(44cqh, calc(62cqh - 150px)); width: auto; }
-  /* the tab list: top left of the card, left-aligned, no divider line */
-  .ttTabs { left: 4cqw; right: auto; top: 14cqh; width: auto; align-items: flex-start; }
+  /* the tab list: centred vertically on the left side of the card, left-aligned, no divider line */
+  .ttTabs { left: 4cqw; right: auto; top: 50%; transform: translateY(-50%); width: auto; align-items: flex-start; }
   .ttTab { text-align: left; }
   .ttRule { display: none; }
   }
