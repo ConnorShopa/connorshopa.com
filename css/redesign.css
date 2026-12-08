@@ -2434,6 +2434,8 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
 .ttPill.purple { --pill: #8a43f0; --pill2: #6a2bd2; }
 .ttPill.blue { --pill: #4a8af7; --pill2: #2f67dc; }
 .ttPill.indigo { --pill: #3E3EE7; --pill2: #3232DC; }
+.ttPill.red { --pill: #e5484d; --pill2: #c22a31; }
+.ttPill.quote { font-size: 0.72em; }
 .ttPill.green { --pill: #3f9f6d; --pill2: #28784c; }
 .ttPill .ttPin { height: 0.72em; margin: 0; }
 .ttPill .ttUser { height: 0.9em; width: auto; margin: -0.1em -0.05em -0.1em -0.1em; }
