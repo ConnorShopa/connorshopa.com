@@ -49,10 +49,63 @@
     });
   }
 
+  // TouchTunes as a deck: the same card, but each page is a card of its own in a row that scrolls sideways (wheel, swipe, arrows, dots).
+  // The first card starts in the middle of the project view; the card in the middle is full size, the others sit back a little.
+  function wireDeck(sec) {
+    var body = sec.querySelector(".viewBody");
+    var pgs = Array.prototype.slice.call(body.querySelectorAll(".pg"));
+    sec.classList.add("ttDeck");
+    var track = document.createElement("div"); track.className = "deckTrack";
+    pgs.forEach(function (pg, i) {
+      pg.classList.add("deckCard"); pg.style.pointerEvents = "";
+      var bg = pg.querySelector("[data-bg]"); if (bg) pg.style.setProperty("--card-bg", bg.getAttribute("data-bg"));
+      var l = pg.querySelector(".ttLabel");
+      if (l) { var par = l.getAttribute("data-parent"); if (par) l.textContent = par + " · " + l.textContent.trim(); }
+      track.appendChild(pg);
+      pg.addEventListener("click", function () { if (cur !== i) goTo(i); });
+    });
+    body.appendChild(track);
+    var dots = document.createElement("div"); dots.className = "deckDots";
+    var dotEls = pgs.map(function (pg, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "deckDot";
+      var l = pg.querySelector(".ttLabel"); b.setAttribute("aria-label", l ? l.textContent.trim() : "Page " + (i + 1));
+      b.addEventListener("click", function () { goTo(i); }); dots.appendChild(b); return b;
+    });
+    sec.appendChild(dots);
+    var cur = 0, raf = 0, lock = 0;
+    function centreOf(i) { var c = pgs[i]; return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; }
+    function mark() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      pgs.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      cur = best;
+      pgs.forEach(function (c, i) { c.classList.toggle("isActive", i === best); });
+      dotEls.forEach(function (b, i) { b.classList.toggle("on", i === best); });
+    }
+    function goTo(i) {
+      i = Math.max(0, Math.min(pgs.length - 1, i));
+      track.scrollTo({ left: centreOf(i), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    track.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener("resize", function () { track.scrollLeft = centreOf(cur); mark(); });
+    mark();
+    sec.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes scroll the row themselves
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 12 || Date.now() < lock) return;
+      lock = Date.now() + 450; goTo(cur + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+    document.addEventListener("keydown", function (e) {
+      if (sec.hidden || sec.style.visibility === "hidden") return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); goTo(cur + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); goTo(cur - 1); }
+    });
+  }
+
   // "step" views (TouchTunes): the pages sit on top of each other and scroll / swipe / arrow keys / the tabs step between them.
   // Only the words animate (the next ones rise in); the phone and the tabs stay where they are. The coloured pills bounce in.
   // The tabs are made from each page's label (.ttLabel), so a new page gets its tab by being added to the project.
   function wireSteps(sec) {
+    if (sec.id === "view-touchtunes") return wireDeck(sec);
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var d = reduce ? 0 : 1;
     var pgs = Array.prototype.slice.call(sec.querySelectorAll(".viewBody .pg"));
@@ -72,7 +125,7 @@
     });
     var parts = function (pg) {
       var txt = Array.prototype.slice.call(pg.querySelectorAll(".ttTxt"));
-      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot")); // case-study pictures come and go with their page, like the words
+      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone")); // case-study pictures come and go with their page, like the words
       // a page that isn't a TouchTunes sentence (Nanni): its blocks of text and its pictures are what move
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
@@ -137,6 +190,7 @@
     });
     // pages can set the card's colour (<p class="ttLabel" data-bg="#1c3b8d">): the Hyper Pass pages take on the blue of their case study, and the card eases back to its own colour on the other pages
     var baseBg = sec.style.getPropertyValue("--view-bg");
+    sec.classList.toggle("onShot", !!pgs[0].querySelector(".hpShot, .ttPhone")); // page 1 may carry its own pictures
     function pageBg(n) { var e = pgs[n].querySelector("[data-bg]"); sec.style.setProperty("--view-bg", e ? e.getAttribute("data-bg") : baseBg); }
     sizeNav(); markTab(false);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeNav(); markTab(false); });
@@ -154,7 +208,7 @@
       gsap.fromTo(inn.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 * d, ease: "back.out(0.6)", stagger: 0.12 * d, delay: 0.5 * d,
         onComplete: function () { busy = false; } });
       cur = n;
-      sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot"));
+      sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot, .ttPhone"));
       pageBg(n); // the blank phone steps aside on pages that have their own picture
       markTab(true);
       cueState();

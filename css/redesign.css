@@ -2795,3 +2795,107 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 
 /* the "Scroll to see more" cue in TouchTunes is switched off for now (js/views.js still builds it; delete this rule to bring it back) */
 .ttScroll { display: none !important; }
+
+
+/* =====================================================================================================
+   TouchTunes as a deck (wireDeck in js/views.js): the same card, with every page a card of its own in a row that scrolls
+   sideways. The first card starts in the middle; the centred card is full size, the others sit back. No tab list.
+   ===================================================================================================== */
+#view-touchtunes.ttDeck {
+  --deck-w: min(76cqw, 1100px);
+  --deck-top: max(118px, 17cqh);
+  --deck-bot: max(64px, 9cqh);
+  --deck-pad: clamp(24px, 3.4cqw, 56px);
+  --deck-inner: calc(100cqh - var(--deck-top) - var(--deck-bot) - 2 * var(--deck-pad));
+}
+#view-touchtunes.ttDeck .ttTabs, #view-touchtunes.ttDeck .ttRule, #view-touchtunes.ttDeck .ttNavWrap, #view-touchtunes.ttDeck .ttScroll { display: none !important; }
+#view-touchtunes.ttDeck .deckTrack {
+  position: absolute; inset: 0; display: flex; align-items: stretch; gap: clamp(16px, 2.4cqw, 36px);
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  padding: var(--deck-top) calc(50% - var(--deck-w) / 2) var(--deck-bot);
+}
+#view-touchtunes.ttDeck .deckTrack::-webkit-scrollbar { display: none; }
+#view-touchtunes.ttDeck .deckTrack::after { content: ""; flex: 0 0 1px; margin-left: -1px; }
+#view-touchtunes.ttDeck .pg.split.deckCard {
+  position: relative; inset: auto; flex: 0 0 var(--deck-w); width: var(--deck-w); height: auto; min-height: 0; margin: 0; box-sizing: border-box;
+  padding: var(--deck-pad); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 2.4cqw; row-gap: 0;
+  align-items: center; align-content: center; justify-items: start; scroll-snap-align: center; overflow: hidden; cursor: pointer;
+  border-radius: 32px; background: var(--card-bg, rgba(255, 255, 255, 0.07)); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.5);
+  opacity: 0.5; transform: scale(0.92); transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#view-touchtunes.ttDeck .pg.split.deckCard.isActive { opacity: 1; transform: none; cursor: default; }
+#view-touchtunes.ttDeck .deckCard .eyebrow.ttLabel {
+  display: block; visibility: visible; position: absolute; left: var(--deck-pad); top: calc(var(--deck-pad) * 0.55); height: auto; margin: 0; padding: 0;
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);
+}
+#view-touchtunes.ttDeck .pg.split.deckCard .pgText { position: static; grid-row: auto; order: 0; align-self: center; justify-self: stretch; width: auto; min-height: 0; padding: 0; align-items: flex-start; text-align: left; }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia { grid-row: auto; order: 0; align-self: center; justify-self: end; }
+#view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(15px, 2cqw, 30px); line-height: 1.8; }
+#view-touchtunes.ttDeck .deckCard .ttLine { white-space: normal; }
+#view-touchtunes.ttDeck .deckCard .ttTxt { white-space: normal; display: inline; }
+#view-touchtunes.ttDeck .deckCard .ttPill { max-width: 100%; text-align: left; }
+#view-touchtunes.ttDeck .deckCard .phoneBlank { height: min(var(--deck-inner), 62cqh); }
+#view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo .phoneBlank { height: min(var(--deck-inner), 62cqh); }
+#view-touchtunes.ttDeck .deckCard:has(.hpShot, .ttPhone) .phoneBlank:not(.ttPhone) { display: none; }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .hpShot { max-width: calc(var(--deck-w) * 0.46); max-height: var(--deck-inner); }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia img, #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia video { max-height: var(--deck-inner); }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .phoneBlank.ttPhone img { max-height: none; }
+.deckDots { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: none; gap: 9px; z-index: 3; }
+#view-touchtunes.ttDeck .deckDots { display: flex; }
+.deckDot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: background 0.25s ease, transform 0.25s ease; }
+.deckDot.on { background: #fff; transform: scale(1.3); }
+@media (max-width: 700px) {
+  #view-touchtunes.ttDeck { --deck-w: 86cqw; --deck-top: 76px; --deck-bot: 54px; --deck-pad: 22px; }
+  #view-touchtunes.ttDeck .pg.split.deckCard { grid-template-columns: minmax(0, 1fr); row-gap: 18px; align-content: start; justify-items: center; overflow-y: auto; }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia { order: -1; justify-self: center; }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgText { text-align: center; align-items: center; }
+  #view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(15px, 4.6cqw, 22px); }
+  #view-touchtunes.ttDeck .deckCard .phoneBlank, #view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo .phoneBlank { height: min(34cqh, 300px); }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .hpShot { max-width: 70cqw; max-height: 34cqh; }
+}
+@container (max-width: 1000px) {
+  #view-touchtunes.ttDeck { --deck-w: min(84cqw, 760px); }
+  #view-touchtunes.ttDeck .pg.split.deckCard { grid-template-columns: minmax(0, 1fr); row-gap: 3cqh; align-content: center; justify-items: center; }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia { order: -1; justify-self: center; }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgText { text-align: center; align-items: center; justify-self: stretch; }
+  #view-touchtunes.ttDeck .deckCard .phoneBlank, #view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo .phoneBlank { height: min(31cqh, 320px); }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .hpShot { max-width: calc(var(--deck-w) * 0.8); max-height: 31cqh; }
+  #view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(14px, 2.4cqw, 22px); line-height: 1.7; }
+}
+
+/* smaller deck cards, like a row of "latest work" tiles: a fixed-size card in the middle with the next ones peeking in at the sides */
+#view-touchtunes.ttDeck {
+  --deck-w: min(54cqw, 700px);
+  --deck-h: min(60cqh, 430px);
+  --deck-pad: clamp(18px, 2.2cqw, 32px);
+  --deck-inner: calc(var(--deck-h) - 2 * var(--deck-pad));
+}
+#view-touchtunes.ttDeck .deckTrack { align-items: center; padding: 84px calc(50% - var(--deck-w) / 2) 44px; gap: clamp(14px, 2cqw, 28px); }
+#view-touchtunes.ttDeck .pg.split.deckCard { height: var(--deck-h); border-radius: 26px; transform: scale(0.94); }
+#view-touchtunes.ttDeck .pg.split.deckCard.isActive { transform: none; }
+#view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(12px, 1.45cqw, 20px); line-height: 1.75; }
+#view-touchtunes.ttDeck .deckCard .eyebrow.ttLabel { font-size: 10px; top: calc(var(--deck-pad) * 0.6); }
+#view-touchtunes.ttDeck .deckCard .phoneBlank, #view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo .phoneBlank { height: calc(var(--deck-inner) - 8px); }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .hpShot { max-width: calc(var(--deck-w) * 0.5); max-height: var(--deck-inner); }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia img, #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia video { max-height: var(--deck-inner); }
+#view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .phoneBlank.ttPhone img { max-height: none; }
+#view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo { gap: 1cqw; }
+@container (max-width: 1000px) {
+  #view-touchtunes.ttDeck { --deck-w: min(66cqw, 520px); --deck-h: min(58cqh, 500px); }
+  #view-touchtunes.ttDeck .deckCard .phoneBlank, #view-touchtunes.ttDeck .deckCard .pgMedia.ttDuo .phoneBlank { height: min(25cqh, 230px); }
+  #view-touchtunes.ttDeck .pg.split.deckCard .pgMedia .hpShot { max-width: calc(var(--deck-w) * 0.8); max-height: 25cqh; }
+  #view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(12px, 1.9cqw, 17px); }
+}
+@media (max-width: 700px) {
+  #view-touchtunes.ttDeck { --deck-w: 78cqw; --deck-h: min(70cqh, 520px); --deck-pad: 18px; }
+  #view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(13px, 4cqw, 18px); }
+}
+#view-touchtunes.ttDeck .pg.split.deckCard .ttHead { font-size: clamp(12px, 1.45cqw, 20px); line-height: 1.7; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.hpShot, .ttDuo) .ttHead { font-size: clamp(11px, 1.3cqw, 18px); line-height: 1.6; }
+@container (max-width: 1000px) {
+  #view-touchtunes.ttDeck .pg.split.deckCard .ttHead, #view-touchtunes.ttDeck .pg.split.deckCard:has(.hpShot, .ttDuo) .ttHead { font-size: clamp(12px, 1.9cqw, 17px); }
+}
+@media (max-width: 700px) {
+  #view-touchtunes.ttDeck .pg.split.deckCard .ttHead, #view-touchtunes.ttDeck .pg.split.deckCard:has(.hpShot, .ttDuo) .ttHead { font-size: clamp(13px, 4cqw, 18px); }
+}
