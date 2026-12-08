@@ -196,12 +196,12 @@
 ["assets/homeAssets/drawl_wordmark_sketchy.svg", "assets/projectAssets/habbotAssets/grass.jpg"].forEach(function (u) { var im = new Image(); im.src = u; if (im.decode) im.decode().catch(function () {}); });
 function startOut(l, k, from) {
                 l._phase = "out";
-                var dir = l._target === "norm" ? -1 : 1; // the original wordmark always drops in from the top; the app wordmarks rise in from below
+                var dir = -1; // letters roll downward: the old one drops out the bottom and the new one drops in from the top
                 var out = l.animate([from, { transform: "translateY(" + (-dir * 55) + "%) scale(.7)", opacity: 0 }], { duration: 120 * k, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" });
                 l._cur = out;
                 out.onfinish = function () {
                     l.dataset.skin = l._target; // the latest target, even if it changed while this letter was rolling out
-                    var d2 = l._target === "norm" ? -1 : 1;
+                    var d2 = -1;
                     out.cancel();
                     l._phase = "in";
                     var inn = l.animate([{ transform: "translateY(" + (d2 * 55) + "%) scale(.7)", opacity: 0 }, { transform: "translateY(0) scale(1)", opacity: 1 }], { duration: 210 * k, easing: "cubic-bezier(.16, 1, .3, 1)" });
