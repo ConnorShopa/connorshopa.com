@@ -2399,13 +2399,19 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
 .ttTab.inGroup { color: rgba(250, 250, 250, 0.85); }
 @media (prefers-reduced-motion: reduce) { .ttSubTab.open { animation: none; } }
 /* case-study pictures (Hyper Pass pages) sit where the phone does */
-#view-touchtunes.onShot .phoneBlank { opacity: 0; }
+#view-touchtunes.onShot .phoneBlank:not(.ttPhone) { opacity: 0; }
+/* a phone frame with a real screen in it */
+.phoneBlank.ttPhone { overflow: hidden; }
+#view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone { border-radius: 9% / 4.2%; background: #0a0d12; border-color: rgba(255, 255, 255, 0.1); } /* a real phone's corners, and the screens' own dark gradient fills the frame */
+#view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; } /* fills its frame whatever the layout */
+#view-touchtunes .pg.split .pgMedia.ttDuo { gap: 1.8cqw; }
+#view-touchtunes .pg.split .pgMedia.ttDuo .phoneBlank { height: 54cqh; }
 .phoneBlank { transition: opacity 0.35s ease; }
 /* the Hyper Pass pages have more words and a wide picture: the lines wrap inside their column instead of running under it */
-#view-touchtunes .pg.split:has(.hpShot) .ttHead { font-size: clamp(14px, 2.05cqw, 32px); line-height: 1.9; }
-#view-touchtunes .pg.split:has(.hpShot) .ttLine { white-space: normal; }
-#view-touchtunes .pg.split:has(.hpShot) .ttTxt { white-space: normal; display: inline; }
-#view-touchtunes .pg.split:has(.hpShot) .ttPill { max-width: 100%; text-align: left; }
+#view-touchtunes .pg.split:has(.hpShot, .ttDuo) .ttHead { font-size: clamp(14px, 2.05cqw, 32px); line-height: 1.9; }
+#view-touchtunes .pg.split:has(.hpShot, .ttDuo) .ttLine { white-space: normal; }
+#view-touchtunes .pg.split:has(.hpShot, .ttDuo) .ttTxt { white-space: normal; display: inline; }
+#view-touchtunes .pg.split:has(.hpShot, .ttDuo) .ttPill { max-width: 100%; text-align: left; }
 #view-touchtunes .pg.split .pgMedia .hpShot { display: block; width: auto; height: auto; max-width: 36cqw; max-height: 66cqh; object-fit: contain;
   /* no frame: the picture's own blue is the card's colour on these pages, and its edges melt into it */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
@@ -2506,6 +2512,7 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
   .ttTabs { left: 4cqw; right: auto; top: 50%; transform: translateY(-50%); width: auto; align-items: flex-start; }
   .ttTab { text-align: left; }
   .ttRule { display: none; }
+  #view-touchtunes .pg.split .pgMedia.ttDuo .phoneBlank { height: min(44cqh, calc(62cqh - 150px)); }
   }
 }
 
