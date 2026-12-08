@@ -5,6 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happlycations</title>
+    <link rel="icon" type="image/svg+xml" href="assets/homeAssets/happlycations_favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/happlycations-favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/happlycations-touch-icon.png" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&display=swap" />
     <link rel="stylesheet" href="css/happlycations.css?v=256" />
 </head>
@@ -307,9 +310,9 @@ function startOut(l, k, from) {
             function rowLeft() { page.removeAttribute("data-hover"); setSkin("norm"); }
             landRow.addEventListener("mouseleave", rowLeft);
             landRow.addEventListener("focusout", function (e) { if (!e.relatedTarget || !landRow.contains(e.relatedTarget)) rowLeft(); });
-            // an app's icon goes straight to the app (no nested page): Sheep to the App Store. Drawl and Habbot aren't out yet, so they
-            // have no link (add theirs to STORE when they are)
-            var STORE = { sheep: "https://apps.apple.com/us/app/sheep-counting-words/id6832144088" };
+            // an app's icon goes straight to the app (no nested page): Sheep to the App Store. Drawl isn't out yet, so it has no link
+            // (add its link to STORE when it is)
+            var STORE = { sheep: "https://apps.apple.com/us/app/sheep-counting-words/id6832144088", habbot: "https://testflight.apple.com/join/Z8aRyzPf" };
             document.querySelectorAll(".landApp").forEach(function (b) {
                 if (!STORE[b.dataset.app]) b.style.cursor = "default";
                 b.addEventListener("click", function () {
