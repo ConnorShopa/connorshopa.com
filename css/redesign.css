@@ -2871,7 +2871,7 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
   --deck-pad: clamp(18px, 2.2cqw, 32px);
   --deck-inner: calc(var(--deck-h) - 2 * var(--deck-pad));
 }
-#view-touchtunes.ttDeck .deckTrack { align-items: center; padding: 84px calc(50% - var(--deck-w) / 2) 44px; gap: clamp(14px, 2cqw, 28px); }
+#view-touchtunes.ttDeck .deckTrack { align-items: center; padding: var(--deck-top) calc(50% - var(--deck-w) / 2) 44px; gap: clamp(14px, 2cqw, 28px); }
 #view-touchtunes.ttDeck .pg.split.deckCard { height: var(--deck-h); border-radius: 26px; transform: scale(0.94); }
 #view-touchtunes.ttDeck .pg.split.deckCard.isActive { transform: none; }
 #view-touchtunes.ttDeck .deckCard .ttHead { font-size: clamp(12px, 1.45cqw, 20px); line-height: 1.75; }
@@ -3106,3 +3106,19 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 #view-touchtunes .giftSec figcaption.phCap { font-weight: 600; font-size: clamp(12px, 1.15cqw, 16px); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.66); text-align: center; }
 #view-touchtunes .giftSec .phoneBlank.ttPhone { height: var(--ph) !important; width: calc(var(--ph) * 0.4618) !important; flex: none; }
 #view-touchtunes .giftSec .dedFlow { height: calc(var(--ph) * 0.896) !important; width: calc(var(--ph) * 0.8) !important; flex: none; }
+
+/* the Intro sentence, centred above the project cards */
+.deckIntro { display: none; }
+#view-touchtunes.ttDeck { --deck-top: max(250px, 28.5cqh); }
+#view-touchtunes.ttDeck .deckIntro { display: block; position: absolute; left: 50%; top: max(104px, 13cqh); transform: translateX(-50%); width: var(--deck-w); text-align: center; z-index: 2; pointer-events: none; }
+#view-touchtunes .deckIntro .ttHead { font-size: clamp(14px, 1.45cqw, 22px); font-weight: 500; line-height: 1.9; letter-spacing: -0.015em; color: #FAFAFA; text-align: center; margin: 0; text-wrap: balance; }
+#view-touchtunes .deckIntro .ttLine { display: inline; white-space: normal; opacity: 1; transform: none; }
+#view-touchtunes .deckIntro .ttLine::after { content: " "; }
+#view-touchtunes .deckIntro .ttLine:last-child::after { content: ""; }
+
+/* "Selected work": a left-aligned title above the cards, lined up with the centre card's left edge */
+.deckSel { display: none; }
+#view-touchtunes.ttDeck .deckSel { display: block; position: absolute; left: calc(50% - var(--deck-w) / 2); top: calc(var(--deck-top) - 22px); z-index: 2; font-size: 12pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: #FAFAFA; text-align: left; pointer-events: none; }
+/* the dots follow the cards down */
+#view-touchtunes.ttDeck .deckDots { top: calc(var(--deck-top) + (100% - var(--deck-top) - 44px) / 2 + var(--deck-h, 400px) / 2 + 26px); }
+#view-touchtunes .deckIntro .ttHead { font-size: 16pt; }

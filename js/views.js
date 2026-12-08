@@ -56,6 +56,9 @@
     var body = sec.querySelector(".viewBody");
     var all = Array.prototype.slice.call(body.querySelectorAll(".pg"));
     var SKIP_INTRO = true; // the Intro card is left out for now: set to false to bring it back
+    // the Intro card is gone, but its sentence stays above the project cards, centred
+    var introHead = all[0] && all[0].querySelector(".ttHead");
+    if (introHead && !sec.querySelector(".deckIntro")) { var intro = document.createElement("div"); intro.className = "deckIntro"; intro.setAttribute("data-fixed-size", ""); intro.appendChild(introHead.cloneNode(true)); sec.appendChild(intro); var selT = document.createElement("div"); selT.className = "deckSel"; selT.setAttribute("data-fixed-size", ""); selT.textContent = "Selected work"; sec.appendChild(selT); }
     if (SKIP_INTRO && all.length > 1) { all[0].parentNode.removeChild(all[0]); all.shift(); }
     var ONLY_MAIN = ["Onboarding", "Hyper Pass", "Gifts & Dedications"]; // only these cards (and their own pages) are shown for now: set to [] to bring the other cards back
     if (ONLY_MAIN.length) all = all.filter(function (pg) {
@@ -111,6 +114,18 @@
     }
 
     var mainRow = makeRow(mainPgs, false);
+    // "Selected work" sits exactly 16px above the cards, whatever size the view is
+    var selEl = sec.querySelector(".deckSel");
+    function placeSel() {
+      if (!selEl || !mainRow.pgs.length) return;
+      var card = mainRow.pgs[0], tr = mainRow.track;
+      if (!card.offsetHeight) return;
+      selEl.style.top = Math.round(tr.offsetTop + card.offsetTop - 16 - selEl.offsetHeight) + "px";
+    }
+    placeSel(); requestAnimationFrame(placeSel); setTimeout(placeSel, 400); setTimeout(placeSel, 1500);
+    window.addEventListener("resize", placeSel);
+    if (window.ResizeObserver) { var selRO = new ResizeObserver(placeSel); selRO.observe(sec); selRO.observe(mainRow.pgs[0]); }
+    document.fonts && document.fonts.ready && document.fonts.ready.then(placeSel);
     var subRows = {};
     var back = document.createElement("button"); back.type = "button"; back.className = "deckBack"; sec.appendChild(back);
     // in a deep view the logo makes way for a back arrow (same cursor bubble as the close button)
