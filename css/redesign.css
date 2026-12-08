@@ -2391,6 +2391,27 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
 .ttTxt { display: inline-block; white-space: pre; }
 .ttPill { transform-origin: 50% 55%; }
 
+/* sub menu: a parent tab (Hyper Pass) opens its sub pages underneath it, indented and a little smaller, while that group is showing */
+.ttSubTab { display: none; height: calc(var(--tt-row) * 0.9); margin-left: 1.1cqw; font-size: 14px; }
+.ttSubTab.open, .ttTabs.measuring .ttSubTab { display: flex; }
+.ttSubTab.open { animation: ttSubIn .3s ease both; }
+@keyframes ttSubIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.ttTab.inGroup { color: rgba(250, 250, 250, 0.85); }
+@media (prefers-reduced-motion: reduce) { .ttSubTab.open { animation: none; } }
+/* case-study pictures (Hyper Pass pages) sit where the phone does */
+#view-touchtunes.onShot .phoneBlank { opacity: 0; }
+.phoneBlank { transition: opacity 0.35s ease; }
+/* the Hyper Pass pages have more words and a wide picture: the lines wrap inside their column instead of running under it */
+#view-touchtunes .pg.split:has(.hpShot) .ttHead { font-size: clamp(14px, 2.05cqw, 32px); line-height: 1.9; }
+#view-touchtunes .pg.split:has(.hpShot) .ttLine { white-space: normal; }
+#view-touchtunes .pg.split:has(.hpShot) .ttTxt { white-space: normal; display: inline; }
+#view-touchtunes .pg.split:has(.hpShot) .ttPill { max-width: 100%; text-align: left; }
+#view-touchtunes .pg.split .pgMedia .hpShot { display: block; width: auto; height: auto; max-width: 36cqw; max-height: 66cqh; object-fit: contain;
+  /* no frame: the picture's own blue is the card's colour on these pages, and its edges melt into it */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+#view-touchtunes { transition: background-color 0.6s ease; }
+
 /* the sentence: each line on its own row, tall enough for the pills */
 #view-touchtunes .pg.split .ttHead { font-size: clamp(16px, 2.55cqw, 38px); font-weight: 500; line-height: 2.05; letter-spacing: -0.015em; color: #FAFAFA; }
 .ttLine { display: block; white-space: nowrap; }

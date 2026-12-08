@@ -72,6 +72,7 @@
     });
     var parts = function (pg) {
       var txt = Array.prototype.slice.call(pg.querySelectorAll(".ttTxt"));
+      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot")); // case-study pictures come and go with their page, like the words
       // a page that isn't a TouchTunes sentence (Nanni): its blocks of text and its pictures are what move
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
@@ -80,16 +81,19 @@
           else txt.push(c);
         });
       }
-      return { txt: txt, pills: Array.prototype.slice.call(pg.querySelectorAll(".ttPill")) };
+      return { txt: txt.concat(shots), pills: Array.prototype.slice.call(pg.querySelectorAll(".ttPill")) };
     };
 
     // tabs, in the first page's text column, over the (invisible) labels that keep every page's sentence at the same height
     var labels = pgs.map(function (pg) { var l = pg.querySelector(".ttLabel"); return l ? l.textContent.trim() : ""; });
+    // a page can belong to a parent tab (<p class="ttLabel" data-parent="Hyper Pass">): its tab is a sub item, shown under the parent while that group is open
+    var parents = pgs.map(function (pg) { var l = pg.querySelector(".ttLabel"); return l ? (l.getAttribute("data-parent") || "") : ""; });
+    sec.style.setProperty("--tt-n", parents.filter(function (p) { return !p; }).length);
     var tabs = null, btns = [];
     if (!sec.classList.contains("noTabs") && labels.some(Boolean) && pgs[0].querySelector(".pgText")) {
       tabs = document.createElement("div"); tabs.className = "ttTabs"; tabs.setAttribute("role", "tablist");
       labels.forEach(function (name, i) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "ttTab"; b.textContent = name || "Page " + (i + 1);
+        var b = document.createElement("button"); b.type = "button"; b.className = "ttTab" + (parents[i] ? " ttSubTab" : ""); b.textContent = name || "Page " + (i + 1);
         b.setAttribute("role", "tab"); b.addEventListener("click", function () { goTo(i); });
         btns.push(b); tabs.appendChild(b);
       });
@@ -104,11 +108,18 @@
     // the nav column is as wide as its longest label (so a long label never runs into the line beside it), and at least its share of the card
     function sizeNav() {
       var w = 0;
+      if (tabs) tabs.classList.add("measuring"); // every sub item counts towards the width, open or not
       btns.forEach(function (b) { w = Math.max(w, b.offsetWidth); });
+      if (tabs) tabs.classList.remove("measuring");
       if (w) sec.style.setProperty("--tt-nav-px", Math.ceil(w) + "px");
     }
     function markTab(animate) {
-      btns.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false"); });
+      var group = parents[cur] || labels[cur]; // the open group: the current page's parent, or the page itself
+      btns.forEach(function (b, i) {
+        b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false");
+        if (parents[i]) b.classList.toggle("open", parents[i] === group);
+        else b.classList.toggle("inGroup", i !== cur && labels[i] === parents[cur]); // the parent stays lit while one of its sub pages is showing
+      });
     }
 
     // the scroll cue at the bottom centre: a mouse with a wheel that rolls; it goes away on the last page
@@ -124,6 +135,9 @@
       pg.style.pointerEvents = "none"; // the tabs set their own pointer-events
       if (i) { var p = parts(pg); gsap.set(p.txt, { autoAlpha: 0, y: 36 }); gsap.set(p.pills, { scale: 0.8, autoAlpha: 0 }); }
     });
+    // pages can set the card's colour (<p class="ttLabel" data-bg="#1c3b8d">): the Hyper Pass pages take on the blue of their case study, and the card eases back to its own colour on the other pages
+    var baseBg = sec.style.getPropertyValue("--view-bg");
+    function pageBg(n) { var e = pgs[n].querySelector("[data-bg]"); sec.style.setProperty("--view-bg", e ? e.getAttribute("data-bg") : baseBg); }
     sizeNav(); markTab(false);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeNav(); markTab(false); });
     window.addEventListener("resize", function () { sizeNav(); markTab(false); });
@@ -140,6 +154,8 @@
       gsap.fromTo(inn.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 * d, ease: "back.out(0.6)", stagger: 0.12 * d, delay: 0.5 * d,
         onComplete: function () { busy = false; } });
       cur = n;
+      sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot"));
+      pageBg(n); // the blank phone steps aside on pages that have their own picture
       markTab(true);
       cueState();
     }
