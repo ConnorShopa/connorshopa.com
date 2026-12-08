@@ -2402,7 +2402,7 @@ html:has(.viewHead.floating:hover, .viewClose.floating:hover, .projNav:hover) #m
 #view-touchtunes.onShot .phoneBlank:not(.ttPhone) { opacity: 0; }
 /* a phone frame with a real screen in it */
 .phoneBlank.ttPhone { overflow: hidden; }
-#view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone { border-radius: 9% / 4.2%; background: #0a0d12; border-color: rgba(255, 255, 255, 0.1); } /* a real phone's corners, and the screens' own dark gradient fills the frame */
+#view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone { border-radius: 6.6% / 3.05%; background: transparent; border: 0; filter: drop-shadow(0 2.2cqh 2.6cqh rgba(0, 0, 0, 0.55)) drop-shadow(0 0.4cqh 0.8cqh rgba(0, 0, 0, 0.45)); } /* a real phone's corners, and the screens' own dark gradient fills the frame */
 #view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; } /* fills its frame whatever the layout */
 #view-touchtunes .pg.split .pgMedia.ttDuo { gap: 1.8cqw; }
 #view-touchtunes .pg.split .pgMedia.ttDuo .phoneBlank { height: 54cqh; }
