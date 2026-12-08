@@ -57,6 +57,13 @@
     var all = Array.prototype.slice.call(body.querySelectorAll(".pg"));
     var SKIP_INTRO = true; // the Intro card is left out for now: set to false to bring it back
     if (SKIP_INTRO && all.length > 1) { all[0].parentNode.removeChild(all[0]); all.shift(); }
+    var ONLY_MAIN = ["Onboarding", "Hyper Pass", "Gifts & Dedications"]; // only these cards (and their own pages) are shown for now: set to [] to bring the other cards back
+    if (ONLY_MAIN.length) all = all.filter(function (pg) {
+      var l = pg.querySelector(".ttLabel"), nm = l ? l.textContent.trim() : "", par = l ? (l.getAttribute("data-parent") || "") : "";
+      var keep = ONLY_MAIN.indexOf(nm) > -1 || ONLY_MAIN.indexOf(par) > -1;
+      if (!keep && pg.parentNode) pg.parentNode.removeChild(pg);
+      return keep;
+    });
     sec.classList.add("ttDeck");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function labelEl(pg) { return pg.querySelector(".ttLabel"); }
@@ -72,6 +79,7 @@
       pgs.forEach(function (pg, i) {
         pg.classList.add("deckCard"); pg.style.pointerEvents = "";
         var bg = pg.querySelector("[data-bg]"); if (bg) { pg.style.setProperty("--card-bg", bg.getAttribute("data-bg")); pg.classList.add("hasBg"); }
+        var nm = labelOf(pg); if (nm) { var nameEl = document.createElement("span"); nameEl.className = "deckName"; var ttl = document.createElement("span"); ttl.className = "deckTitle"; ttl.textContent = nm; nameEl.appendChild(ttl); var sb = labelEl(pg).getAttribute("data-sub"); if (sb) { var sub = document.createElement("span"); sub.className = "deckSub"; sub.textContent = sb; nameEl.appendChild(sub); } pg.appendChild(nameEl); } // the card's name, bottom left
         track.appendChild(pg);
         pg.addEventListener("click", function () { if (row.cur !== i) row.goTo(i); else if (pg._open) pg._open(); });
       });
@@ -112,11 +120,17 @@
       if (!parentCard) return;
       parentCard.classList.add("hasSub");
       var go = parentCard._open = function () { openSub(name); };
-      var ob = document.createElement("button"); ob.type = "button"; ob.className = "deckOpen"; ob.innerHTML = "Open <span aria-hidden=\"true\">&rsaquo;</span>";
+      var ob = document.createElement("button"); ob.type = "button"; ob.className = "deckOpen"; ob.innerHTML = "See more <span aria-hidden=\"true\">&rsaquo;</span>";
       ob.addEventListener("click", function (e) { e.stopPropagation(); if (parentCard.classList.contains("isActive")) go(); else mainRow.goTo(mainPgs.indexOf(parentCard)); });
       parentCard.appendChild(ob);
     });
     active = mainRow;
+    if (window.giftHero) window.giftHero.init(body); // the Gifting Credits card plays the send-a-gift animation
+    if (window.onbHero) window.onbHero.init(body); // the Onboarding card plays its Lottie
+    if (window.giftRecv) window.giftRecv.init(body);
+    if (window.dedHero) window.dedHero.init(body);
+    if (window.dedFlow) window.dedFlow.init(body);
+    if (window.hpScreens) window.hpScreens.init(body); // the Hyper Pass card's hero is a live screen
 
     function swap(from, to, showBack, name) {
       [from.track, from.dots].forEach(function (e) { e.classList.add("off"); });
@@ -126,16 +140,37 @@
       active = to;
       requestAnimationFrame(function () { to.mark(true); });
     }
+    // a card with pages of its own (Hyper Pass) opens them as the original scrolling view: the words and pictures stay in place and come in one after another
+    var stepCtl = null, stepsOn = false, deckBg = "";
+    var stepCtls = {};
     function openSub(name) {
-      var sr = subRows[name]; if (!sr) return;
-      subOpen = name;
-      sr.track.scrollLeft = 0; sr.cur = -1;
-      swap(mainRow, sr, true, name);
+      var list = subGroups[name]; if (!list || !window.gsap) return;
+      deckBg = sec.style.getPropertyValue("--view-bg");
+      if (!stepCtls[name]) {
+        list.forEach(function (pg) {
+          pg.classList.remove("deckCard", "isActive", "hasBg"); pg.classList.add("is-on");
+          pg.style.removeProperty("--card-bg"); pg.style.pointerEvents = "";
+          var nm = pg.querySelector(".deckName"); if (nm && nm.parentNode) nm.parentNode.removeChild(nm);
+          body.appendChild(pg);
+        });
+        stepCtls[name] = wireSteps(sec, { group: name, pgs: list, enabled: function () { return stepsOn && subOpen === name; } });
+      }
+      stepCtl = stepCtls[name];
+      // each group of sub pages has its own tabs and pages: only the open group shows
+      Object.keys(subGroups).forEach(function (k) { subGroups[k].forEach(function (pg) { pg.style.display = k === name ? "" : "none"; }); });
+      sec.querySelectorAll(".ttTabs").forEach(function (t) { t.style.display = t._grp === name ? "" : "none"; });
+      subOpen = name; stepsOn = true;
+      ["giftHero", "giftRecv", "dedHero", "dedFlow"].forEach(function (k) { if (window[k]) window[k].init(sec); });
+      document.dispatchEvent(new CustomEvent("giftdeep:open"));   // restarts the paired phone animations from the top
+      sec.classList.remove("ttDeck"); sec.classList.add("ttStepsOn", "subOpen");
+      back.innerHTML = "<span aria-hidden=\"true\">&lsaquo;</span> " + name;
+      stepCtl.reset(true);
     }
     function closeSub() {
       if (!subOpen) return;
-      var sr = subRows[subOpen]; subOpen = null;
-      swap(sr, mainRow, false);
+      subOpen = null; stepsOn = false;
+      sec.classList.remove("ttStepsOn", "subOpen", "onShot"); sec.classList.add("ttDeck");
+      sec.style.setProperty("--view-bg", deckBg);
     }
     back.addEventListener("click", closeSub);
 
@@ -144,6 +179,7 @@
     });
     var lock = 0;
     sec.addEventListener("wheel", function (e) {
+      if (stepsOn) return; // the pages inside Hyper Pass listen for themselves
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes scroll the row themselves
       e.preventDefault();
       if (Math.abs(e.deltaY) < 12 || Date.now() < lock) return;
@@ -151,6 +187,7 @@
     }, { passive: false });
     document.addEventListener("keydown", function (e) {
       if (sec.hidden || sec.style.visibility === "hidden") return;
+      if (stepsOn && e.key !== "Escape") return;
       if (e.key === "Escape" && subOpen) { e.preventDefault(); e.stopPropagation(); closeSub(); }
       else if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); active.goTo(active.cur + 1); }
       else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); active.goTo(active.cur - 1); }
@@ -161,11 +198,12 @@
   // "step" views (TouchTunes): the pages sit on top of each other and scroll / swipe / arrow keys / the tabs step between them.
   // Only the words animate (the next ones rise in); the phone and the tabs stay where they are. The coloured pills bounce in.
   // The tabs are made from each page's label (.ttLabel), so a new page gets its tab by being added to the project.
-  function wireSteps(sec) {
-    if (sec.id === "view-touchtunes") return wireDeck(sec);
+  function wireSteps(sec, opts) {
+    if (sec.id === "view-touchtunes" && !opts) return wireDeck(sec);
+    var on = function () { return !opts || !opts.enabled || opts.enabled(); }; // the Hyper Pass pages share the TouchTunes view with the deck: they only listen while they are showing
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var d = reduce ? 0 : 1;
-    var pgs = Array.prototype.slice.call(sec.querySelectorAll(".viewBody .pg"));
+    var pgs = (opts && opts.pgs) || Array.prototype.slice.call(sec.querySelectorAll(".viewBody .pg"));
     var cur = 0, busy = false;
     sec.style.setProperty("--tt-n", pgs.length); // the nav list is this many rows tall; every page's text block is as tall, so the sentence sits level with the middle of the list
 
@@ -187,7 +225,7 @@
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
           if (c.classList.contains("ttLabel")) return;
-          if (c.classList.contains("pgText")) Array.prototype.forEach.call(c.children, function (k) { txt.push(k); });
+          if (c.classList.contains("pgText")) Array.prototype.forEach.call(c.children, function (k) { if (k.classList.contains("ttTabs") || k.classList.contains("ttRule")) return; txt.push(k); }); // the tab list and its rule stay put
           else txt.push(c);
         });
       }
@@ -201,7 +239,7 @@
     sec.style.setProperty("--tt-n", parents.filter(function (p) { return !p; }).length);
     var tabs = null, btns = [];
     if (!sec.classList.contains("noTabs") && labels.some(Boolean) && pgs[0].querySelector(".pgText")) {
-      tabs = document.createElement("div"); tabs.className = "ttTabs"; tabs.setAttribute("role", "tablist");
+      tabs = document.createElement("div"); tabs.className = "ttTabs"; tabs._grp = opts && opts.group; tabs.setAttribute("role", "tablist");
       labels.forEach(function (name, i) {
         var b = document.createElement("button"); b.type = "button"; b.className = "ttTab" + (parents[i] ? " ttSubTab" : ""); b.textContent = name || "Page " + (i + 1);
         b.setAttribute("role", "tab"); b.addEventListener("click", function () { goTo(i); });
@@ -271,9 +309,27 @@
       cueState();
     }
     var go = function (delta) { goTo(cur + delta); };
+    // back to the first page; with animate, its words, pictures and pills come in one after another
+    function reset(animate) {
+      cur = 0; busy = false; cueState();
+      pgs.forEach(function (pg, i) {
+        var p = parts(pg);
+        gsap.killTweensOf(p.txt); gsap.killTweensOf(p.pills);
+        gsap.set(p.txt, { autoAlpha: i ? 0 : 1, y: i ? 36 : 0 });
+        gsap.set(p.pills, { scale: i ? 0.8 : 1, autoAlpha: i ? 0 : 1 });
+      });
+      sec.classList.toggle("onShot", !!pgs[0].querySelector(".hpShot, .ttPhone"));
+      pageBg(0); sizeNav(); markTab(false);
+      if (animate && !reduce) {
+        var p0 = parts(pgs[0]);
+        gsap.fromTo(p0.txt, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.09, delay: 0.25 });
+        gsap.fromTo(p0.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(0.6)", stagger: 0.12, delay: 0.55 });
+      }
+    }
 
     var gone = function () { return sec.hidden || sec.style.visibility === "hidden"; };
     sec.addEventListener("wheel", function (e) {
+      if (!on()) return;
       e.preventDefault();
       if (Math.abs(e.deltaY) < 12) return;
       go(e.deltaY > 0 ? 1 : -1);
@@ -281,15 +337,16 @@
     var y0 = null;
     sec.addEventListener("touchstart", function (e) { y0 = e.touches[0] ? e.touches[0].clientY : null; }, { passive: true });
     sec.addEventListener("touchend", function (e) {
-      if (y0 === null || !e.changedTouches[0]) return;
+      if (y0 === null || !e.changedTouches[0] || !on()) return;
       var dy = e.changedTouches[0].clientY - y0; y0 = null;
       if (Math.abs(dy) > 50) go(dy < 0 ? 1 : -1);
     }, { passive: true });
     document.addEventListener("keydown", function (e) {
-      if (gone()) return;
+      if (gone() || !on()) return;
       if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") go(1);
       else if (e.key === "ArrowUp" || e.key === "PageUp") go(-1);
     });
+    return { reset: reset, go: go };
   }
 
   // put the decrypted pages into the view

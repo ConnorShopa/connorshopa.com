@@ -1,0 +1,172 @@
+@font-face { font-family: "Proxima Nova"; src: url("../fonts/ProximaNova/ProximaNova-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proxima Nova"; src: url("../fonts/ProximaNova/ProximaNova-Semibold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proxima Nova"; src: url("../fonts/ProximaNova/ProximaNova-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+/* The Hyper Pass song screen, rebuilt in HTML/CSS (js/hpscreen.js fills any [data-hpscreen] box with it).
+   Designed at 375 x 812; the box scales it to whatever height it is given (--hp-s is set by the script). */
+.hpScreenBox { position: relative; height: var(--hp-h, 812px); aspect-ratio: 375 / 812; flex: none; --hp-s: 1; }
+.hpScreen {
+  position: absolute; left: 0; top: 0; width: 375px; height: 812px; transform-origin: 0 0; transform: scale(var(--hp-s));
+  overflow: hidden; pointer-events: none; border-radius: 48px; color: #fff; user-select: none; -webkit-user-select: none;
+  font-family: "Proxima Nova", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(120% 55% at 50% 38%, rgba(30, 74, 24, 0.38), rgba(0, 0, 0, 0) 70%), linear-gradient(180deg, #0f290f 0%, #0d200e 40%, #131813 70%, #171717 100%);
+}
+.hpScreen * { box-sizing: border-box; }
+.hpScreen .abs { position: absolute; }
+.hpStatus { top: 16px; width: 40px; height: 13px; border-radius: 7px; background: rgba(255, 255, 255, 0.16); }
+.hpBack { left: 16px; top: 56px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.17); }
+.hpBack svg { width: 22px; height: 22px; }
+.hpBal { right: 16px; top: 56px; height: 48px; padding: 0 12px 0 16px; border-radius: 24px; display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.17); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.hpCoin { flex: none; display: block; width: 24px; height: 24px; }
+.hpArt { left: 115px; top: 172px; width: 145px; height: 145px; border-radius: 16px; object-fit: cover; box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.6); }
+.hpDots { left: 292px; top: 174px; width: 4px; display: grid; gap: 4px; }
+.hpDots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+.hpTitle { left: 0; right: 0; top: 324px; text-align: center; font-weight: 700; font-size: 22px; line-height: 28px; }
+.hpArtist { left: 0; right: 0; top: 352px; text-align: center; font-weight: 700; font-size: 11px; line-height: 15px; }
+.hpTime { left: 0; right: 0; top: 369px; text-align: center; font-size: 11.5px; line-height: 14px; color: #a2a8a0; }
+.hpFoot { left: 0; right: 0; top: 778px; text-align: center; font-size: 12px; line-height: 14px; color: #9a9f98; }
+
+.hpBtn { position: absolute; left: 16px; width: 343px; height: 72px; border-radius: 20px; display: flex; align-items: center; padding: 0 18px 0 16px; gap: 16px; }
+.hpBtn .ic { flex: none; width: 24px; height: 24px; display: grid; place-items: center; }
+.hpBtn .ic img { display: block; width: 24px; height: 24px; }
+.hpBtn .tx { transform: translateY(-1.5px); flex: 1; min-width: 0; display: grid; gap: 0; }
+.hpBtn .tt { font-weight: 700; font-size: 20px; line-height: 22px; letter-spacing: 0; }
+.hpBtn .st { font-weight: 600; font-size: 14px; line-height: 16px; }
+.hpBtn .pr { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.hpBtn .pr .hpCoin { width: 24px; height: 24px; }
+.hpBtn.fast { top: 577px; color: #14110a; background: linear-gradient(90deg, #f7931e 0%, #fbb40f 55%, #ffc800 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.hpBtn.fast .st { color: rgba(60, 38, 4, 0.8); }
+.hpBtn.queue { top: 661px; color: #0b0b0b; background: #fff; }
+.hpBtn.queue .tt { padding-left: 0; }
+
+
+/* Hyper Pass: a dark button with a glow, and a bright stroke that runs around it at a steady pace */
+.hpBtn.hyper { top: 494px; color: #fff; background: linear-gradient(180deg, #0b0b17 0%, #05050c 100%); overflow: visible; animation: hpGlow 3.4s ease-in-out infinite; }
+.hpBtn.hyper .st { color: rgba(255, 255, 255, 0.82); }
+.hpBtn.hyper > * { position: relative; z-index: 2; }
+.hpBtn.hyper .hpRing { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); z-index: 3; pointer-events: none; }
+.hpBtn.hyper .hpRing.halo { filter: blur(5px); }
+@keyframes hpGlow {
+  0%, 100% { box-shadow: 0 -4px 34px 2px rgba(112, 98, 255, 0.5), 0 0 22px rgba(120, 110, 255, 0.3), 0 0 0 1px rgba(170, 165, 255, 0.35); }
+  50% { box-shadow: 0 -8px 52px 8px rgba(138, 124, 255, 0.78), 0 0 36px rgba(140, 130, 255, 0.5), 0 0 0 1px rgba(200, 195, 255, 0.5); }
+}
+@media (prefers-reduced-motion: reduce) { .hpBtn.hyper { animation: none; box-shadow: 0 -4px 40px 4px rgba(120, 106, 255, 0.6), 0 0 0 1px rgba(190, 185, 255, 0.5); } }
+
+/* button-only mode: data-hpscreen="button" shows just the Hyper Pass button (with its glow and running stroke), sized by width */
+.hpScreenBox.btnOnly { height: auto; width: var(--hp-w, 343px); aspect-ratio: 343 / 72; }
+.hpScreen.hpBtnOnly { width: 343px; height: 72px; overflow: visible; background: none; border-radius: 0; }
+.hpBtnOnly .hpBtn.hyper { left: 0; top: 0; }
+
+/* animated hero (data-hpscreen="toggle"): state A = green, Fast Pass + Queue song, "Hyper Pass ready" chip; state B = blue, the Hyper Pass button, "Cancel" chip */
+.hpToggle { --e: cubic-bezier(0.3, 0.9, 0.25, 1); }
+.hpToggle .hpBgB { inset: 0; background: linear-gradient(180deg, #05050c 0%, #14143a 45%, #333270 100%); opacity: 0; transition: opacity 0.7s ease; }
+.hpToggle.isB .hpBgB { opacity: 1; }
+.hpToggle .hpArt, .hpToggle .hpArtRing, .hpToggle .hpArtGlow { left: 75px; top: 164px; width: 225px; height: 225px; border-radius: 28px; }
+.hpToggle .hpArt { transition: transform 0.7s var(--e); }
+.hpToggle.isB .hpArt { transform: scale(0.9); }
+.hpToggle .hpArtRing { border: 3px solid #6f8cff; box-shadow: 0 0 18px 2px rgba(96, 124, 255, 0.75), inset 0 0 10px rgba(110, 140, 255, 0.6); opacity: 0; transform: scale(0.9) scale(1.06); transition: opacity 0.6s ease 0.15s; }
+.hpToggle.isB .hpArtRing { opacity: 1; }
+.hpToggle .hpArtGlow { top: 118px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(88, 100, 255, 0.55), rgba(88, 100, 255, 0)); filter: blur(8px); opacity: 0; transition: opacity 0.7s ease 0.15s; }
+.hpToggle.isB .hpArtGlow { opacity: 1; }
+.hpToggle .hpTitle { top: 400px; } .hpToggle .hpArtist { top: 429px; } .hpToggle .hpTime { top: 447px; }
+.hpToggle .hpChip { left: 50%; top: 513px; height: 36px; width: var(--wA, 172px); margin-left: calc(var(--wA, 172px) / -2); border-radius: 18px; background: #0b0b14; border: 1.5px solid rgba(255, 255, 255, 0.14); transition: width 0.3s var(--e), margin-left 0.3s var(--e), background 0.25s ease, border-color 0.25s ease, opacity 0.35s ease, transform 0.45s var(--e); }
+.hpToggle.isB .hpChip { width: var(--wB, 100px); margin-left: calc(var(--wB, 100px) / -2); background: rgba(120, 130, 255, 0.22); border-color: rgba(140, 155, 255, 0.7); }
+.hpToggle .chipClip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.hpToggle .chipClip > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; font-weight: 600; font-size: 13px; transition: transform 0.27s var(--e), opacity 0.2s ease; }
+.hpToggle .hpChip img { width: 20px; height: 20px; display: block; }
+.hpToggle .hpChip .x { width: 20px; height: 20px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+.hpToggle .hpChip .x svg { width: 9px; height: 9px; }
+.hpToggle .chipB { transform: translateY(-130%); opacity: 0; }
+.hpToggle.isB .chipA { transform: translateY(130%); opacity: 0; }
+.hpToggle.isB .chipB { transform: none; opacity: 1; }
+.hpToggle .hpBtn.fast { top: 568px; } .hpToggle .hpBtn.queue { top: 652px; } .hpToggle .hpBtn.hyper { top: 652px; }
+.hpToggle .hpBtn.fast, .hpToggle .hpBtn.queue, .hpToggle .hpBtn.hyper { transition: transform 0.6s var(--e), opacity 0.45s ease; }
+.hpToggle .hpBtn.fast { transition-delay: 0.22s; } .hpToggle .hpBtn.queue { transition-delay: 0.32s; }
+.hpToggle .hpBtn.hyper { transform: translateY(-26px) scale(0.92); opacity: 0; transition-delay: 0s; }
+.hpToggle.isB .hpBtn.fast { transform: translateY(90px) scale(0.85); opacity: 0; transition-delay: 0s; }
+.hpToggle.isB .hpBtn.queue { transform: translateY(90px) scale(0.85); opacity: 0; transition-delay: 0.1s; }
+.hpToggle.isB .hpBtn.hyper { transform: none; opacity: 1; transition-delay: 0.04s; }
+
+/* compact toggle: only the chip and the buttons, sized by width like the button-only mode */
+.hpScreenBox.tgl { aspect-ratio: 343 / 212; }
+.hpScreen.hpToggle { width: 343px; height: 212px; overflow: visible; background: none; border-radius: 0; }
+.hpToggle .hpChip { top: 0; left: 50%; }
+.hpToggle .hpBtn { left: 0; }
+.hpToggle .hpBtn.fast { top: 56px; } .hpToggle .hpBtn.queue, .hpToggle .hpBtn.hyper { top: 140px; }
+
+/* ring light on the "Hyper Pass ready" chip (same effect as the Hyper Pass button); shown only in that state */
+.hpChip .hpRing { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+.hpChip .hpRing.halo { filter: blur(5px); }
+.hpToggle:not(.isB):not(.isC) .hpChip .hpRing { opacity: 1; }
+
+/* charging state: a header with a progress bar, a fiery glow round Fast Pass, "Queue 3rd" / 3 / 2 until the charge is done */
+.hpToggle .hpCharge { left: 0; top: 0; width: 343px; height: 36px; padding: 0 4px; opacity: 0; transform: translateY(-12px); pointer-events: none; transition: opacity 0.35s ease, transform 0.45s var(--e); }
+.hpToggle.isC .hpCharge { opacity: 1; transform: none; }
+.hpToggle.isM .hpCharge { transform: none; }
+.hpToggle.isM:not(.isC) .hpCharge { transition: opacity 0.2s ease 0.1s; }
+.hpToggle .chTop { display: flex; align-items: center; gap: 7px; height: 16px; font-weight: 600; font-size: 13px; line-height: 16px; color: rgba(255, 255, 255, 0.72); white-space: nowrap; }
+.hpToggle .chTop img { width: 18px; height: 18px; display: block; opacity: 0.7; }
+.hpToggle .chTop b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hpToggle .chTop svg { width: 15px; height: 15px; margin-left: auto; }
+.hpToggle .chBar { position: absolute; left: 4px; top: 23px; width: 335px; height: 12px; padding: 3px; box-sizing: border-box; border-radius: 6px; background: rgba(255, 255, 255, 0.22);
+  transition: left 0.5s var(--e), top 0.5s var(--e), width 0.5s var(--e), height 0.5s var(--e), padding 0.5s var(--e), border-radius 0.5s var(--e), background 0.4s ease, box-shadow 0.4s ease; }
+/* the bar turns into the chip: same size and place, dark with the chip's outline, while the header text and the fill fade away */
+.hpToggle.isM .chBar { left: 85.5px; top: 0; width: 172px; height: 36px; padding: 0; border-radius: 18px; background: #0b0b14; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+.hpToggle .chFill { transition: opacity 0.25s ease; }
+.hpToggle.isM .chFill { opacity: 0; }
+.hpToggle .chTop { transition: opacity 0.3s ease; }
+.hpToggle.isM .chTop { opacity: 0; }
+.hpToggle .chFill { display: block; width: 8%; min-width: 6px; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #6467ee, #a3abff 80%, #e6e9ff); animation: hpBarGlow 3.4s ease-in-out infinite; }
+@keyframes hpBarGlow {
+  0%, 100% { box-shadow: 0 0 8px 1px rgba(112, 98, 255, 0.6), 0 0 16px rgba(120, 110, 255, 0.35); }
+  50% { box-shadow: 0 0 12px 3px rgba(138, 124, 255, 0.85), 0 0 24px rgba(140, 130, 255, 0.55); }
+}
+.hpToggle:not(.isC) .hpChip { opacity: 1; }
+.hpToggle.isC .hpChip { opacity: 0; transform: translateY(10px); }
+.hpToggle.isC.isM .hpChip { transform: none; }
+.hpToggle:not(.isC) .hpChip { transition: width 0.3s var(--e), margin-left 0.3s var(--e), background 0.25s ease, border-color 0.25s ease, opacity 0.12s ease, transform 0.2s var(--e); }
+.hpToggle .sw { display: inline-grid; }
+.hpToggle .sw > i { grid-area: 1 / 1; font-style: normal; transition: opacity 0.3s ease, transform 0.4s var(--e); }
+.hpToggle .sw.r > i { justify-self: end; text-align: right; }
+.hpToggle .sw > .s2 { opacity: 0; transform: translateY(-8px); }
+.hpToggle:not(.isC) .sw > .s1 { opacity: 0; transform: translateY(8px); }
+.hpToggle:not(.isC) .sw > .s2 { opacity: 1; transform: none; }
+
+/* a tap on the Hyper Pass button (isT), then the album art and song details light up (isU): the button and chip leave, a beam of light shoots up to the art */
+.hpToggle.isB.isT .hpBtn.hyper { transform: scale(0.96); transition: transform 0.14s ease-out, opacity 0.3s ease; transition-delay: 0s; }
+.hpToggle.isU .hpBtn.fast, .hpToggle.isU .hpBtn.queue { opacity: 0; transform: translateY(-90px) scale(0.85); transition-delay: 0s; }
+.hpToggle.isU .hpChip { opacity: 0; transform: none; }
+.hpUsed { left: 0; top: 0; width: 343px; height: 212px; pointer-events: none; }
+.hpUsed > .uBeam, .hpUsed > .uSource { position: absolute; transition: opacity 0.5s ease, transform 0.7s var(--e); opacity: 0; }
+.hpUsed > .uLift { position: absolute; inset: 0; transform-origin: 171px 80px; }
+.hpUsed .uLift > * { position: absolute; transition: opacity 0.5s ease, transform 0.7s var(--e); opacity: 0; }
+.hpUsed .uArt { left: 121px; top: 10px; width: 100px; height: 100px; border-radius: 16px; object-fit: cover; transform: scale(0.84); }
+.hpUsed .uGlow { left: 91px; top: -20px; width: 160px; height: 160px; border-radius: 40px; background: radial-gradient(closest-side, rgba(186, 190, 255, 0.95) 55%, rgba(120, 125, 245, 0.55) 80%, rgba(90, 100, 235, 0)); filter: blur(10px); transform: scale(0.7); }
+.hpUsed .uTitle, .hpUsed .uArtist, .hpUsed .uTime { left: 0; right: 0; text-align: center; transform: translateY(12px); }
+.hpUsed .uTitle { top: 118px; font-weight: 700; font-size: 20px; line-height: 24px; }
+.hpUsed .uArtist { top: 144px; font-weight: 700; font-size: 13px; line-height: 16px; }
+.hpUsed .uTime { top: 163px; font-weight: 600; font-size: 12px; line-height: 15px; color: rgba(255, 255, 255, 0.55); }
+.hpToggle.isU .hpUsed .uArt { opacity: 1; transform: none; transition-delay: 0.1s; animation: hpArtPop 0.8s ease-out 0.88s both; }
+.hpToggle.isU .hpUsed .uGlow { opacity: 0.4; transform: scale(0.85); transition-delay: 0.1s; animation: hpGlowBurst 2.2s ease-out 0.88s both; }
+.hpToggle.isU .hpUsed .uTitle { opacity: 1; transform: none; transition-delay: 0.3s; }
+.hpToggle.isU .hpUsed .uArtist { opacity: 1; transform: none; transition-delay: 0.38s; }
+.hpToggle.isU .hpUsed .uTime { opacity: 1; transform: none; transition-delay: 0.46s; }
+
+/* the beam: a narrow column of light from the bottom up to the song details, flaring into a white-hot base; when it arrives the art and its details lift (scale up) with a big halo */
+.hpUsed .uBeam { left: 21px; top: 148px; width: 300px; height: 160px; transform-origin: 50% 100%; transform: scaleY(0.1); }
+.hpUsed .uBeam svg { display: block; overflow: visible; }
+.hpToggle.isU .hpUsed .uBeam { animation: hpBeam 2s cubic-bezier(0.45, 0, 0.25, 1) forwards; }
+@keyframes hpBeam { 0% { opacity: 0; transform: scaleY(0.1); } 12% { opacity: 1; } 44% { opacity: 1; transform: scaleY(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: scaleY(1.03); } }
+.hpUsed .uSource { left: 61px; top: 250px; width: 220px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(120, 132, 250, 0.55) 55%, rgba(100, 110, 245, 0)); filter: blur(10px); }
+.hpToggle.isU .hpUsed .uSource { animation: hpSource 2s ease-out forwards; }
+@keyframes hpSource { 0% { opacity: 0; transform: scale(0.6); } 15% { opacity: 1; transform: scale(1); } 70% { opacity: 1; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.4); } }
+.hpToggle.isU .hpUsed .uLift { animation: hpLift 2.6s cubic-bezier(0.3, 0, 0.2, 1) 0.8s both; }
+@keyframes hpLift { 0% { transform: scale(1); } 22% { transform: scale(1.42); } 70% { transform: scale(1.22); } 100% { transform: scale(1.16); } }
+.hpUsed .uGlow { left: 91px; top: -15px; width: 160px; height: 150px; border-radius: 40px; background: rgba(186, 191, 255, 0.85); filter: blur(16px); }
+.hpUsed .uBlast { left: 111px; top: 0; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(190, 196, 255, 0.95), rgba(120, 128, 250, 0.55) 55%, rgba(100, 110, 245, 0)); transform: scale(0.3); filter: blur(4px); }
+.hpToggle.isU .hpUsed .uBlast { animation: hpBlast 1s ease-out 0.8s both; }
+@keyframes hpBlast { 0% { opacity: 0; transform: scale(0.3); } 14% { opacity: 1; } 100% { opacity: 0; transform: scale(3.3); } }
+.hpToggle.isU .hpUsed .uGlow { opacity: 0.35; transform: scale(0.85); transition-delay: 0.1s; animation: hpGlowBurst 2.4s ease-out 0.8s both; }
+@keyframes hpGlowBurst { 0% { opacity: 0.35; transform: scale(0.85); } 16% { opacity: 1; transform: scale(1.35); } 60% { opacity: 0.85; transform: scale(1.12); } 100% { opacity: 0.75; transform: scale(1.05); } }
+@keyframes hpArtPop { 0% { filter: brightness(1); } 25% { filter: brightness(1.3); } 100% { filter: brightness(1); } }
+#view-touchtunes .hpUsed, .hpUsed { display: none !important; } /* celebration scene paused for now */
+.hpToggle .hpBtn.hyper { top: 70px; } /* Hyper Pass sits in the vertical middle of the toggle view (212 tall, button 72) */

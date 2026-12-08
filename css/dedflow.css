@@ -1,0 +1,107 @@
+/* Song dedication flow phone (Gifts & Dedications deep view): rebuilt from the screen recording on a 375 x 812 canvas */
+.dedFlow { --gs: 1; position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #0d180d; pointer-events: none; font-family: "Proxima Nova", system-ui, -apple-system, sans-serif; color: #fff; }
+.dedFlow .fStage { position: absolute; left: 0; top: 0; width: 375px; height: 812px; transform: scale(var(--gs)); transform-origin: 0 0; overflow: hidden; background: #0d180d; }
+.dedFlow .fStage * { position: absolute; box-sizing: border-box; margin: 0; font-style: normal; }
+.dedFlow .fStage .fEarn *, .dedFlow .fStage .fFoot *, .dedFlow .fStage .fCP *, .dedFlow .fStage .fBack *, .dedFlow .fStage .fBt *, .dedFlow .fStage .fPr *, .dedFlow .fStage .fPillD > span, .dedFlow .fStage .fBn *, .dedFlow .fStage .fSC div *, .dedFlow .fStage .fSong *,
+.dedFlow .fStage .cPick *, .dedFlow .fStage .cWho *, .dedFlow .fStage .cAdd *, .dedFlow .fStage .cMsg *, .dedFlow .fStage .r *, .dedFlow .fStage .sh *, .dedFlow .fStage .sf *, .dedFlow .fStage .fAttach *, .dedFlow .fStage .fPen *, .dedFlow .fStage .fCap *, .dedFlow .fStage .fBadge *, .dedFlow .fStage .cTrash * { position: static; }
+/* images: the card's own picture rules must not touch these */
+#view-touchtunes .pg.split .pgMedia .dedFlow img { max-width: none !important; max-height: none !important; box-shadow: none !important; filter: none !important; -webkit-mask-image: none !important; }
+/* header */
+.dedFlow .fBack { left: 19px; top: 50px; width: 43px; height: 43px; border-radius: 50%; background: #1c281d; display: grid; place-items: center; }
+.dedFlow .fCP { left: 281px; top: 51px; width: 73px; height: 41px; border-radius: 21px; background: #1c281d; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 17px; }
+.dedFlow .fCoin { width: 22px; height: 22px; display: block; }
+#view-touchtunes .pg.split .pgMedia .dedFlow .fCoin { width: 22px !important; height: 22px !important; border-radius: 0 !important; position: static !important; }
+.dedFlow .fHT { left: 0; right: 0; top: 59px; text-align: center; font-weight: 600; font-size: 16px; line-height: 24px; opacity: 0; transition: opacity 0.3s; }
+.dedFlow .fStage[data-s="D"] .fHT { opacity: 1; }
+.dedFlow .fEarn { left: 0; right: 0; top: 103px; text-align: center; font-size: 13px; line-height: 20px; color: #e8efe8; transition: opacity 0.3s; display: flex; justify-content: center; align-items: center; gap: 3px; }
+.dedFlow .fEarn b { font-weight: 700; font-size: 15px; }
+.dedFlow .fGem { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #c8b8ff, #8c69ff); display: inline-block; }
+.dedFlow .fEarn svg { margin-left: 2px; }
+.dedFlow .fStage[data-s="D"] .fEarn { opacity: 0; }
+/* the screens fade into each other */
+.dedFlow .fA, .dedFlow .fB, .dedFlow .fD, .dedFlow .fBtns, .dedFlow .fFoot { inset: 0; opacity: 0; transition: opacity 0.3s ease; }
+.dedFlow .fStage[data-s="A"] .fA, .dedFlow .fStage[data-s="B"] .fB, .dedFlow .fStage[data-s="D"] .fD { opacity: 1; }
+.dedFlow .fStage[data-s="A"] .fBtns, .dedFlow .fStage[data-s="B"] .fBtns, .dedFlow .fStage[data-s="A"] .fFoot, .dedFlow .fStage[data-s="B"] .fFoot { opacity: 1; }
+.dedFlow .fStage:not([data-s="B"]) i.b { display: none; } .dedFlow .fStage[data-s="B"] i.a { display: none; }
+/* song screen A */
+.dedFlow .fPillD { left: 98px; top: 147px; width: 179px; height: 49px; border-radius: 24px; background: #18221a; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.dedFlow .fPillD > span { font-size: 22px; font-weight: 400; line-height: 1; }
+.dedFlow .fTip { left: 50%; margin-left: -9px; bottom: -7px; width: 18px; height: 8px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 0; }
+.dedFlow .fBadge { right: -8px; top: -8px; width: 28px; height: 28px; border-radius: 50%; background: #e8344a; display: grid; place-items: center; }
+.dedFlow .fArt { left: 118px; top: 215px; width: 139px; height: 139px; border-radius: 11px; object-fit: cover; }
+.dedFlow .fDots { left: 295px; top: 218px; width: 6px; height: 20px; } .dedFlow .fDots i { left: 0; width: 4px; height: 4px; border-radius: 50%; background: #cfd8cf; } .dedFlow .fDots i:nth-child(1) { top: 0; } .dedFlow .fDots i:nth-child(2) { top: 7px; } .dedFlow .fDots i:nth-child(3) { top: 14px; }
+.dedFlow .fCap { left: 285px; top: 255px; width: 29px; height: 52px; border-radius: 15px; background: #0b110c; }
+.dedFlow .fCap img { position: absolute !important; left: 3px; top: 22px; width: 23px !important; height: 23px !important; border-radius: 50% !important; }
+.dedFlow .fCap i { left: 8px; top: 8px; width: 13px; height: 6px; border-top: 2px solid #8a948a; border-radius: 50% 50% 0 0; }
+.dedFlow .fSong { left: 0; right: 0; top: 361px; text-align: center; }
+.dedFlow .fSong b, .dedFlow .fSong span, .dedFlow .fSong em { display: block; }
+.dedFlow .fSong b { font-weight: 700; font-size: 18px; line-height: 24px; } .dedFlow .fSong span { font-weight: 500; font-size: 14px; line-height: 20px; } .dedFlow .fSong em { font-size: 13px; line-height: 18px; color: #aab3aa; }
+/* song screen B */
+.dedFlow .fBub { left: 87px; top: 182px; width: 201px; height: 101px; border-radius: 28px; background: #18221a; text-align: center; }
+.dedFlow .fBt1 { left: 0; right: 0; top: 11px; font-weight: 600; font-size: 13px; line-height: 18px; color: #d4dcd4; }
+.dedFlow .fBn { left: 0; right: 0; top: 30px; height: 30px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 20px; }
+.dedFlow .fBn img { width: 24px; height: 24px; border-radius: 50%; } .dedFlow .fBm { left: 0; right: 0; top: 64px; font-weight: 600; font-size: 16px; line-height: 22px; }
+.dedFlow .fPen { right: -4px; top: -4px; width: 32px; height: 32px; border-radius: 50%; background: #1c281d; border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; }
+.dedFlow .fSC { left: 76px; top: 306px; width: 223px; height: 82px; border-radius: 24px; background: #18221a; }
+.dedFlow .fSC img { left: 18px; top: 13px; width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+.dedFlow .fSC div { left: 83px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; white-space: nowrap; }
+.dedFlow .fSC b { font-weight: 700; font-size: 16px; line-height: 20px; } .dedFlow .fSC span { font-size: 13.5px; line-height: 18px; display: flex; align-items: center; gap: 5px; } .dedFlow .fSC u { text-decoration: none; background: #8a948a; color: #0d180d; border-radius: 3px; font-size: 9px; font-weight: 700; width: 13px; height: 13px; display: grid; place-items: center; }
+/* buttons */
+.dedFlow .fBtns { inset: 0; }
+.dedFlow .fBtn { left: 16px; width: 343px; height: 71px; border-radius: 18px; }
+.dedFlow .fBtn.hyper { top: 478px; background: #0b0917; border: 2px solid #6d6dff; box-shadow: 0 0 16px rgba(105, 105, 255, 0.45), inset 0 0 8px rgba(105, 105, 255, 0.25); }
+.dedFlow .fBtn.fast { top: 562px; background: linear-gradient(90deg, #f78d1f, #fcc20b); color: #17130a; }
+.dedFlow .fBtn.queue { top: 646px; background: #fff; color: #111; }
+.dedFlow .fIc { left: 20px; top: 24px; width: 24px; height: 24px; } #view-touchtunes .pg.split .pgMedia .dedFlow .fIc { width: 24px !important; height: 24px !important; border-radius: 0 !important; position: absolute !important; }
+.dedFlow .fBt { left: 68px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.dedFlow .fBt b { font-weight: 700; font-size: 18px; line-height: 22px; } .dedFlow .fBt span { font-weight: 500; font-size: 13px; line-height: 17px; opacity: 0.75; }
+.dedFlow .fPr { right: 22px; top: 0; bottom: 0; display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 18px; }
+.dedFlow .fFoot { inset: auto 0 auto 0; top: 729px; text-align: center; font-size: 11px; line-height: 17px; color: #a9b3a9; }
+.dedFlow .fFoot span { display: block; opacity: 0.6; } .dedFlow .fFoot svg { margin-left: 3px; vertical-align: -2px; }
+/* dedicate screen */
+.dedFlow .fCard { left: 57px; top: 256px; width: 262px; height: 180px; border-radius: 30px; background: #18221a; }
+.dedFlow .cPick, .dedFlow .cWho, .dedFlow .cAdd, .dedFlow .cMsg { left: 0; right: 0; height: 40px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.dedFlow .cPick { top: 28px; } .dedFlow .cWho { top: 28px; } .dedFlow .cAdd { top: 112px; } .dedFlow .cMsg { top: 116px; }
+.dedFlow .cPick b, .dedFlow .cAdd b, .dedFlow .cMsg b { font-weight: 600; font-size: 15.5px; } .dedFlow .cWho b { font-weight: 700; font-size: 18px; }
+.dedFlow .cPick em, .dedFlow .cAdd em, .dedFlow .cMsg em { width: 36px; height: 36px; border-radius: 50%; background: #202c21; display: grid; place-items: center; } .dedFlow .cMsg em { background: none; }
+.dedFlow .cWho img { width: 42px; height: 42px; border-radius: 50%; }
+.dedFlow .cSub { left: 0; right: 0; top: 76px; text-align: center; font-size: 12px; line-height: 16px; color: #9aa59a; }
+.dedFlow .cTrash { right: 6px; top: -4px; width: 30px; height: 30px; border-radius: 50%; background: #1c281d; border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; }
+.dedFlow .cWho, .dedFlow .cTrash, .dedFlow .cMsg { opacity: 0; } 
+.dedFlow .cPick, .dedFlow .cAdd, .dedFlow .cWho, .dedFlow .cTrash, .dedFlow .cMsg { transition: opacity 0.25s ease; }
+.dedFlow .fStage:not([data-c="0"]) .cPick { opacity: 0; } .dedFlow .fStage:not([data-c="0"]) .cWho, .dedFlow .fStage:not([data-c="0"]) .cTrash { opacity: 1; }
+.dedFlow .fStage[data-c="2"] .cAdd { opacity: 0; } .dedFlow .fStage[data-c="2"] .cMsg { opacity: 1; }
+.dedFlow .fSC2 { left: 74px; top: 457px; width: 226px; height: 84px; }
+.dedFlow .fAttach { left: 81px; top: 706px; width: 213px; height: 57px; border-radius: 19px; background: #313b30; color: #4f5a4e; display: grid; place-items: center; font-weight: 600; font-size: 17px; transition: all 0.3s ease; }
+.dedFlow .fStage[data-en="1"] .fAttach { left: 68px; width: 239px; background: #fff; color: #111; font-weight: 700; box-shadow: 0 0 22px rgba(255, 255, 255, 0.25); }
+/* sheets */
+.dedFlow .fDim { inset: 0; background: rgba(0, 0, 0, 0.45); opacity: 0; }
+.dedFlow .fSheet { left: 9px; width: 357px; border-radius: 28px 28px 0 0; background: #131313; visibility: hidden; }
+.dedFlow .fStage[data-sh="1"] .s1, .dedFlow .fStage[data-sh="2"] .s2 { visibility: visible; }
+.dedFlow .s1 { top: 293px; height: 540px; } .dedFlow .s2 { top: 376px; height: 460px; }
+.dedFlow .fSheet .hd { left: 50%; margin-left: -18px; top: 11px; width: 36px; height: 4px; border-radius: 2px; background: #4a4a4a; }
+.dedFlow .fSheet .st { left: 0; right: 0; top: 43px; text-align: center; font-weight: 700; font-size: 16px; line-height: 24px; }
+.dedFlow .s2 .st { top: 71px; }
+.dedFlow .s1 .dv { left: 18px; right: 18px; top: 76px; height: 1px; background: #242424; } .dedFlow .s1 .dv.d2 { top: 218px; }
+.dedFlow .sf { left: 18px; right: 18px; top: 92px; height: 41px; border-radius: 13px; background: #262626; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #999; font-size: 14px; }
+.dedFlow .r { left: 18px; right: 18px; height: 52px; display: flex; align-items: center; gap: 14px; }
+.dedFlow .r b { font-weight: 600; font-size: 15px; }
+.dedFlow .r .av { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; }
+#view-touchtunes .pg.split .pgMedia .dedFlow .r img.av { width: 43px !important; height: 43px !important; border-radius: 50% !important; position: static !important; }
+.dedFlow .r1 { top: 160px; } .dedFlow .hr { left: 18px; top: 228px; font-weight: 600; font-size: 13px; color: #a8a8a8; }
+.dedFlow .r2 { top: 262px; } .dedFlow .r3 { top: 327px; } .dedFlow .r4 { top: 393px; } .dedFlow .r5 { top: 458px; }
+.dedFlow .ch { height: 34px; border-radius: 17px; background: #262626; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.dedFlow .c1 { left: 27px; top: 152px; width: 140px; } .dedFlow .c2 { left: 176px; top: 152px; width: 154px; } .dedFlow .c3 { left: 38px; top: 199px; width: 99px; } .dedFlow .c4 { left: 149px; top: 199px; width: 170px; } .dedFlow .c5 { left: 127px; top: 244px; width: 103px; }
+.dedFlow .sh { left: 0; right: 0; top: 300px; text-align: center; font-weight: 500; font-size: 14px; }
+.dedFlow .fTap { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); opacity: 0; z-index: 50; transform: translate(-50%, -50%); }
+.dedFlow .fHdr { inset: 0; pointer-events: none; }
+/* every picture gets an explicit box, so the card's generic image rules (100% width, auto height, 18px radius, max-height) can't stretch it */
+#view-touchtunes .pg .pgMedia .dedFlow img { width: var(--w) !important; height: var(--h) !important; min-width: 0 !important; max-width: none !important; max-height: none !important; aspect-ratio: auto !important; object-fit: cover !important; border-radius: var(--r, 0) !important; margin: 0 !important; transform: none !important; box-shadow: none !important; background: none !important; filter: none !important; display: block !important; flex: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+#view-touchtunes .pg .pgMedia .dedFlow img.fCoin { --w: 22px; --h: 22px; position: static !important; }
+#view-touchtunes .pg .pgMedia .dedFlow img.fIc { --w: 24px; --h: 24px; position: absolute !important; object-fit: contain !important; }
+#view-touchtunes .pg .pgMedia .dedFlow img.fArt { --w: 139px; --h: 139px; --r: 11px; position: absolute !important; }
+#view-touchtunes .pg .pgMedia .dedFlow .fCap img { --w: 23px; --h: 23px; --r: 50%; position: absolute !important; }
+#view-touchtunes .pg .pgMedia .dedFlow .fBn img { --w: 24px; --h: 24px; --r: 50%; position: static !important; }
+#view-touchtunes .pg .pgMedia .dedFlow .fSC img { --w: 56px; --h: 56px; --r: 8px; position: absolute !important; }
+#view-touchtunes .pg .pgMedia .dedFlow .cWho img { --w: 42px; --h: 42px; --r: 50%; position: static !important; }
+#view-touchtunes .pg .pgMedia .dedFlow .r img.av { --w: 43px; --h: 43px; --r: 50%; position: static !important; }

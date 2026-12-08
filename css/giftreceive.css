@@ -1,0 +1,22 @@
+/* Gift credits, receiving phone */
+.giftRecv { --gs: 1; position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #000; pointer-events: none; font-family: "Proxima Nova", system-ui, -apple-system, sans-serif; color: #fff; }
+.giftRecv .rStage { position: absolute; left: 0; top: 0; width: 375px; height: 812px; transform: scale(var(--gs)); transform-origin: 0 0; overflow: hidden; background: #0c0c0e; }
+.giftRecv .rStage * { position: absolute; box-sizing: border-box; margin: 0; }
+.giftRecv .rApp { inset: 0; } .giftRecv .rApp i { background: #26262b; border-radius: 14px; }
+.giftRecv .rCircle { left: 50%; top: 50%; width: 933.8px; height: 933.8px; margin: -466.9px 0 0 -466.9px; border-radius: 50%; transform: scale(0); opacity: 0.8; background: radial-gradient(circle 1400.7px at 0 0, rgb(125, 41, 145) 0, rgb(71, 23, 99) 33%, rgb(46, 15, 79) 50%, rgb(26, 10, 46) 100%); }
+.giftRecv .rLottie { inset: 0; } .giftRecv .rLottie * { position: static; } .giftRecv .rLottie svg { position: absolute !important; left: 0; top: 0; width: 375px !important; height: 812px !important; }
+.giftRecv .rClose { right: 48px; top: 98px; width: 24px; height: 24px; opacity: 0; } .giftRecv .rClose svg { position: static; display: block; }
+.giftRecv .rInfo { left: 0; right: 0; top: 50%; transform: translateY(-50%) scale(0); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.giftRecv .rInfo * { position: static; }
+.giftRecv .rRow { display: flex; align-items: center; gap: 8px; }
+.giftRecv .rAmt { position: relative; height: 40px; min-width: 22px; transform: translateY(8px); }
+.giftRecv .rAmt span { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 700; font-size: 32px; line-height: 40px; }
+.giftRecv .rAmt span.sizer { position: static; visibility: hidden; }
+.giftRecv .rFrom { font-size: 15px; line-height: 20px; color: #e6e6ea; }
+.giftRecv .rUser { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; line-height: 24px; }
+#view-touchtunes .pg.split .pgMedia .giftRecv .rRow img { position: static !important; width: 64px !important; height: 64px !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; }
+#view-touchtunes .pg.split .pgMedia .giftRecv .rUser img { position: static !important; width: 32px !important; height: 32px !important; max-width: none !important; max-height: none !important; border-radius: 16px !important; box-shadow: none !important; filter: none !important; }
+.giftRecv .rBottom { left: 16px; right: 16px; top: 670px; height: 110px; opacity: 0; }
+.giftRecv .rGot { left: 0; right: 0; top: 0; height: 56px; border-radius: 16px; background: #fff; color: #1f1f21; display: grid; place-items: center; font-weight: 600; font-size: 17px; }
+.giftRecv .rCool { left: 0; right: 0; top: 80px; text-align: center; font-weight: 600; font-size: 15px; line-height: 20px; text-decoration: underline; }
+.giftRecv .rIsland { display: none; }

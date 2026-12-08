@@ -1,0 +1,85 @@
+/* Gifting Credits hero: the iOS "gift credits" send screen at its real proportions (375 wide, cropped to the part with the content), scaled to fit the card */
+.giftHero { --gs: 1; width: min(260px, calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px))); aspect-ratio: 375 / 329; position: relative; pointer-events: none; transform: translateY(-26px); }
+.giftHero .gStage { position: absolute; left: 0; top: 0; width: 375px; height: 329px; transform: scale(var(--gs)); transform-origin: 0 0; overflow: visible; font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; user-select: none; }
+.giftHero .gStage * { position: absolute; box-sizing: border-box; }
+/* everything below is in iOS points; y = iOS y - 120 */
+.giftHero .gUser { left: 187.5px; top: 32px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; z-index: 2; }
+.giftHero .gUser * { position: static; }
+.giftHero .gUser img { width: 32px; height: 32px; border-radius: 16px; }
+.giftHero .gUser b { font-weight: 700; font-size: 22px; }
+.giftHero .gCoins { left: 187.5px; top: 90px; width: 0; height: 0; z-index: 2; }
+.giftHero .gRow { left: 0; top: -24px; width: 0; height: 48px; }
+.giftHero .gRow img { top: 0; left: 0; width: 48px; height: 48px; }
+.giftHero .gRow img.ph { opacity: 0.5; left: 0; translate: -24px 0; }
+.giftHero .gContent { inset: 0; transform-origin: 0 0; }
+.giftHero .gAmt { inset: 0; }
+.giftHero .gStep { top: 144px; width: 64px; height: 64px; border-radius: 32px; background: #1f1f21; border: 1px solid #3a3a3d; display: grid; place-items: center; box-shadow: 0 0 22px rgba(255, 255, 255, 0.14); transition: opacity 0.12s; }
+.giftHero .gStep svg { position: static; width: 24px; height: 24px; }
+.giftHero .gStep.minus { left: 54px; } .giftHero .gStep.plus { left: 258px; }
+.giftHero .gStep.off { border-color: transparent; box-shadow: none; } .giftHero .gStep.off svg { opacity: 0.35; }
+.giftHero .gStep.dn { opacity: 0.4; }
+.giftHero .gNum { left: 117.5px; width: 140px; top: 144px; height: 64px; overflow: hidden; }
+.giftHero .gNum span { left: 0; right: 0; top: 0; text-align: center; font-weight: 800; font-size: 80px; line-height: 64px; }
+.giftHero .gLeft { left: 0; right: 0; top: 224px; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255, 255, 255, 0.8); }
+.giftHero .gToggle { left: 0; right: 0; top: 262px; height: 36px; display: flex; justify-content: center; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+.giftHero .gToggle * { position: static; }
+.giftHero .gSwitch { width: 58px; height: 34px; border-radius: 17px; background: #4a4a4d; padding: 2px; }
+.giftHero .gSwitch i { display: block; width: 30px; height: 30px; border-radius: 15px; background: #fff; }
+.giftHero .gHoldTxt { left: 0; right: 0; top: 240px; text-align: center; font-weight: 600; font-size: 15px; line-height: 24px; opacity: 0; }
+.giftHero .gBtn { left: 16px; top: 268px; width: 343px; height: 56px; border-radius: 16px; }
+.giftHero .gWhite { inset: 0; border-radius: 16px; background: #fff; }
+.giftHero .gGlow { left: 0; top: 0; bottom: 0; width: 0; border-radius: 16px; filter: blur(13.5px); background: linear-gradient(180deg, rgb(89, 87, 245), rgb(235, 110, 235)); }
+.giftHero .gClip { inset: 0; border-radius: 16px; overflow: hidden; }
+.giftHero .gFill { left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(135deg, rgb(140, 105, 255), rgb(189, 54, 252)); }
+.giftHero .gLabel { inset: 0; display: grid; place-items: center; font-weight: 600; font-size: 17px; color: #1f1f21; white-space: nowrap; }
+.giftHero .gStatus { left: 0; right: 0; top: 244px; text-align: center; font-weight: 600; font-size: 17px; line-height: 24px; opacity: 0; }
+.giftHero .gSpin { left: 171.5px; top: 280px; width: 32px; height: 32px; opacity: 0; }
+.giftHero .gSpin svg { position: static; width: 32px; height: 32px; animation: gSpin 0.7s linear infinite; }
+@keyframes gSpin { to { transform: rotate(360deg); } }
+.giftHero .gDone { left: 16px; top: 244px; width: 343px; height: 56px; border-radius: 16px; border: 2px solid #fff; display: grid; place-items: center; font-weight: 600; font-size: 17px; opacity: 0; }
+.giftHero .gGift { left: 187.5px; top: 65px; width: 0; height: 0; z-index: 1; }
+.giftHero .gPart { left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.giftHero .gLid { width: 88px; height: 53.67px; margin: -26.83px 0 0 -44px; z-index: 3; }
+.giftHero .gBox { width: 82px; height: 64.67px; margin: -32.33px 0 0 -41px; z-index: 1; }
+/* centred in its card, like the other heroes */
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.giftHero) { grid-template-columns: 1fr !important; justify-items: center; align-items: center; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.giftHero) .pgText { display: none; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.giftHero) .pgMedia { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; margin: 0 !important; grid-column: auto !important; grid-row: auto !important; justify-self: auto !important; align-self: auto !important; width: auto !important; max-width: none; }
+#view-touchtunes.ttDeck .pg.split.deckCard.hasBg:has(.giftHero) { background: linear-gradient(180deg, #222222 0%, #000000 100%); background-origin: border-box; background-clip: border-box; }
+/* the card's own picture rules (frame, rounding, size caps) must not touch the pieces of this animation */
+#view-touchtunes .pg.split .pgMedia .giftHero img { max-width: none !important; max-height: none !important; box-shadow: none !important; filter: none !important; -webkit-mask-image: none !important; mask-image: none !important; background: none !important; border: 0 !important; object-fit: fill !important; display: block; }
+#view-touchtunes .pg.split .pgMedia .giftHero .gUser img { position: static !important; width: 32px !important; height: 32px !important; border-radius: 16px !important; }
+#view-touchtunes .pg.split .pgMedia .giftHero .gRow img { position: absolute !important; top: 0 !important; width: 48px !important; height: 48px !important; border-radius: 0 !important; }
+#view-touchtunes .pg.split .pgMedia .giftHero .gPart img { position: static !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+
+/* "Gift sent" state: the glow blob behind the checkmark, which slides up out of a clip at the button's spot (from the handoff file) */
+.giftHero .gBlob { left: 159.5px; top: 268px; width: 56px; height: 56px; border-radius: 16px; opacity: 0; filter: blur(13.5px); background: linear-gradient(180deg, rgb(89, 87, 245), rgb(235, 110, 235)); }
+.giftHero .gCheckClip { left: 171.5px; top: 280px; width: 32px; height: 32px; overflow: hidden; }
+.giftHero .gCheck { inset: 0; opacity: 0; }
+
+/* ---------- phone-frame version (Gifts & Dedications deep view): the whole 375 x 812 send screen ---------- */
+.giftHero .gBg, .giftHero .gHead, .giftHero .gIsland { display: none; }
+.giftHero.full { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; transform: none; border-radius: inherit; overflow: hidden; background: #000; }
+.giftHero.full .gStage { height: 812px; background: #000; overflow: hidden; }
+.giftHero.full .gBg { display: block; inset: 0; opacity: 0; background: radial-gradient(circle 600px at 0 0, rgb(125, 41, 145) 0, rgb(125, 41, 145) 8.33%, rgb(69, 23, 99) 38.9%, rgb(46, 15, 79) 69.4%, rgb(26, 10, 46) 100%); }
+.giftHero.full .gHead { display: block; inset: 0 0 auto 0; height: 110px; z-index: 3; }
+.giftHero.full .gIsland { display: none; }
+.giftHero .gRound { left: 16px; top: 50px; width: 44px; height: 44px; border-radius: 22px; background: #1f1f21; display: grid; place-items: center; }
+.giftHero .gRound svg, .giftHero .gPill img, .giftHero .gPill span { position: static; }
+.giftHero .gTitle { left: 75px; top: 59px; font-weight: 600; font-size: 17px; line-height: 26px; }
+.giftHero .gPill { left: 254px; top: 50px; width: 105px; height: 44px; border-radius: 22px; background: #1f1f21; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 700; font-size: 18px; }
+#view-touchtunes .pg.split .pgMedia .giftHero .gPill img { position: static !important; width: 22px !important; height: 22px !important; }
+.giftHero.full .gUser { top: 152px; } .giftHero.full .gCoins { top: 210px; } .giftHero.full .gGift { top: 185px; }
+.giftHero.full .gStep, .giftHero.full .gNum { top: 264px; }
+.giftHero.full .gHoldTxt { top: 663px; }
+.giftHero.full .gStatus { top: 366px; }
+.giftHero.full .gBtn { top: 707px; }
+.giftHero.full .gBlob { top: 390px; }
+.giftHero.full .gSpin, .giftHero.full .gCheckClip { top: 402px; }
+/* the arrow between the two phones lights up as the gift is sent */
+.gLink { flex: none; align-self: center; width: 3.4cqw; height: 3.4cqw; min-width: 22px; min-height: 22px; opacity: 0.3; transition: opacity 0.4s ease; pointer-events: none; }
+.gLink svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gSent .gLink { opacity: 1; }
+.gSent .gLink svg { animation: gLinkGo 1.1s ease-in-out 3; }
+@keyframes gLinkGo { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(4px); } }
+.giftHero.full .gHead { display: none !important; }

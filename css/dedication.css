@@ -1,0 +1,39 @@
+/* Song dedication phones (Gifts & Dedications deep view): the iOS sending and received celebrations on a 375 x 812 canvas */
+.dedHero { --gs: 1; position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #000; pointer-events: none; font-family: "Proxima Nova", system-ui, -apple-system, sans-serif; color: #fff; }
+.dedHero .dStage { position: absolute; left: 0; top: 0; width: 375px; height: 812px; transform: scale(var(--gs)); transform-origin: 0 0; overflow: hidden; }
+.dedHero .dStage * { position: absolute; box-sizing: border-box; margin: 0; }
+.dedHero .dBg { inset: 0; background: linear-gradient(180deg, #116910 0%, #000 100%); }
+.dedHero .dApp { inset: 0; background: #0c0c0e; }
+.dedHero .dApp i { background: #26262b; border-radius: 14px; }
+.dedHero .dBack, .dedHero .dFront { inset: 0; }
+.dedHero .dBack svg, .dedHero .dFront svg { position: absolute; left: 0; top: 0; width: 375px !important; height: 812px !important; }
+.dedHero .dBack *, .dedHero .dFront * { position: static; }
+.dedHero .dBack svg *, .dedHero .dFront svg * { position: static; box-sizing: content-box; }
+.dedHero .dArt { object-fit: cover; border-radius: 22px; box-shadow: none; max-width: none !important; max-height: none !important; }
+#view-touchtunes .pg.split .pgMedia .dedHero .dArt { position: absolute !important; border-radius: 22px !important; max-width: none !important; max-height: none !important; box-shadow: none !important; -webkit-mask-image: none !important; filter: none !important; }
+#view-touchtunes .pg.split .pgMedia .dedHero .dbN img { position: static !important; width: 22px !important; height: 22px !important; border-radius: 11px !important; max-width: none !important; max-height: none !important; box-shadow: none !important; }
+.dedHero .dLabels { left: 0; right: 0; top: 428px; text-align: center; }
+.dedHero .dLabels b, .dedHero .dLabels span, .dedHero .dLabels em { position: static; display: block; }
+.dedHero .dLabels b { font-weight: 700; font-size: 17px; line-height: 22px; }
+.dedHero .dLabels span { font-weight: 500; font-size: 14px; line-height: 18px; }
+.dedHero .dLabels em { font-style: normal; font-size: 12px; line-height: 16px; opacity: 0.6; margin-top: 2px; }
+.dedHero[data-mode="recv"] .dLabels { top: 367px; }
+.dedHero .dBubble { transform-origin: 50% 100%; padding: 16px 14px 0; text-align: center; will-change: transform; }
+.dedHero .dbShape { position: absolute !important; left: 0; top: 0; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); overflow: visible; }
+.dedHero .dBubble > *:not(.dbShape) { position: static; }
+.dedHero .dbT { font-weight: 600; font-size: 13px; line-height: 16px; opacity: 0.85; }
+.dedHero .dbN { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-weight: 700; font-size: 19px; line-height: 24px; white-space: nowrap; }
+.dedHero .dbN * { position: static; }
+.dedHero .dbN span { overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.dedHero .dbN img { width: 22px; height: 22px; border-radius: 11px; object-fit: cover; }
+.dedHero .dbM { margin-top: 10px; font-weight: 700; font-size: 16px; line-height: 21px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dedHero .dbM.wrap { white-space: normal; padding: 0 20px; }
+.dedHero .dConf { left: 0; right: 0; top: 0; height: 812px; opacity: 0; }
+.dedHero .dGlow { left: 159.5px; top: 512px; width: 56px; height: 56px; border-radius: 16px; background: #5fbf58; filter: blur(14px); opacity: 0; }
+.dedHero .dCheck { left: 171.5px; top: 524px; width: 32px; height: 32px; }
+.dedHero .dCheck svg { position: static; display: block; }
+.dedHero .dSent { left: 0; right: 0; top: 468px; text-align: center; font-weight: 600; font-size: 17px; line-height: 24px; }
+.dedHero .dBtns { left: 16px; right: 16px; top: 679px; height: 100px; opacity: 0; }
+.dedHero .dGot { left: 0; right: 0; top: 0; height: 56px; border-radius: 16px; background: #fff; color: #1f1f21; display: grid; place-items: center; font-weight: 600; font-size: 17px; }
+.dedHero .dCool { left: 0; right: 0; top: 76px; text-align: center; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.dedHero .dIsland { display: none; }
