@@ -2929,3 +2929,5 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 .deckDot.on::before { width: 14px; height: 8px; background: #fff; }
 /* Hyper Pass cards: a blue-to-near-black gradient (top to bottom) instead of one flat blue */
 #view-touchtunes.ttDeck .pg.split.deckCard.hasBg { background: linear-gradient(180deg, #2550C0 0%, #0A0A16 100%); border-color: rgba(255, 255, 255, 0.1); }
+/* the gradient was tiling into the 1px border (a blue line along the bottom edge): it now spans the border box */
+#view-touchtunes.ttDeck .pg.split.deckCard.hasBg { background-origin: border-box; background-clip: border-box; }
