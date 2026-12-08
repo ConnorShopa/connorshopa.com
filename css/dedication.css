@@ -29,10 +29,10 @@
 .dedHero .dbM { margin-top: 10px; font-weight: 700; font-size: 16px; line-height: 21px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dedHero .dbM.wrap { white-space: normal; padding: 0 20px; }
 .dedHero .dConf { left: 0; right: 0; top: 0; height: 812px; opacity: 0; }
-.dedHero .dGlow { left: 159.5px; top: 512px; width: 56px; height: 56px; border-radius: 16px; background: #5fbf58; filter: blur(14px); opacity: 0; }
-.dedHero .dCheck { left: 171.5px; top: 524px; width: 32px; height: 32px; }
+.dedHero .dGlow { left: 159.5px; top: 400px; width: 56px; height: 56px; border-radius: 16px; background: #5fbf58; filter: blur(14px); opacity: 0; }
+.dedHero .dCheck { left: 171.5px; top: 412px; width: 32px; height: 32px; }
 .dedHero .dCheck svg { position: static; display: block; }
-.dedHero .dSent { left: 0; right: 0; top: 468px; text-align: center; font-weight: 600; font-size: 17px; line-height: 24px; }
+.dedHero .dSent { left: 0; right: 0; top: 368px; text-align: center; font-weight: 600; font-size: 17px; line-height: 24px; }
 .dedHero .dBtns { left: 16px; right: 16px; top: 679px; height: 100px; opacity: 0; }
 .dedHero .dGot { left: 0; right: 0; top: 0; height: 56px; border-radius: 16px; background: #fff; color: #1f1f21; display: grid; place-items: center; font-weight: 600; font-size: 17px; }
 .dedHero .dCool { left: 0; right: 0; top: 76px; text-align: center; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }

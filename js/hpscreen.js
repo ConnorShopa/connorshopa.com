@@ -24,9 +24,10 @@
   // the stroke: a bright head with a smooth fading tail, drawn on a canvas along the button's rounded rectangle.
   // One loop takes LOOP ms.
   var LOOP = 3600, CORNER = 2.4, TAIL = 0.3; // CORNER: how many times faster the stroke is round the corners than along the sides (1 = even)
-  function ring(box, rad) {
+  function ring(box, rad, wOver) {
+    var gen = box._rg = (box._rg || 0) + 1; // a redraw (the chip changed width) stops the previous loop
     var cvs = box.querySelectorAll("canvas.hpRing"), p = box.parentNode || box;
-    var w = box.offsetWidth || 343, h = box.offsetHeight || 72, r = rad || 20, pad = 4, Q = 3, W = w + pad * 2, H = h + pad * 2;
+    var w = wOver || box.offsetWidth || 343, h = box.offsetHeight || 72, r = rad || 20, pad = 4, Q = 3, W = w + pad * 2, H = h + pad * 2;
     // sample the outline evenly (arc length), clockwise from the top-left corner's end
     var pts = [], per = 2 * (w - 2 * r) + 2 * (h - 2 * r) + 2 * Math.PI * r, N = Math.round(per), segs = [
       [r, 0, w - r, 0, 0], [w - r, r, 0, 0, -1], [w, r, w, h - r, 0], [w - r, h - r, 0, 0, 0], [w - r, h, r, h, 0], [r, h - r, 0, 0, 1], [0, h - r, 0, r, 0], [r, r, 0, 0, 2]];
@@ -61,7 +62,7 @@
       }
     }
     function frame(now) {
-      if (!cvs[0].isConnected) return;
+      if (!cvs[0].isConnected || box._rg !== gen) return;
       var head = headAt((now % LOOP) / LOOP);
       draw(ctxs[0], true, head); draw(ctxs[1], false, head);
       requestAnimationFrame(frame);
@@ -107,12 +108,14 @@
     box.innerHTML = isToggle ? TOGGLE : btnOnly ? '<div class="hpScreen hpBtnOnly">' + HYPER + "</div>" : HTML;
     var scr = box.firstChild;
     ring(scr.querySelector(".hpBtn.hyper"));
-    if (isToggle) ring(scr.querySelector(".hpChip"), 18);
     // the chip is as wide as its words in each state (icon + gap + text + padding), measured, so a different font or a late-loading one never clips or crowds it
     function fitChip() {
       var chip = scr.querySelector(".hpChip"); if (!chip) return;
       var a = chip.querySelector(".chipA span"), b = chip.querySelector(".chipB span"); if (!a || !b || !a.offsetWidth) return;
-      chip.style.setProperty("--wA", Math.ceil(a.offsetWidth + 20 + 7 + 36) + "px"); chip.style.setProperty("--wB", Math.ceil(b.offsetWidth + 20 + 7 + 36) + "px");
+      var wA = Math.ceil(a.offsetWidth + 20 + 7 + 36);
+      chip.style.setProperty("--wA", wA + "px");
+      // the light is drawn at the chip's real size (stretching a canvas squashes the round ends into ovals)
+      if (chip._ringW !== wA) { chip._ringW = wA; ring(chip, 18, wA); } chip.style.setProperty("--wB", Math.ceil(b.offsetWidth + 20 + 7 + 36) + "px");
     }
     if (isToggle) { fitChip(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChip); if (window.ResizeObserver) new ResizeObserver(fitChip).observe(box); window.addEventListener("load", fitChip); }
     if (isToggle && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {

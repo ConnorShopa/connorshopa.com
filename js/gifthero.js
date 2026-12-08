@@ -111,9 +111,10 @@
         an(glow, [{ width: "0px", opacity: 1 }, { width: "343px", opacity: 1 }], 1200, HOLD_EASE);
         await T(1250); if (!alive()) return;
         // holding complete: "Sending", the amount row clears, the button gives way to a spinner
-        an(holdTxt, [{ opacity: 1 }, { opacity: 0 }], 200);
+        an(holdTxt, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-10px)" }], 160);   // "Hold to gift" clears first (it sits where "Sending" lands), so the two never show on top of each other
         an(btn, [{ opacity: 1 }, { opacity: 0 }], 400);
         an(amt, [{ opacity: 1 }, { opacity: 0 }], 350);
+        await T(170); if (!alive()) return;
         an(status, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 350);
         an(spin, [{ opacity: 0, transform: "scale(0.4)" }, { opacity: 1, transform: "none" }], 400);
         an(blob, [{ opacity: 0 }, { opacity: 0.5 }], 300, "linear");

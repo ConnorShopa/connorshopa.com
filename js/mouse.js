@@ -60,7 +60,7 @@
   var hideCall = null;
   var locked = false;    // true while the project card is using the dot (see window.bubble below)
   var ctl = null;        // the tween that is growing / shrinking the dot
-  var SEL = "a:not(.noLink):not(.hlOff), .viewClose, .viewHead, .viewNav, .projNav, .pill, .lockBtn:not(.dlBtn):not(.earlyBtn)";
+  var SEL = "a:not(.noLink):not(.hlOff), .viewClose, .viewBackArrow, .viewHead, .viewNav, .projNav, .pill, .lockBtn:not(.dlBtn):not(.earlyBtn)";
 
   // The dot is centred on its x / y; quickTo makes it trail whatever target we give it.
   gsap.set(dot, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
@@ -123,7 +123,7 @@
     var radius = (h / 2) * (1 - shape * (1 - ROUND_WIDE));
     if (inList) radius = radius * 0.8 + 4; // the project bubbles: a little less round, then 4px rounder
     // icon-only buttons (the view's close button and page chevrons) get a true circle around the icon instead of a pill
-    if (currentLink && (currentLink.classList.contains("viewClose") || currentLink.classList.contains("viewNav") || currentLink.classList.contains("projNav"))) {
+    if (currentLink && (currentLink.classList.contains("viewClose") || currentLink.classList.contains("viewBackArrow") || currentLink.classList.contains("viewNav") || currentLink.classList.contains("projNav"))) {
       w = h = Math.max(base.width, base.height) + 8;
       radius = w / 2;
     }

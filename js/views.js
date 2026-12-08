@@ -113,6 +113,11 @@
     var mainRow = makeRow(mainPgs, false);
     var subRows = {};
     var back = document.createElement("button"); back.type = "button"; back.className = "deckBack"; sec.appendChild(back);
+    // in a deep view the logo makes way for a back arrow (same cursor bubble as the close button)
+    var arrow = document.createElement("button"); arrow.type = "button"; arrow.className = "viewBackArrow"; arrow.setAttribute("aria-label", "Back");
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>';
+    sec.appendChild(arrow);
+    if (window.bindHover) window.bindHover(sec);   // the cursor bubble, same as the close button
     Object.keys(subGroups).forEach(function (name) {
       var sr = subRows[name] = makeRow(subGroups[name], true);
       subGroups[name].forEach(function (pg) { var l = labelEl(pg); if (l) l.removeAttribute("data-parent"); });
@@ -148,7 +153,7 @@
       deckBg = sec.style.getPropertyValue("--view-bg");
       if (!stepCtls[name]) {
         list.forEach(function (pg) {
-          pg.classList.remove("deckCard", "isActive", "hasBg"); pg.classList.add("is-on");
+          pg.classList.remove("deckCard", "isActive", "hasBg"); pg.classList.add("is-on"); pg.setAttribute("data-grp", name);
           pg.style.removeProperty("--card-bg"); pg.style.pointerEvents = "";
           var nm = pg.querySelector(".deckName"); if (nm && nm.parentNode) nm.parentNode.removeChild(nm);
           body.appendChild(pg);
@@ -159,20 +164,30 @@
       // each group of sub pages has its own tabs and pages: only the open group shows
       Object.keys(subGroups).forEach(function (k) { subGroups[k].forEach(function (pg) { pg.style.display = k === name ? "" : "none"; }); });
       sec.querySelectorAll(".ttTabs").forEach(function (t) { t.style.display = t._grp === name ? "" : "none"; });
-      subOpen = name; stepsOn = true;
-      ["giftHero", "giftRecv", "dedHero", "dedFlow"].forEach(function (k) { if (window[k]) window[k].init(sec); });
+      subOpen = name; stepsOn = true; sec.classList.toggle("noMenu", name === "Gifts & Dedications");
+      ["giftHero", "giftRecv", "dedHero", "dedFlow", "hpGal"].forEach(function (k) { if (window[k]) window[k].init(sec); });
       document.dispatchEvent(new CustomEvent("giftdeep:open"));   // restarts the paired phone animations from the top
       sec.classList.remove("ttDeck"); sec.classList.add("ttStepsOn", "subOpen");
       back.innerHTML = "<span aria-hidden=\"true\">&lsaquo;</span> " + name;
+      arrow.setAttribute("aria-label", "Back to " + name);
       stepCtl.reset(true);
+      fitGift();
     }
+    // the Gifts & Dedications sections are each as tall as the page they scroll in, so every one sits centred when scrolled to
+    function fitGift() {
+      sec.querySelectorAll(".pg:has(.giftStack)").forEach(function (pg) { var h = pg.clientHeight; if (h > 0) { pg.style.setProperty("--sh", h + "px"); pg.style.setProperty("--sw", pg.clientWidth + "px"); } });
+    }
+    window.addEventListener("resize", fitGift);
+    if (window.ResizeObserver) sec.querySelectorAll(".pg:has(.giftStack)").forEach(function (pg) { new ResizeObserver(fitGift).observe(pg); });
+    if (window.ResizeObserver) sec.querySelectorAll(".pg:has(.giftStack)").forEach(function (pg) { new ResizeObserver(fitGift).observe(pg); });
     function closeSub() {
       if (!subOpen) return;
       subOpen = null; stepsOn = false;
-      sec.classList.remove("ttStepsOn", "subOpen", "onShot"); sec.classList.add("ttDeck");
+      sec.classList.remove("ttStepsOn", "subOpen", "onShot", "noMenu"); sec.classList.add("ttDeck");
       sec.style.setProperty("--view-bg", deckBg);
     }
     back.addEventListener("click", closeSub);
+    arrow.addEventListener("click", closeSub);
 
     window.addEventListener("resize", function () {
       [mainRow].concat(Object.keys(subRows).map(function (k) { return subRows[k]; })).forEach(function (r) { r.track.scrollLeft = r.centreOf(Math.max(r.cur, 0)); r.movePill(Math.max(r.cur, 0), true); r.mark(); });
@@ -220,7 +235,7 @@
     });
     var parts = function (pg) {
       var txt = Array.prototype.slice.call(pg.querySelectorAll(".ttTxt"));
-      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone")); // case-study pictures come and go with their page, like the words
+      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone, .phCap, .hpTile")); // case-study pictures (and their captions) come and go with their page, like the words
       // a page that isn't a TouchTunes sentence (Nanni): its blocks of text and its pictures are what move
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
@@ -302,7 +317,7 @@
       // the pills bounce in, one after the other, once their words are arriving
       gsap.fromTo(inn.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 * d, ease: "back.out(0.6)", stagger: 0.12 * d, delay: 0.5 * d,
         onComplete: function () { busy = false; } });
-      cur = n;
+      cur = n; pgs.forEach(function (q) { q.scrollTop = 0; });
       sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot, .ttPhone"));
       pageBg(n); // the blank phone steps aside on pages that have their own picture
       markTab(true);
@@ -330,6 +345,11 @@
     var gone = function () { return sec.hidden || sec.style.visibility === "hidden"; };
     sec.addEventListener("wheel", function (e) {
       if (!on()) return;
+      var pg = pgs[cur]; // a page taller than the card scrolls inside itself first, and only steps to the next page once it is at the end
+      if (pg && pg.scrollHeight > pg.clientHeight + 2 && getComputedStyle(pg).overflowY !== "visible") {
+        var mx = pg.scrollHeight - pg.clientHeight;
+        if ((e.deltaY > 0 && pg.scrollTop < mx - 1) || (e.deltaY < 0 && pg.scrollTop > 0)) { e.preventDefault(); pg.scrollTop = Math.max(0, Math.min(mx, pg.scrollTop + e.deltaY)); return; }
+      }
       e.preventDefault();
       if (Math.abs(e.deltaY) < 12) return;
       go(e.deltaY > 0 ? 1 : -1);

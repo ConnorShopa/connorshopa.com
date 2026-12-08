@@ -203,14 +203,14 @@
   // ---- text floor: nothing readable in a project view is smaller than 14pt (18.67px). Mock-ups of an app's own screens
   // (the phones, the Nanni animations) are pictures of a product, so their small text stays as drawn ----
   var MIN_TEXT = 14 * 4 / 3;
-  var MOCKUP = ".phone, .ntRoot, .nnPhone, .ntMount, .nnMount, .ohPit, .ohBub, svg, canvas, video, .lottieBox";
+  var MOCKUP = ".phone, .ntRoot, .nnPhone, .ntMount, .nnMount, .ohPit, .ohBub, svg, canvas, video, .lottieBox, .ccHero, .giftHero, .dedHero, .dedFlow, .hpScreen, .hpGal, #view-touchtunes .pgMedia, [data-fixed-size], .ttPill.quote";   // anything inside a TouchTunes pgMedia is a picture or an animation of the app: its text is part of the drawing. Add data-fixed-size to any other element that must never be resized
   function enforceMinText(view) {
     if (!view) return;
     (view._minForced || []).forEach(function (el) { el.style.removeProperty("font-size"); });
     var forced = [], all = view.querySelectorAll("*");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.closest(MOCKUP)) continue;
+      if (el.closest(MOCKUP) && !el.matches("figcaption, .phCap")) continue;   // pictures and mock-ups keep the size they were drawn at; only real copy (and captions) is lifted to the floor
       var own = false;
       for (var c = el.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3 && c.nodeValue.trim()) { own = true; break; } }
       if (!own) continue;

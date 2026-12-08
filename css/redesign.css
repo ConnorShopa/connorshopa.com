@@ -3019,7 +3019,7 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 #view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero) .pgMedia { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; margin: 0 !important; grid-column: auto !important; grid-row: auto !important; justify-self: auto !important; align-self: auto !important; width: auto !important; max-width: none; }
 
 /* Onboarding hero: [ framed Lottie over the check-in card ] [ sign-up screen ]; sizes follow the hero's width (--u = 1px at 434px wide) */
-.ccHero { --u: calc(100cqw / 434); width: min(434px, calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px))); display: grid; grid-template-columns: 300fr 116fr; column-gap: 4.15%; align-items: center; transform: translateY(-14px); }
+.ccHero { --u: calc(var(--hw, 434px) / 434); width: min(434px, calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px))); display: grid; grid-template-columns: 300fr 116fr; column-gap: 4.15%; align-items: center; transform: translateY(-14px); }
 .ccHero .ccCol { display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--u)); }
 .ccHero .closest-card { width: 100%; }
 .ccHero .ccFrame { width: calc(204 * var(--u)); height: calc(158 * var(--u)); box-sizing: border-box; padding: calc(12 * var(--u)); border-radius: calc(26 * var(--u)); background: none; border: 0; pointer-events: none; }
@@ -3045,3 +3045,64 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 #view-touchtunes .pg.split .pgMedia.giftPhones figure { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; margin: 0; }
 #view-touchtunes .pg.split .pgMedia.giftPhones figcaption.phCap { font-weight: 600; font-size: clamp(12px, 1.15cqw, 16px); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.66); text-align: center; }
 #view-touchtunes .pg.split .pgMedia.giftPhones .phoneBlank.ttPhone { height: calc(var(--ph) * 1) !important; width: calc(var(--ph) * 0.4618) !important; flex: none; }
+/* Gifts & Dedications: centre the phones in the space between the left menu and the right edge of the project view */
+#view-touchtunes .pg.split:has(.giftPhones) { padding-right: 0 !important; }
+@container (min-width: 1001px) { #view-touchtunes .pg.split:has(.giftPhones) .pgMedia.giftPhones { margin-left: var(--tt-nav-w) !important; } }
+/* Hyper Pass deep view: the text beside the images is a fixed 20px */
+#view-touchtunes .pg.split[data-grp="Hyper Pass"] .ttHead { font-size: 20px !important; }
+
+/* TouchTunes deep view: a back arrow takes the logo's place in the top left, mirroring the close button */
+#view-touchtunes .viewBackArrow { display: none; position: absolute; top: 44px; left: 52px; z-index: 4; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; place-items: center; }
+#view-touchtunes.subOpen .viewBackArrow { display: grid; }
+#view-touchtunes.subOpen .viewHead { display: none !important; }
+@media (max-width: 700px) { #view-touchtunes .viewBackArrow { top: 20px; left: 20px; width: 40px; height: 40px; } }
+html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important; }
+/* a long quote stays one bubble: it wraps inside it instead of running under the phones */
+#view-touchtunes .pg.split[data-grp="Hyper Pass"] .ttPill.quote { font-size: 0.72em; white-space: normal; max-width: 100%; box-sizing: border-box; border-radius: 22px; line-height: 1.45; padding-top: 0.45em; padding-bottom: 0.5em; }
+/* Audience Validation: the sentence flows as one paragraph; each quote stays on its own line */
+#view-touchtunes .pg.split[data-grp="Hyper Pass"]:has(.ttPill.quote) .ttLine:not(:has(.quote)) { display: inline; }
+#view-touchtunes .pg.split[data-grp="Hyper Pass"]:has(.ttPill.quote) .ttLine:not(:has(.quote))::after { content: " "; }
+#view-touchtunes .pg.split[data-grp="Hyper Pass"]:has(.ttPill.quote) .ttLine:has(.quote) { margin-top: 10px; }
+#view-touchtunes .pg.split[data-grp="Hyper Pass"]:has(.ttPill.quote) .ttLine:has(.quote):first-of-type { margin-top: 14px; }
+/* the back arrow in the corner replaces the "‹ deep view title" pill */
+#view-touchtunes.subOpen .deckBack { display: none !important; }
+
+/* "You're closest to" is 60% white */
+#view-touchtunes .ccHero .closest-card .cc-label { color: rgba(255, 255, 255, 0.6); }
+/* Feedback Ideation: the sketch grid is tall, so it may use more of the page height */
+#view-touchtunes .pg.split .pgMedia .hpShot[alt^="Ideation"] { max-height: 74cqh; max-width: 44cqw; }
+/* A/B Testing: four phones in two groups (A, B) side by side. They are sized from the room left beside the text (never bigger than the other sections' phones) */
+@container (min-width: 1001px) { #view-touchtunes .pg.split:has(.abPhones) { grid-template-columns: max-content minmax(0, 1fr) !important; } }
+#view-touchtunes .pg.split .pgMedia.abPhones { container-type: inline-size; display: flex; justify-content: center; align-items: flex-start; gap: 72px; width: 100%; min-width: 0; max-width: none; justify-self: stretch; }
+#view-touchtunes .pg.split .pgMedia.abPhones .abGrp { display: grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 1.6cqh; justify-content: center; }
+#view-touchtunes .pg.split .pgMedia.abPhones figure { width: auto; height: auto; margin: 0; }
+#view-touchtunes .pg.split .pgMedia.abPhones .phoneBlank { width: min(calc((100cqw - 96px) / 4), calc(0.4618 * 54cqh)) !important; height: auto !important; }
+#view-touchtunes .pg.split .pgMedia.abPhones .phCap { grid-column: 1 / -1; text-align: center; font-weight: 600; font-size: 13px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.66); }
+@container (max-width: 1000px) { #view-touchtunes .pg.split .pgMedia.abPhones .phoneBlank { width: min(calc((100cqw - 96px) / 4), calc(0.4618 * min(44cqh, calc(62cqh - 150px)))) !important; } }
+
+
+/* the check-in card hero never grows past the size it was drawn at, so its text can't balloon out of the card */
+.ccHero { max-width: 434px !important; }
+/* Song Dedications is taller than the card: the page scrolls inside itself to reach the Dedicating animation under the phones */
+
+/* the sign-up screen sits in the same phone frame as the other deep views: real phone corners (the picture's own corners were cut too deep, so the screen's gradient fills behind them) and the thin stroke */
+.ccHero .ccPhone { position: relative; height: calc(250 * var(--u)); aspect-ratio: 375 / 812; border-radius: 6.6% / 3.05%; overflow: hidden; background: linear-gradient(180deg, #45337c 0%, #362a63 25%, #271d52 50%, #18133c 75%, #07061f 100%); filter: drop-shadow(0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.45)); pointer-events: none; }
+.ccHero .ccPhone .ccScreen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: none; }
+.ccHero .ccPhone::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 0 0 2px rgba(0, 0, 0, 0.32), inset 0 1px 0 1px rgba(255, 255, 255, 0.12); }
+
+/* the validation quotes: 12pt, regular weight, italic */
+#view-touchtunes .pg.split[data-grp="Hyper Pass"] .ttPill.quote, #view-touchtunes .pg.split[data-grp="Hyper Pass"] .ttPill.quote * { font-size: 12pt !important; font-weight: 400 !important; font-style: italic !important; }
+
+/* Gifts & Dedications: no menu or text. One page that scrolls naturally: three sections (credits, dedication, customize a dedication), each centred in the view */
+#view-touchtunes.noMenu { --tt-nav-w: 0px; }
+#view-touchtunes.noMenu .ttTabs, #view-touchtunes.noMenu .ttRule, #view-touchtunes.noMenu .ttNavWrap, #view-touchtunes.noMenu .deckDots { display: none !important; }
+#view-touchtunes .pg.split:has(.giftStack) { padding: 0 !important; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(100%, auto) !important; }
+#view-touchtunes .pg.split:has(.giftStack)::-webkit-scrollbar { display: none; }
+#view-touchtunes .pg.split:has(.giftStack) .pgText { display: none; }
+#view-touchtunes .pg.split .pgMedia.giftStack { grid-area: 1 / 1; position: relative !important; left: auto !important; top: auto !important; translate: none !important; transform: none !important; margin: 0 !important; display: flex !important; flex-direction: column; gap: 0 !important; width: 100%; max-width: none; align-self: start; justify-self: stretch; padding: 0; }
+#view-touchtunes .giftSec { overflow: hidden; --ph: min(calc(var(--sh, 100cqh) * 0.72), calc((var(--sw, 100cqw) - 10cqw) / 1.1)); flex: none; height: var(--sh, 100cqh); display: flex; align-items: center; justify-content: center; gap: 4cqw; box-sizing: border-box; }
+#view-touchtunes .giftSec.one { --ph: min(calc(var(--sh, 100cqh) * 0.7), calc((var(--sw, 100cqw) - 10cqw) / 1.0)); }
+#view-touchtunes .giftSec figure { width: auto; height: auto; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; }
+#view-touchtunes .giftSec figcaption.phCap { font-weight: 600; font-size: clamp(12px, 1.15cqw, 16px); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.66); text-align: center; }
+#view-touchtunes .giftSec .phoneBlank.ttPhone { height: var(--ph) !important; width: calc(var(--ph) * 0.4618) !important; flex: none; }
+#view-touchtunes .giftSec .dedFlow { height: calc(var(--ph) * 0.896) !important; width: calc(var(--ph) * 0.8) !important; flex: none; }
