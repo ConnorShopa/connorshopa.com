@@ -71,7 +71,7 @@
       var track = row.track = document.createElement("div"); track.className = "deckTrack" + (off ? " off" : "");
       pgs.forEach(function (pg, i) {
         pg.classList.add("deckCard"); pg.style.pointerEvents = "";
-        var bg = pg.querySelector("[data-bg]"); if (bg) pg.style.setProperty("--card-bg", bg.getAttribute("data-bg"));
+        var bg = pg.querySelector("[data-bg]"); if (bg) { pg.style.setProperty("--card-bg", bg.getAttribute("data-bg")); pg.classList.add("hasBg"); }
         track.appendChild(pg);
         pg.addEventListener("click", function () { if (row.cur !== i) row.goTo(i); else if (pg._open) pg._open(); });
       });
