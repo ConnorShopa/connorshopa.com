@@ -2762,3 +2762,6 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 
 /* Seeds: the pictures run at half size, centred */
 #view-seeds .pgMedia figure { width: 50%; align-self: center; }
+
+/* the "Scroll to see more" cue in TouchTunes is switched off for now (js/views.js still builds it; delete this rule to bring it back) */
+.ttScroll { display: none !important; }
