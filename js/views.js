@@ -51,54 +51,111 @@
 
   // TouchTunes as a deck: the same card, but each page is a card of its own in a row that scrolls sideways (wheel, swipe, arrows, dots).
   // The first card starts in the middle of the project view; the card in the middle is full size, the others sit back a little.
+  // A page with sub pages (Hyper Pass) is one card: opening it swaps the row for a second row of its sub pages, with a way back.
   function wireDeck(sec) {
     var body = sec.querySelector(".viewBody");
-    var pgs = Array.prototype.slice.call(body.querySelectorAll(".pg"));
+    var all = Array.prototype.slice.call(body.querySelectorAll(".pg"));
+    var SKIP_INTRO = true; // the Intro card is left out for now: set to false to bring it back
+    if (SKIP_INTRO && all.length > 1) { all[0].parentNode.removeChild(all[0]); all.shift(); }
     sec.classList.add("ttDeck");
-    var track = document.createElement("div"); track.className = "deckTrack";
-    pgs.forEach(function (pg, i) {
-      pg.classList.add("deckCard"); pg.style.pointerEvents = "";
-      var bg = pg.querySelector("[data-bg]"); if (bg) pg.style.setProperty("--card-bg", bg.getAttribute("data-bg"));
-      var l = pg.querySelector(".ttLabel");
-      if (l) { var par = l.getAttribute("data-parent"); if (par) l.textContent = par + " · " + l.textContent.trim(); }
-      track.appendChild(pg);
-      pg.addEventListener("click", function () { if (cur !== i) goTo(i); });
-    });
-    body.appendChild(track);
-    var dots = document.createElement("div"); dots.className = "deckDots";
-    var dotEls = pgs.map(function (pg, i) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "deckDot";
-      var l = pg.querySelector(".ttLabel"); b.setAttribute("aria-label", l ? l.textContent.trim() : "Page " + (i + 1));
-      b.addEventListener("click", function () { goTo(i); }); dots.appendChild(b); return b;
-    });
-    sec.appendChild(dots);
-    var cur = 0, raf = 0, lock = 0;
-    function centreOf(i) { var c = pgs[i]; return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; }
-    function mark() {
-      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
-      pgs.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      cur = best;
-      pgs.forEach(function (c, i) { c.classList.toggle("isActive", i === best); });
-      dotEls.forEach(function (b, i) { b.classList.toggle("on", i === best); });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function labelEl(pg) { return pg.querySelector(".ttLabel"); }
+    function labelOf(pg) { var l = labelEl(pg); return l ? l.textContent.trim() : ""; }
+    function parentOf(pg) { var l = labelEl(pg); return l ? (l.getAttribute("data-parent") || "") : ""; }
+    var mainPgs = [], subGroups = {};
+    all.forEach(function (pg) { var par = parentOf(pg); if (par) (subGroups[par] = subGroups[par] || []).push(pg); else mainPgs.push(pg); });
+
+    var active = null, subOpen = null;
+    function makeRow(pgs, off) {
+      var row = { pgs: pgs, cur: -1, pillX: null, raf: 0 };
+      var track = row.track = document.createElement("div"); track.className = "deckTrack" + (off ? " off" : "");
+      pgs.forEach(function (pg, i) {
+        pg.classList.add("deckCard"); pg.style.pointerEvents = "";
+        var bg = pg.querySelector("[data-bg]"); if (bg) pg.style.setProperty("--card-bg", bg.getAttribute("data-bg"));
+        track.appendChild(pg);
+        pg.addEventListener("click", function () { if (row.cur !== i) row.goTo(i); else if (pg._open) pg._open(); });
+      });
+      body.appendChild(track);
+      var dots = row.dots = document.createElement("div"); dots.className = "deckDots" + (off ? " off" : "");
+      row.dotEls = pgs.map(function (pg, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "deckDot"; b.setAttribute("aria-label", labelOf(pg) || "Page " + (i + 1));
+        b.addEventListener("click", function () { row.goTo(i); }); dots.appendChild(b); return b;
+      });
+      sec.appendChild(dots);
+      row.movePill = function () {}; // the active dot morphs into a bar by itself (CSS on .deckDot.on)
+      row.centreOf = function (i) { var c = pgs[i]; return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; };
+      row.mark = function (instant) {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        pgs.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        var changed = best !== row.cur; row.cur = best;
+        pgs.forEach(function (c, i) { c.classList.toggle("isActive", i === best); });
+        row.dotEls.forEach(function (b, i) { b.classList.toggle("on", i === best); });
+        if (changed || instant) row.movePill(best, instant);
+      };
+      row.goTo = function (i) {
+        i = Math.max(0, Math.min(pgs.length - 1, i));
+        track.scrollTo({ left: row.centreOf(i), behavior: reduce ? "auto" : "smooth" });
+      };
+      track.addEventListener("scroll", function () { cancelAnimationFrame(row.raf); row.raf = requestAnimationFrame(function () { row.mark(); }); }, { passive: true });
+      row.mark(true);
+      requestAnimationFrame(function () { row.mark(true); });
+      return row;
     }
-    function goTo(i) {
-      i = Math.max(0, Math.min(pgs.length - 1, i));
-      track.scrollTo({ left: centreOf(i), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
+    var mainRow = makeRow(mainPgs, false);
+    var subRows = {};
+    var back = document.createElement("button"); back.type = "button"; back.className = "deckBack"; sec.appendChild(back);
+    Object.keys(subGroups).forEach(function (name) {
+      var sr = subRows[name] = makeRow(subGroups[name], true);
+      subGroups[name].forEach(function (pg) { var l = labelEl(pg); if (l) l.removeAttribute("data-parent"); });
+      var parentCard = mainPgs.filter(function (p) { return labelOf(p) === name; })[0];
+      if (!parentCard) return;
+      parentCard.classList.add("hasSub");
+      var go = parentCard._open = function () { openSub(name); };
+      var ob = document.createElement("button"); ob.type = "button"; ob.className = "deckOpen"; ob.innerHTML = "Open <span aria-hidden=\"true\">&rsaquo;</span>";
+      ob.addEventListener("click", function (e) { e.stopPropagation(); if (parentCard.classList.contains("isActive")) go(); else mainRow.goTo(mainPgs.indexOf(parentCard)); });
+      parentCard.appendChild(ob);
+    });
+    active = mainRow;
+
+    function swap(from, to, showBack, name) {
+      [from.track, from.dots].forEach(function (e) { e.classList.add("off"); });
+      [to.track, to.dots].forEach(function (e) { e.classList.remove("off"); });
+      sec.classList.toggle("subOpen", showBack);
+      if (name) back.innerHTML = "<span aria-hidden=\"true\">&lsaquo;</span> " + name;
+      active = to;
+      requestAnimationFrame(function () { to.mark(true); });
     }
-    track.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
-    window.addEventListener("resize", function () { track.scrollLeft = centreOf(cur); mark(); });
-    mark();
+    function openSub(name) {
+      var sr = subRows[name]; if (!sr) return;
+      subOpen = name;
+      sr.track.scrollLeft = 0; sr.cur = -1;
+      swap(mainRow, sr, true, name);
+    }
+    function closeSub() {
+      if (!subOpen) return;
+      var sr = subRows[subOpen]; subOpen = null;
+      swap(sr, mainRow, false);
+    }
+    back.addEventListener("click", closeSub);
+
+    window.addEventListener("resize", function () {
+      [mainRow].concat(Object.keys(subRows).map(function (k) { return subRows[k]; })).forEach(function (r) { r.track.scrollLeft = r.centreOf(Math.max(r.cur, 0)); r.movePill(Math.max(r.cur, 0), true); r.mark(); });
+    });
+    var lock = 0;
     sec.addEventListener("wheel", function (e) {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes scroll the row themselves
       e.preventDefault();
       if (Math.abs(e.deltaY) < 12 || Date.now() < lock) return;
-      lock = Date.now() + 450; goTo(cur + (e.deltaY > 0 ? 1 : -1));
+      lock = Date.now() + 450; active.goTo(active.cur + (e.deltaY > 0 ? 1 : -1));
     }, { passive: false });
     document.addEventListener("keydown", function (e) {
       if (sec.hidden || sec.style.visibility === "hidden") return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); goTo(cur + 1); }
-      else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); goTo(cur - 1); }
-    });
+      if (e.key === "Escape" && subOpen) { e.preventDefault(); e.stopPropagation(); closeSub(); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); active.goTo(active.cur + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); active.goTo(active.cur - 1); }
+      else if ((e.key === "Enter") && !subOpen) { var c = mainRow.pgs[mainRow.cur]; if (c && c._open) { e.preventDefault(); c._open(); } }
+    }, true);
   }
 
   // "step" views (TouchTunes): the pages sit on top of each other and scroll / swipe / arrow keys / the tabs step between them.
