@@ -41,6 +41,9 @@
     el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0.9" }, gloss); el("stop", { offset: "0.5", "stop-color": "#fff", "stop-opacity": "0.08" }, gloss); el("stop", { offset: "1", "stop-color": "#fff", "stop-opacity": "0" }, gloss);
     var tg = el("linearGradient", { id: "e2Tile", x1: "0", y1: "0", x2: "0", y2: "320", gradientUnits: "userSpaceOnUse" }, defs);   // dark purple at the top falling to black
     el("stop", { offset: "0", "stop-color": "#2A0A5E" }, tg); el("stop", { offset: "0.55", "stop-color": "#0F0524" }, tg); el("stop", { offset: "1", "stop-color": "#000000" }, tg);
+    // the glow behind the icon is a purple-to-white gradient that drifts slowly round behind it
+    var gg = el("linearGradient", { id: "e2GlowGrad", x1: "-20", y1: "-20", x2: "340", y2: "340", gradientUnits: "userSpaceOnUse" }, defs);
+    [["0", "#A74FEF"], ["0.38", "#C07AFF"], ["0.5", "#FFFFFF"], ["0.62", "#C07AFF"], ["1", "#A74FEF"]].forEach(function (s) { el("stop", { offset: s[0], "stop-color": s[1] }, gg); });
     var dsf = el("filter", { id: "e2DotShadow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs); el("feGaussianBlur", { stdDeviation: "7" }, dsf);
     // embossed dots: a soft glow round the inside of the rim, a shadow inside the lower right and a highlight inside the upper left
     var em = el("filter", { id: "e2Emboss", filterUnits: "userSpaceOnUse", x: "-20", y: "-20", width: "360", height: "360" }, defs);
@@ -58,13 +61,13 @@
     var reveal = el("clipPath", { id: "e2Reveal" }, defs); var revR = el("rect", { x: "-20", y: "-20", width: "360", height: "360" }, reveal);
 
     // ---- the finished icon (hidden until the sketch hands over) ----
-    var root = el("g", {}, svg), fin = el("g", {}, root);
-    var glow = el("ellipse", { cx: "156", cy: "176", rx: "158", ry: "146", fill: "#B050FF", opacity: "0", filter: "url(#e2Blur)" }, fin);
+    var root = el("g", {}, svg), iconG = el("g", {}, root), fin = el("g", {}, iconG);
+    var glow = el("ellipse", { cx: "156", cy: "176", rx: "158", ry: "146", fill: "url(#e2GlowGrad)", opacity: "0", filter: "url(#e2Blur)" }, fin);
     var tileG = el("g", { "clip-path": "url(#e2Reveal)", opacity: "0" }, fin);
     var tilePath = el("path", { d: sq(320, R0, SM).d, fill: "url(#e2Tile)" }, tileG);
     var clipped = el("g", { "clip-path": "url(#e2Clip)" }, tileG);
     var shadow = el("g", { transform: "translate(-12 14)", filter: "url(#e2Shadow)", opacity: "0" }); fin.insertBefore(shadow, tileG);   // behind the tile
-    var shPath = el("path", { d: sq(320, R0, SM).d, fill: "#B050FF", stroke: "#B050FF", "stroke-width": "30", "stroke-linejoin": "round" }, shadow);
+    var shPath = el("path", { d: sq(320, R0, SM).d, fill: "url(#e2GlowGrad)", stroke: "url(#e2GlowGrad)", "stroke-width": "30", "stroke-linejoin": "round" }, shadow);
     var sheen = el("rect", { width: "320", height: "160", fill: "url(#e2Gloss)", opacity: "0.16" }, clipped);
     var edgePath = el("path", { d: sq(318, 0.5, SM, 1).d, fill: "none", stroke: "#fff", "stroke-opacity": "0.16", "stroke-width": "2" }, tileG);
     // each dot casts its own soft purple drop shadow onto the tile, behind it
@@ -96,6 +99,9 @@
     for (bp = 0; bp < 2; bp++) { var nx = []; for (bi = 0; bi < RN; bi++) { bs = 0; for (bk = -26; bk <= 26; bk++) bs += sm[(bi + bk + RN * 4) % RN]; nx.push(bs / 53); } sm = nx; }
     for (bi = 0; bi < RN; bi++) cum.push(cum[bi] + 1 / (1 + (CORNERS - 1) * sm[bi]));
     function headAt(p) { var T = cum[RN] * (p - Math.floor(p)), lo = 0, hi = RN; while (lo < hi) { var m = (lo + hi) >> 1; if (cum[m + 1] < T) lo = m + 1; else hi = m; } return lo + (T - cum[lo]) / (cum[lo + 1] - cum[lo] || 1); }
+    // when the light is at 3/4 of the top edge and at 1/4 of the way down the right edge: the corner rounds off in exactly the time it takes to glide across that stretch
+    function nearIdx(x, y) { var bi2 = 0, bd2 = 1e9; fp.forEach(function (q, qi) { var dd = Math.abs(q[0] - x) + Math.abs(q[1] - y); if (dd < bd2) { bd2 = dd; bi2 = qi; } }); return bi2; }
+    var cA = cum[nearIdx(W * 0.75, -4)] / cum[RN], cB = cum[nearIdx(W + 4, W * 0.25)] / cum[RN];
     var haloG = el("g", { filter: "url(#e2RingBlur)" }, ringG), tailG = el("g", {}, ringG), hs = [], ts = [];
     for (var ki = 0; ki < K; ki++) {
       var kt = 1 - ki / K, ka = Math.pow(kt, 1.7), kc = kt > 0.8 ? "255,255,255" : kt > 0.45 ? "225,190,255" : "167,79,239";
@@ -110,7 +116,7 @@
 
     // ---- the drafted linework ----
     var ink = "#EDE6FF";
-    var sk = el("g", { fill: "none", stroke: ink, "stroke-linecap": "round", "stroke-linejoin": "round" }, root);
+    var sk = el("g", { fill: "none", stroke: ink, "stroke-linecap": "round", "stroke-linejoin": "round" }, iconG);
     var strokes = [];
     function len0(p) { return p.getTotalLength(); }
     function path(d, w, o, dash) { var p = el("path", { d: d, "stroke-width": w, "stroke-opacity": o }, sk); if (dash) p.setAttribute("data-dash", dash); strokes.push(p); return p; }
@@ -142,13 +148,18 @@
       dots.push(circ(p[0], p[1], 22, 1.8, 0.95), circ(p[0], p[1], 22.8, 1, 0.45));
     });
 
+    // the app label, set under the finished icon like a home screen icon
+    var label = el("text", { x: "160", y: "372", "text-anchor": "middle", fill: "#FFFFFF", opacity: "0", "font-size": "40", "font-weight": "600", "letter-spacing": "0.4" }, root);
+    label.setAttribute("font-family", "'Proxima Nova', 'ProximaNova', -apple-system, 'SF Pro Text', system-ui, sans-serif"); label.textContent = "TouchTunes";
+    var ic = { s: 1, dy: 0 };
+    function placeIcon() { iconG.setAttribute("transform", "translate(0 " + ic.dy.toFixed(2) + ") translate(160 160) scale(" + ic.s.toFixed(4) + ") translate(-160 -160)"); }
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var tl = g.timeline({ paused: true, repeat: -1 });
     var len = new Map();
     strokes.forEach(function (p) { var L = p.getTotalLength(); len.set(p, L); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
     // every drawn line uses one bezier: a soft start, a quick middle and a very long, slow settle at the end, like butter
-    var BUTTER = "expo.out", SMOOTH = "power2.out";
-    try { if (window.CustomEase) { g.registerPlugin(window.CustomEase); window.CustomEase.create("e2Butter", "M0,0 C0.28,0 0.06,1 1,1"); window.CustomEase.create("e2Smooth", "M0,0 C0.36,0 0.12,1 1,1"); BUTTER = "e2Butter"; SMOOTH = "e2Smooth"; } } catch (e) {}
+    var BUTTER = "expo.out", SMOOTH = "power2.out", MORPH = "sine.inOut";
+    try { if (window.CustomEase) { g.registerPlugin(window.CustomEase); window.CustomEase.create("e2Butter", "M0,0 C0.28,0 0.06,1 1,1"); window.CustomEase.create("e2Smooth", "M0,0 C0.36,0 0.12,1 1,1"); window.CustomEase.create("e2Morph", "M0,0 C0.42,0 0.18,1 1,1"); BUTTER = "e2Butter"; SMOOTH = "e2Smooth"; MORPH = "e2Morph"; } } catch (e) {}
     // one continuous take: no camera moves and no cuts, the icon stays centred
     function draw(p, t, d, ease) {
       var L = len.get(p), o = { v: 0 };
@@ -176,9 +187,10 @@
     var ds = t0 + OD + 0.2, order = [2, 4, 1, 5, 3, 0];
     order.forEach(function (di, n) { var s0 = ds + n * 0.13; draw(dots[di * 2], s0, 0.6); draw(dots[di * 2 + 1], s0 + 0.1, 0.45); });
     // 2) the hand-over: the fill fades in and the ring light starts, and at the same moment the square icon rounds off into the iOS shape
-    var H = ds + order.length * 0.13 + 0.4, LAP = 4.8, out = H + 8.6;
-    tl.call(function () { outline.style.strokeDasharray = "none"; second[0].style.strokeDasharray = "none"; outline.style.strokeDashoffset = 0; second[0].style.strokeDashoffset = 0; }, null, H + 1.25);
-    tl.fromTo(mo, { m: 0 }, { m: 1, duration: 1.1, ease: "power2.inOut", immediateRender: false, onUpdate: function () { shapeAt(R0 + (RR - R0) * mo.m); setRingM(mo.m); } }, H + 1.3);   // the corners round off just as the light zips round the top right one
+    var H = ds + order.length * 0.13 + 0.4, LAP = 4.8, out = H + 10.6;
+    tl.call(function () { outline.style.strokeDasharray = "none"; second[0].style.strokeDasharray = "none"; outline.style.strokeDashoffset = 0; second[0].style.strokeDashoffset = 0; }, null, H + 0.3 + LAP * cA - 0.3);
+    tl.fromTo(mo, { m: 0 }, { m: 1, duration: LAP * (cB - cA) + 0.5, ease: MORPH, immediateRender: false, onUpdate: function () { shapeAt(R0 + (RR - R0) * mo.m); setRingM(mo.m); } }, H + 0.3 + LAP * cA - 0.25);   // the corners round off, on a soft bezier centred on the light's glide over the corner just as the light zips round the top right one
+    tl.to(ringG, { opacity: 0, duration: 1.0, ease: "sine.inOut" }, H + 0.3 + LAP * cB + 0.3);   // once the corner has rounded off, the ring light fades away
     tl.to(tileG, { opacity: 1, duration: 3.2, ease: "sine.inOut" }, H);
     tl.to(ringG, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, H + 0.3);
     var rp = { v: 0 }; tl.fromTo(rp, { v: 0 }, { v: (out - H - 0.3) / LAP * RN, duration: out - H - 0.3, ease: "none", immediateRender: false, onUpdate: function () { ringAt(headAt(rp.v / RN)); } }, H + 0.3);
@@ -190,11 +202,15 @@
       tl.fromTo(dotSh[i], { opacity: 0, attr: { r: 0 } }, { opacity: 0.38, attr: { r: 21 }, duration: 1.3, ease: "power2.out", immediateRender: false }, H + 4.2 + i * 0.15);
     });
     tl.to(glow, { opacity: 1, duration: 2.4, ease: "power2.out" }, H + 2.6);
+    var ga = { a: 0 }; tl.fromTo(ga, { a: 0 }, { a: 360 * (out - H - 2.6) / 8, duration: out - H - 2.6, ease: "none", immediateRender: false, onUpdate: function () { gg.setAttribute("gradientTransform", "rotate(" + ga.a.toFixed(1) + " 160 160)"); } }, H + 2.6);
     tl.to(shadow, { attr: { opacity: 1 }, duration: 1.8, ease: "power2.out" }, H + 5.4);
+    // once it has finished building, the icon slides up and grows a touch, and its name settles in underneath
+    tl.fromTo(ic, { s: 1, dy: 0 }, { s: 1.1, dy: -30, duration: 1.4, ease: SMOOTH, immediateRender: false, onUpdate: placeIcon }, H + 7.3);
+    tl.fromTo(label, { opacity: 0, attr: { y: 382 } }, { opacity: 1, attr: { y: 372 }, duration: 1.1, ease: SMOOTH, immediateRender: false }, H + 8.0);
     // a beat to look at it, then fade and begin again
     tl.to(svg, { opacity: 0, duration: 1.2, ease: "sine.inOut" }, out);
     tl.set(svg, { opacity: 1 }, out + 1.3);
-    tl.call(function () { g.set(tileG, { opacity: 0 }); g.set(ringG, { opacity: 0 }); ringAt(0); g.set([glow, shadow], { opacity: 0 }); g.set(dotEls, { opacity: 0, attr: { r: 0 } }); g.set(dotSh, { opacity: 0, attr: { r: 0 } }); resetStrokes(); }, null, out + 1.25);
+    tl.call(function () { ic.s = 1; ic.dy = 0; placeIcon(); g.set(label, { opacity: 0 }); g.set(tileG, { opacity: 0 }); g.set(ringG, { opacity: 0 }); ringAt(0); g.set([glow, shadow], { opacity: 0 }); g.set(dotEls, { opacity: 0, attr: { r: 0 } }); g.set(dotSh, { opacity: 0, attr: { r: 0 } }); resetStrokes(); }, null, out + 1.25);
     tl.to({}, { duration: 0.5 }, out + 1.4);
 
     if (reduce) { tl.progress((H + 5) / tl.duration()).pause(); return; }

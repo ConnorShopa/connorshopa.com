@@ -287,7 +287,7 @@
     });
     var parts = function (pg) {
       var txt = Array.prototype.slice.call(pg.querySelectorAll(".ttTxt"));
-      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone, .phCap, .phTitle, .hpTile, .hpHero")); // case-study pictures (and their captions) come and go with their page, like the words
+      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone, .phCap, .phTitle, .hpTile, .hpHero, .obStage")); // case-study pictures (and their captions) come and go with their page, like the words
       // a page that isn't a TouchTunes sentence (Nanni): its blocks of text and its pictures are what move
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
@@ -638,3 +638,4 @@
     if (!locked && proj.stepText && pages.length > 1 && window.matchMedia("(min-width: 901px)").matches && window.gsap) { sec._stepWired = true; wireSteps(sec); }
   });
 })();
+

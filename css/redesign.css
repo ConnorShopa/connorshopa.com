@@ -3199,7 +3199,7 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 .lotRow:last-child { align-items: flex-start; }
 
 /* TouchTunes Mobile > Workflow: Conversations + Sketching → Prototyping + Testing → Dev validation + Componentization → Handoff */
-#view-touchtunes .pg.split:has(.wfFlow) .pgMedia { position: static; width: 100%; min-width: 79.4cqw; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6cqh 12cqw 6cqh 9.6cqw; margin-right: -8cqw; box-sizing: border-box; justify-self: stretch; }
+#view-touchtunes .pg.split:has(.wfGroups) .pgMedia { position: static; width: 100%; min-width: 79.4cqw; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6cqh 12cqw 6cqh 9.6cqw; margin-right: -8cqw; box-sizing: border-box; justify-self: stretch; }
 .wfFlow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }
 @container (max-width: 1000px) { .wfFlow { flex-wrap: wrap; gap: 12px; } }
 .wfStage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 18px; min-width: 0; box-sizing: border-box; position: relative; border-radius: 28px; background: linear-gradient(180deg, #222222 0%, #000000 100%); color: #fff; text-align: center; }
@@ -3222,14 +3222,18 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 
 /* Onboarding: the Rubin Mac app, drawn like a macOS app icon (glassy gloss, fine edge, soft drop shadow) with its name underneath */
 .rubinApp { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.38)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); }
-.rubinIcon { position: relative; width: 168px; height: 168px; border-radius: 27.3%; overflow: hidden; }
+.rubinIcon { --k: 0.9; position: relative; width: 120px; height: 120px; border-radius: 27.3%; overflow: hidden; }
 .rubinIcon img { display: block; width: 100%; height: 100%; }
-.rubinIcon::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 38%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.0) 60%, rgba(0, 0, 0, 0.14) 100%); pointer-events: none; }
-.rubinIcon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.18); pointer-events: none; }
+/* macOS liquid glass: a bright glassy rim round the whole tile, a soft inner glow and a specular sheen high on the face */
+.rubinIcon::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 70% at 30% -8%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.1) 100%); pointer-events: none; }
+.rubinIcon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 30%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude; }
+.rubinIcon { box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35), inset 0 1.5px 3px rgba(255, 255, 255, 0.28), inset 0 -2px 4px rgba(255, 255, 255, 0.1); }
 .rubinApp figcaption { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 
 /* Workflow: Rubin sits above the flow */
-#view-touchtunes .pg.split:has(.wfFlow) .pgMedia { flex-direction: column; gap: 44px; }
+#view-touchtunes .pg.split:has(.wfGroups) .pgMedia { flex-direction: column; gap: 44px; }
 #view-touchtunes .pg.split .pgMedia .rubinIcon img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 
 /* TouchTunes Mobile card hero: the old app icon evolving into the new one */
@@ -3237,3 +3241,276 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 .evoHero svg { display: block; flex: none; width: min(134px, calc(var(--deck-w, 520px) * 0.294)); height: auto; aspect-ratio: 1; overflow: visible; }
 .wfApps { display: flex; align-items: flex-start; justify-content: center; gap: 44px; }
 .evoHero { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); }   /* the zoomed linework and the glow fade out at the edges instead of being cut */
+/* Figma's icon is white; the TouchTunes icon wears a yellow "Playground" badge */
+.rubinIcon.rubinWhite { box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12), inset 0 -5px 10px rgba(0, 0, 0, 0.07); }
+.rubinIcon .appBadge { position: absolute; z-index: 2; left: calc(100% - 25px); top: calc(100% - 25px); width: calc(70px * var(--k)); height: calc(24px * var(--k)); display: flex; align-items: center; justify-content: center; box-sizing: border-box; transform: translate(-50%, -50%) rotate(-45deg); border-radius: 50%; background: linear-gradient(180deg, #FFD23F 0%, #F9B13A 100%); color: #2B1500; font-family: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; font-size: calc(9px * var(--k)); font-weight: 900; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; text-shadow: 0 0 1px #FFF6CF, 0 0 1px #FFF6CF; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(170, 70, 0, 0.3), 0 2px 3px rgba(0, 0, 0, 0.5); }
+/* a thin cream keyline set in from the sticker's edge, like a printed fruit label */
+.rubinIcon .appBadge::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 1px solid rgba(255, 249, 220, 0.85); pointer-events: none; }
+.rubinIcon.rubinDev::after { opacity: 0.5; }
+.rubinIcon.rubinDev::before { opacity: 0.55; }
+
+/* TouchTunes Mobile > Onboarding: five screens in the phone frame, in a row, with a plain arrow between each */
+#view-touchtunes .pg.split:has(.obShots) .pgMedia.obShots { container-type: inline-size; flex-direction: column; gap: 3.2cqh; padding: 4cqh 5cqw 4cqh 4cqw; }
+.obFlow { --g: 12px; --b: 32px; display: flex; align-items: center; justify-content: center; gap: var(--g); width: 100%; }
+.obFlow figure { margin: 0; flex: 0 1 auto; }
+#view-touchtunes .pg.split .pgMedia.obShots .phoneBlank.ttPhone { width: min(calc((100cqw - 4 * (var(--b) + 2 * var(--g))) / 5), calc(0.4618 * 36cqh)) !important; height: auto !important; }
+.obArrow { position: relative; flex: none; width: var(--b); height: var(--b); display: grid; place-items: center; color: rgba(255, 255, 255, 0.6); }
+.obArrow svg { width: 16px; height: 16px; display: block; }
+.obFlow2 { gap: calc(var(--b) + 2 * var(--g)); }
+.obBlank { width: 100%; height: 100%; background: linear-gradient(160deg, #1d0b35 0%, #0b0414 60%, #000 100%); }
+.rubinApp figcaption { font-size: 13px; text-align: center; max-width: 130px; }
+.wfApps { gap: 22px; align-items: flex-start; }
+.wfApps > .wfPlus, .wfApps > .wfArrow { margin-top: 46px; }
+.wfApps > .wfPlus { font-size: 22px; }
+/* the Playground sticker is white; the Dev sticker keeps the yellow gradient */
+.rubinIcon .appBadge.white { background: linear-gradient(180deg, #FFFFFF 0%, #E4E4EA 100%); color: #1B1B24; text-shadow: none; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -2px 3px rgba(60, 60, 90, 0.2), 0 2px 3px rgba(0, 0, 0, 0.5); }
+.rubinIcon .appBadge.white::before { border-color: rgba(30, 30, 50, 0.18); }
+.rubinIcon .appBadge.hug { width: auto; padding: 0 calc(11px * var(--k)); left: calc(100% - 22px); top: calc(100% - 22px); }
+
+/* Workflow: two small tilted pairs of app icons, each with its title below */
+.wfGroups { display: flex; align-items: flex-start; justify-content: center; gap: 56px; }
+.wfGroup { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.wfIcons { display: flex; align-items: center; gap: 18px; }
+.wfGroups > .wfArrow { margin-top: 34px; }
+.wfGroup .rubinIcon { width: 96px; height: 96px; --k: 0.78; }
+.wfGroup .rubinApp:nth-of-type(1) .rubinIcon { transform: rotate(-6deg); }
+.wfGroup .rubinApp:nth-of-type(2) .rubinIcon { transform: rotate(5deg); }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 20px); top: calc(100% - 20px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 18px); top: calc(100% - 18px); }
+.wfGroup .wfPlus { font-size: 20px; }
+.wfTitle { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: #fff; text-align: center; white-space: nowrap; }
+.rubinIcon::after { opacity: 0.7; }
+.wfGroups { gap: 26px; }
+.wfGroup .rubinIcon { width: 88px; height: 88px; }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 18px); top: calc(100% - 18px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 16px); top: calc(100% - 16px); }
+.wfGroup .wfIcons { gap: 14px; }
+.wfSmall .wfIcons { gap: 10px; }
+.wfSmall .rubinIcon { width: 60px; height: 60px; }
+.wfSmall .rubinApp:nth-of-type(3) .rubinIcon { transform: rotate(-4deg); }
+.wfGroups > .wfArrow { margin-top: 30px; }
+
+.wfGroups { gap: 18px; }
+.wfGroup { gap: 20px; }
+.wfIcons { height: 76px; }
+.wfGroup .rubinIcon { width: 74px; height: 74px; --k: 0.62; }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 15px); top: calc(100% - 15px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 14px); top: calc(100% - 14px); }
+.wfGroup .wfIcons { gap: 12px; }
+.wfSmall .wfIcons { gap: 8px; }
+.wfSmall .rubinIcon { width: 48px; height: 48px; }
+.wfSmall .wfPlus { font-size: 16px; }
+.wfTitle { font-size: 15px; }
+.wfGroups > .wfArrow { margin-top: 26px; }
+.wfGroups > .wfArrow svg { width: 20px; height: 20px; }
+.wfGroup .rubinApp { filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.32)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+/* the tilted icons skip the glass layers (they don't turn with the icon) and get a hairline edge from the filter instead */
+.wfGroup .rubinIcon, .wfGroup .rubinIcon.rubinWhite { box-shadow: none; }
+.wfGroup .rubinIcon::before, .wfGroup .rubinIcon::after { display: none; }
+.wfGroup .rubinApp { filter: drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.55)) drop-shadow(0 8px 9px rgba(0, 0, 0, 0.32)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+
+/* the page's global image radius was rounding these tiles into near-circles: the tile's own clip does the rounding */
+.rubinIcon img { border-radius: 0 !important; }
+/* larger icons on the Workflow screen */
+.wfGroup .rubinIcon { width: 92px; height: 92px; --k: 0.76; }
+.wfIcons { height: 96px; }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 19px); top: calc(100% - 19px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 17px); top: calc(100% - 17px); }
+.wfSmall .rubinIcon { width: 64px; height: 64px; }
+.wfSmall .wfIcons { gap: 8px; }
+.wfGroups > .wfArrow { margin-top: 38px; }
+.wfGroups { gap: 14px; margin-left: 64px; }
+.wfGroup .rubinIcon { width: 82px; height: 82px; --k: 0.68; }
+.wfIcons { height: 86px; }
+.wfGroup .wfIcons { gap: 10px; }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 17px); top: calc(100% - 17px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 15px); top: calc(100% - 15px); }
+.wfSmall .rubinIcon { width: 58px; height: 58px; }
+.wfSmall .wfIcons { gap: 6px; }
+.wfTitle { font-size: 14.5px; }
+.wfGroups > .wfArrow { margin-top: 33px; }
+.wfSmall .rubinIcon { --k: 0.5; }
+.wfSmall .rubinIcon .appBadge.hug { left: calc(100% - 12px); top: calc(100% - 12px); }
+/* four clusters: tighten so the whole row sits between the menu and the right edge */
+.wfGroups { gap: 12px; margin-left: 20px; }
+.wfGroup .rubinIcon { width: 68px; height: 68px; --k: 0.56; }
+.wfIcons { height: 72px; }
+.wfGroup .wfIcons { gap: 8px; }
+.wfGroup .rubinIcon .appBadge { left: calc(100% - 14px); top: calc(100% - 14px); }
+.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 13px); top: calc(100% - 13px); }
+.wfSmall .rubinIcon { width: 50px; height: 50px; --k: 0.45; }
+.wfSmall .rubinIcon .appBadge.hug { left: calc(100% - 10px); top: calc(100% - 10px); }
+.wfSmall .wfIcons { gap: 5px; }
+.wfTitle { font-size: 13.5px; }
+.wfGroup { gap: 18px; }
+.wfGroups > .wfArrow { margin-top: 26px; }
+.wfGroups > .wfArrow svg { width: 18px; height: 18px; }
+.wfGroups { margin-left: 120px; }
+
+/* Onboarding: one row of phones and a Condense button under it (the blank screen waits in the middle) */
+.obFlow { position: relative; }
+.obFlow2 { display: none; }
+#view-touchtunes .pg.split .pgMedia.obShots .phoneBlank.ttPhone { width: min(calc((100cqw - 4 * (var(--b) + 2 * var(--g))) / 5), calc(0.4618 * 54cqh)) !important; }
+.obFlow > figure { position: relative; will-change: transform; }
+.obBlankFig { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; pointer-events: none; margin: 0; z-index: 20; }
+.obCondense { appearance: none; border: 0; cursor: pointer; padding: 9px 20px 10px; border-radius: 999px; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; letter-spacing: 0.01em; color: #fff; background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); transition: background 0.2s ease; position: relative; z-index: 30; }
+.obCondense:hover { background: rgba(255, 255, 255, 0.2); }
+.obFlow > figure.obBlankFig { position: absolute; }
+
+/* Workflow: every app icon sits on one ring, in workflow order from the top, clockwise; the stages are listed in the middle */
+.wfGroups.isRing { margin-left: 0; gap: 0; display: block; }
+.wfRing.wfGroup { --R: min(188px, 25vh); --n: 9; position: relative; display: block; width: calc(var(--R) * 2 + 96px); height: calc(var(--R) * 2 + 96px); gap: 0; }
+.wfRing .rubinApp { position: absolute; left: 50%; top: 50%; margin: -38px 0 0 -38px; transform: rotate(calc(var(--i) * 360deg / var(--n))) translateY(calc(var(--R) * -1)) rotate(calc(var(--i) * -360deg / var(--n))); }
+.wfRing.wfGroup .rubinIcon { width: 76px; height: 76px; --k: 0.64; }
+.wfRing.wfGroup .rubinApp:nth-of-type(odd) .rubinIcon { transform: rotate(-5deg); }
+.wfRing.wfGroup .rubinApp:nth-of-type(even) .rubinIcon { transform: rotate(5deg); }
+.wfRing.wfGroup .rubinIcon .appBadge { left: calc(100% - 16px); top: calc(100% - 16px); }
+.wfRing.wfGroup .rubinIcon .appBadge.hug { left: calc(100% - 14px); top: calc(100% - 14px); }
+.wfCenter { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.wfCenter p { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; text-align: center; }
+.wfCenter p + p::before { content: ""; display: block; width: 1px; height: 8px; margin: 0 auto 9px; background: rgba(255, 255, 255, 0.3); }
+
+/* the page container switches pointer events off for its contents, so the toggle turns them back on */
+.obToggle { pointer-events: auto; appearance: none; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; padding: 6px 4px; position: relative; z-index: 30; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; letter-spacing: 0.01em; color: #fff; }
+.obToggle .obTxt { opacity: 0.5; transition: opacity 0.25s ease; }
+.obToggle[aria-checked="false"] .obTxt:first-child, .obToggle[aria-checked="true"] .obTxt:last-child { opacity: 1; }
+.obTrack { position: relative; width: 44px; height: 24px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); transition: background 0.25s ease; }
+.obTrack i { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: transform 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.obToggle[aria-checked="true"] .obTrack { background: #9B5CFF; }
+.obToggle[aria-checked="true"] .obTrack i { transform: translateX(20px); }
+.obToggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 999px; }
+
+/* Onboarding: the phones, the blank "new flow" phone and the toggle share one centred stage */
+.obStage { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.obStage .obFlow { width: 100%; }
+.obStage { --g: 12px; --b: 32px; }
+.obStage .obBlankFig, .obStage > figure.obBlankFig { left: 0; right: 0; top: 0; margin: 0 auto; width: max-content; translate: none; }
+.obStage .obToggle { margin-top: 96px; }
+
+/* the new-flow phone: the onboarding animation sits at the top of its screen */
+.obBlank { position: relative; overflow: hidden; }
+.obBlank .obNewLot { position: absolute; left: 0; right: 0; top: 9%; width: 100%; margin: 0; aspect-ratio: 340 / 266; }
+.obBlank .obNewLot svg { display: block; width: 100%; height: 100%; }
+
+/* the new-flow phone runs a live sign-in flow: sign in screen (state 1) -> map (state 2). Everything is drawn on the 750px-wide design grid and scaled with the phone (--u = 1 design px) */
+.obBlank { container-type: inline-size; background: linear-gradient(180deg, #1F1040 0%, #160A2D 52%, #0A0414 100%); font-family: "Proxima Nova", "Host Grotesk", -apple-system, system-ui, sans-serif; color: #fff; }
+.obBlank .obScr { --u: calc(100cqw / 750); position: absolute; inset: 0; transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.45s ease; }
+.obBlank .obS2 { transform: translateX(100%); }
+.obBlank .obS2 img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; cursor: pointer; }
+.obBlank[data-step="2"] .obS1, .obBlank[data-step="3"] .obS1 { transform: translateX(-28%); opacity: 0; }
+.obBlank[data-step="2"] .obS2 { transform: none; }
+.obBlank .obNewLot { left: 12%; right: auto; width: 76%; top: calc(var(--u) * 34); }
+.obBlank button { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.obBlank .obS1 > * { position: absolute; }
+.obBlank .obTerms { left: calc(var(--u) * 32); top: calc(var(--u) * 540); margin: 0; width: calc(var(--u) * 630); font-size: calc(var(--u) * 26.5); letter-spacing: -0.015em; line-height: 1.14; white-space: nowrap; font-weight: 500; color: rgba(255, 255, 255, 0.95); }
+.obBlank .obChk { right: calc(var(--u) * 32); top: calc(var(--u) * 556); width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: calc(var(--u) * 11); background: #fff; display: grid; place-items: center; }
+.obBlank .obChk svg { width: 80%; height: 80%; opacity: 1; }
+.obBlank .obChk[aria-pressed="false"] svg { opacity: 0; }
+.obBlank .obBtn { left: calc(var(--u) * 48); width: calc(var(--u) * 654); height: calc(var(--u) * 120); border-radius: 999px; background: #fff; color: #10203F; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 20); font-size: calc(var(--u) * 36); font-weight: 700; box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(0, 0, 0, 0.3); }
+.obBlank .obBtn svg { width: calc(var(--u) * 48); height: calc(var(--u) * 48); flex: none; }
+.obBlank .obGoogle { top: calc(var(--u) * 678); }
+.obBlank .obFb { top: calc(var(--u) * 814); }
+.obBlank .obOr { left: calc(var(--u) * 32); right: calc(var(--u) * 32); top: calc(var(--u) * 980); height: calc(var(--u) * 40); display: flex; align-items: center; gap: calc(var(--u) * 16); }
+.obBlank .obOr i { flex: 1; height: 0; border-top: calc(var(--u) * 2) solid rgba(255, 255, 255, 0.4); }
+.obBlank .obOr span { font-size: calc(var(--u) * 28); color: rgba(255, 255, 255, 0.7); }
+.obBlank .obTabs { left: calc(var(--u) * 32); top: calc(var(--u) * 1076); display: flex; gap: calc(var(--u) * 48); }
+.obBlank .obTabs button { position: relative; font-size: calc(var(--u) * 32); font-weight: 700; color: rgba(255, 255, 255, 0.55); padding-bottom: calc(var(--u) * 16); }
+.obBlank .obTabs button.on { color: #fff; }
+.obBlank .obTabs button.on::after { content: ""; position: absolute; left: calc(var(--u) * 4); right: calc(var(--u) * 4); bottom: 0; height: calc(var(--u) * 6); border-radius: 999px; background: #fff; }
+.obBlank .obEmail { left: calc(var(--u) * 32); top: calc(var(--u) * 1200); width: calc(var(--u) * 686); height: calc(var(--u) * 143); border-radius: 999px; border: calc(var(--u) * 2.5) solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; padding-left: calc(var(--u) * 48); box-sizing: border-box; }
+.obBlank .obEmail span { font-size: calc(var(--u) * 38); font-weight: 700; color: rgba(255, 255, 255, 0.4); }
+.obBlank .obCont { left: calc(var(--u) * 169); top: calc(var(--u) * 1393); width: calc(var(--u) * 412); height: calc(var(--u) * 118); border-radius: 999px; background: #4B4A63; color: #1A2744; font-size: calc(var(--u) * 34); font-weight: 700; }
+/* the phone only takes clicks while the new flow is showing */
+.obBlankFig .obBlank, .obBlankFig .obBlank * { pointer-events: none; }
+.obStage:has(.obToggle[aria-checked="true"]) .obBlankFig .obBlank button, .obStage:has(.obToggle[aria-checked="true"]) .obBlankFig .obBlank img { pointer-events: auto; }
+
+/* the new flow plays as an animation: the onboarding Lottie, then the album art, then the sign-in screen builds itself, types an email and slides to the map */
+
+.obBlank .obArt { position: absolute; left: 0; right: 0; top: calc(var(--u) * 96); margin: 0 auto; width: calc(var(--u) * 340); height: auto; opacity: 0; border-radius: 0 !important; pointer-events: none; }
+.obBlank .obNewLot { margin: 0; }
+.obBlank .obEmail .obTyped { font-size: calc(var(--u) * 38); font-weight: 700; color: #fff; white-space: nowrap; }
+.obBlank .obEmail.typing .obPh { display: none; }
+.obBlank .obEmail.typing { border-color: rgba(255, 255, 255, 0.85); }
+.obBlank .obCont { transition: background 0.3s ease, color 0.3s ease; }
+.obBlank .obCont.ready { background: #fff; color: #10203F; }
+.obBlank .obS2 img { cursor: default; }
+.obStage:has(.obToggle[aria-checked="true"]) .obBlankFig .obBlank button, .obStage:has(.obToggle[aria-checked="true"]) .obBlankFig .obBlank img { pointer-events: none; }
+#view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone .obBlank img.obArt { position: absolute; width: calc(var(--u) * 340); height: auto; max-width: none; object-fit: contain; }
+
+/* new-flow results note: same ttHead / ttPill text styling as the rest of the TouchTunes view */
+.obStage .obNote { position: absolute; left: 0; top: 20px; width: max-content; opacity: 0; transform: translateX(-14px); pointer-events: none; transition: opacity .6s ease, transform .6s ease; }
+.obStage:has(.obToggle[aria-checked="true"]) .obNote { opacity: 1; transform: none; transition-delay: .9s; }
+.obNote .ttHead { margin: 0; text-align: left; }
+
+/* animation: smaller, centred between the device top and the top of the terms row */
+.obBlank .obNewLot { left: 0; right: 0; margin: 0 auto; width: calc(var(--u) * 400); top: calc(var(--u) * 114); }
+.obBlank .obArt { width: calc(var(--u) * 300); top: calc(var(--u) * 116); }
+.obNote .ttHead, .obNote .ttLine { text-align: left; }
+.obBlank .obBtn, .obBlank .obCont { letter-spacing: -0.02em; font-weight: 700; }
+.obBlank .obBtn { font-size: calc(var(--u) * 37); box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 18) rgba(0, 0, 0, 0.38); }
+.obBlank .obBtn { font-size: calc(var(--u) * 35); letter-spacing: -0.005em; border-radius: calc(var(--u) * 46); height: calc(var(--u) * 120); }
+.obBlank .obCont { border-radius: calc(var(--u) * 46); letter-spacing: -0.005em; font-size: calc(var(--u) * 34); }
+#view-touchtunes .pg.split .obNote .ttHead, .obNote .ttHead { font-size: 16pt; }
+
+/* new flow, screens 2 and 3: the 5-digit code, then "Ready to play" */
+.obBlank .obS2 img { display: none; }
+.obBlank .obS3 { transform: translateX(100%); display: grid; place-items: center; }
+.obBlank[data-step="2"] .obS2 { transform: none; }
+.obBlank[data-step="3"] .obS2 { transform: translateX(-28%); opacity: 0; }
+.obBlank[data-step="3"] .obS3 { transform: none; }
+.obBlank .obS2 > * { position: absolute; margin: 0; }
+.obBlank .obCTitle { left: calc(var(--u) * 48); right: calc(var(--u) * 48); top: calc(var(--u) * 360); font-size: calc(var(--u) * 56); font-weight: 700; letter-spacing: -0.02em; color: #fff; text-align: center; }
+.obBlank .obCSub { left: calc(var(--u) * 72); right: calc(var(--u) * 72); top: calc(var(--u) * 452); font-size: calc(var(--u) * 30); line-height: 1.35; color: rgba(255, 255, 255, 0.65); text-align: center; }
+.obBlank .obDigits { left: calc(var(--u) * 60); right: calc(var(--u) * 60); top: calc(var(--u) * 600); display: flex; justify-content: space-between; }
+.obBlank .obDig { position: relative; width: calc(var(--u) * 110); height: calc(var(--u) * 148); border-radius: calc(var(--u) * 28); border: calc(var(--u) * 2.5) solid rgba(255, 255, 255, 0.35); box-sizing: border-box; overflow: hidden; display: grid; place-items: center; transition: border-color 0.2s ease; }
+.obBlank .obDig.on { border-color: rgba(255, 255, 255, 0.9); }
+.obBlank .obDig i, .obBlank .obDig b { grid-area: 1 / 1; font-style: normal; font-weight: 700; font-size: calc(var(--u) * 72); color: #fff; line-height: 1; }
+.obBlank .obReadyTxt { font-size: calc(var(--u) * 64); font-weight: 700; letter-spacing: -0.02em; color: #fff; opacity: 0; }
+.obMapPhone { margin-right: 56px; }
+.obBlank .obEmail { border-radius: calc(var(--u) * 46); }
+
+/* Social & Profile: the social-event animations first, then gifting credits and dedications */
+#view-touchtunes .giftSec.lotSec .lotGrid { max-height: 86%; }
+#view-touchtunes .pg.split:has(.giftStack) { padding-left: 20% !important; box-sizing: border-box; }
+#view-touchtunes .pg.split:has(.giftStack) { align-content: start !important; place-items: start stretch; }
+
+/* new flow: the code boxes replace the sign-in options on the same screen */
+.obBlank .obCTitle, .obBlank .obCSub, .obBlank .obDigits, .obBlank .obVerify { opacity: 0; }
+.obBlank .obS1 .obCTitle { left: calc(var(--u) * 48); right: calc(var(--u) * 48); top: calc(var(--u) * 700); margin: 0; font-size: calc(var(--u) * 52); font-weight: 700; letter-spacing: -0.02em; color: #fff; text-align: center; }
+.obBlank .obS1 .obCSub { left: calc(var(--u) * 72); right: calc(var(--u) * 72); top: calc(var(--u) * 786); margin: 0; font-size: calc(var(--u) * 28); line-height: 1.35; color: rgba(255, 255, 255, 0.65); text-align: center; }
+.obBlank .obS1 .obDigits { left: calc(var(--u) * 60); right: calc(var(--u) * 60); top: calc(var(--u) * 940); display: flex; justify-content: space-between; }
+.obBlank .obVerify { left: calc(var(--u) * 169); top: calc(var(--u) * 1393); width: calc(var(--u) * 412); height: calc(var(--u) * 118); border-radius: calc(var(--u) * 46); background: #4B4A63; color: #1A2744; font-size: calc(var(--u) * 34); font-weight: 700; letter-spacing: -0.005em; transition: background 0.3s ease, color 0.3s ease; }
+.obBlank .obVerify.ready { background: #fff; color: #10203F; }
+.obLocPhone { margin-right: 40px; }
+#view-touchtunes .pgMedia:has(.obLocPhone) { box-sizing: border-box; padding-left: 17%; }
+#view-touchtunes .pgMedia:has(.obLocPhone) .obMapPhone { margin-right: 32px; }
+#view-touchtunes .pgMedia:has(.obLocPhone) .obLocPhone { margin-right: 24px; }
+
+/* the results note sits centred below the phone and toggle */
+.obStage .obNote { left: 0; right: 0; top: calc(100% + 28px); width: auto; display: flex; justify-content: center; }
+.obNote .ttHead, .obNote .ttLine { text-align: center; }
+/* Places: the install-to-play result under the phones */
+.obNote .ttHead { line-height: 1.55; }
+.obStage { margin-top: -140px; }
+#view-touchtunes .pgMedia:has(.plNoteText) figure:has(.ccHero) { position: relative; }
+.plNoteText { position: absolute; top: 100%; left: 0; right: 0; margin: 28px 0 0; text-align: center; white-space: nowrap; font-size: 16pt; font-weight: 500; line-height: 2.05; letter-spacing: -0.015em; color: #FAFAFA; }
+.obNote .ttHead { line-height: 1.4; }
+.obStage { margin-top: -200px; }
+.obStage .obNote { top: calc(100% + 12px); }
+.plNoteText { display: flex !important; flex-direction: row !important; justify-content: center; align-items: center; gap: 0.3em; direction: ltr; }
+.plNoteText .ttPill { order: 0 !important; }
+
+/* the album art is sixteen separate covers that pop in one by one */
+.obBlank .obArt { aspect-ratio: 314 / 321; height: auto; width: calc(var(--u) * 300); top: calc(var(--u) * 116); }
+.obBlank .obArt img { position: absolute; max-width: none !important; max-height: none !important; border-radius: 0 !important; transform-origin: 50% 50%; pointer-events: none; object-fit: fill; }
+.obBlank .obNewLot { top: calc(var(--u) * 229); }
+
+/* social + dedication-customize animations sit inside phone screens too */
+#view-touchtunes .giftSec.lotSec .lotPhone { height: var(--ph, 70cqh); aspect-ratio: 9 / 19.5; width: auto; background: linear-gradient(#1c0f3a, #0d0720); display: grid; place-items: center; padding: 6% 5%; box-sizing: border-box; }
+#view-touchtunes .giftSec.lotSec .lotPhone .lotGrid { max-height: 100%; width: 100%; }
+#view-touchtunes .giftSec .dedFig .phoneBlank.ttPhone { height: var(--ph, 70cqh); aspect-ratio: 9 / 19.5; width: auto; background: #0d0720; }
+#view-touchtunes .pgMedia.giftStack { justify-content: flex-start !important; }
+#view-touchtunes .giftSec.lotSec .lotPhone { aspect-ratio: 4 / 5; border-radius: 5% / 4%; }
+
+.obNote .ttHead, .obNote .ttLine { white-space: nowrap; }
+.obNote .ttHead { display: flex; flex-direction: column; align-items: center; }
