@@ -46,13 +46,13 @@
     var em = el("filter", { id: "e2Emboss", filterUnits: "userSpaceOnUse", x: "-20", y: "-20", width: "360", height: "360" }, defs);
     el("feGaussianBlur", { in: "SourceAlpha", stdDeviation: "5", result: "gb" }, em);
     el("feComposite", { in: "SourceAlpha", in2: "gb", operator: "out", result: "gi" }, em);
-    el("feFlood", { "flood-color": "#FFC4FF", "flood-opacity": "0.5", result: "gc" }, em); el("feComposite", { in: "gc", in2: "gi", operator: "in", result: "glow" }, em);
+    el("feFlood", { "flood-color": "#FFC4FF", "flood-opacity": "0.2", result: "gc" }, em); el("feComposite", { in: "gc", in2: "gi", operator: "in", result: "glow" }, em);
     el("feOffset", { in: "SourceAlpha", dx: "-1.5", dy: "-4", result: "so" }, em); el("feGaussianBlur", { in: "so", stdDeviation: "3", result: "sb" }, em);
     el("feComposite", { in: "SourceAlpha", in2: "sb", operator: "out", result: "si" }, em);
-    el("feFlood", { "flood-color": "#2A0058", "flood-opacity": "0.75", result: "sc" }, em); el("feComposite", { in: "sc", in2: "si", operator: "in", result: "shade" }, em);
+    el("feFlood", { "flood-color": "#2A0058", "flood-opacity": "0.3", result: "sc" }, em); el("feComposite", { in: "sc", in2: "si", operator: "in", result: "shade" }, em);
     el("feOffset", { in: "SourceAlpha", dx: "1.5", dy: "3", result: "ho" }, em); el("feGaussianBlur", { in: "ho", stdDeviation: "2", result: "hb" }, em);
     el("feComposite", { in: "SourceAlpha", in2: "hb", operator: "out", result: "hi" }, em);
-    el("feFlood", { "flood-color": "#FFFFFF", "flood-opacity": "0.55", result: "hc" }, em); el("feComposite", { in: "hc", in2: "hi", operator: "in", result: "light" }, em);
+    el("feFlood", { "flood-color": "#FFFFFF", "flood-opacity": "0.2", result: "hc" }, em); el("feComposite", { in: "hc", in2: "hi", operator: "in", result: "light" }, em);
     var emm = el("feMerge", {}, em); ["SourceGraphic", "glow", "shade", "light"].forEach(function (n) { el("feMergeNode", { in: n }, emm); });
     var clip = el("clipPath", { id: "e2Clip" }, defs); el("path", { d: sq(320, RR, SM).d }, clip);
     var reveal = el("clipPath", { id: "e2Reveal" }, defs); var revR = el("rect", { x: "-20", y: "-20", width: "360", height: "360" }, reveal);
@@ -175,15 +175,15 @@
     // The picture still cuts, but the camera breathes through it like an operator re-framing: it eases back a little as the picture dips out
     // (preS), then the new framing arrives from slightly further out and eases in on a long bezier-style curve as the picture comes back.
     function cut(at, fn, preS, to, still) {   // still: keep the same scale across the cut, only the view moves (no zoom change)
-      tl.to(svg, { opacity: 0, duration: 0.35, ease: "power1.in" }, at).call(fn, null, at + 0.35).to(svg, { opacity: 1, duration: 0.4, ease: "power1.out" }, at + 0.35);
-      if (!still) tl.to(cam, { s: preS, duration: 0.35, ease: "power2.in", onUpdate: apply }, at);
-      tl.fromTo(cam, still ? { s: to.s, fx: to.fx, fy: to.fy + 16 } : { s: to.s * 0.78, fx: to.fx, fy: to.fy }, { s: to.s, fx: to.fx, fy: to.fy, duration: 0.8, ease: "power3.out", immediateRender: false, onUpdate: apply }, at + 0.35);
-      return at + 1.15;
+      tl.to(svg, { opacity: 0, duration: 0.8, ease: "sine.inOut" }, at).call(fn, null, at + 0.8).to(svg, { opacity: 1, duration: 0.9, ease: "sine.inOut" }, at + 0.8);
+      if (!still) tl.to(cam, { s: preS, duration: 0.8, ease: "sine.inOut", onUpdate: apply }, at);
+      tl.fromTo(cam, still ? { s: to.s, fx: to.fx, fy: to.fy + 16 } : { s: to.s * 0.78, fx: to.fx, fy: to.fy }, { s: to.s, fx: to.fx, fy: to.fy, duration: 1.6, ease: SMOOTH, immediateRender: false, onUpdate: apply }, at + 0.8);
+      return at + 2.4;
     }
     var sketchA = cons.concat(dims, rad, second), sketchB = tri.concat(crosses);
     // sequence 2: the construction is gone, the outline stays; a calm, slow drift while the triangle and the dots are drawn
     var B = cut(t + OD + 0.25, function () {}, 1.15, { s: 1.35, fx: 166, fy: 160 });
-    tl.to(sketchA, { opacity: 0, duration: 1.8, ease: "sine.inOut" }, B + 0.3);   // the construction lines are not cut away, they melt out
+    tl.to(sketchA, { opacity: 0, duration: 2.8, ease: "sine.inOut" }, B + 0.3);   // the construction lines are not cut away, they melt out
     tl.to(cam, { s: 1.75, fx: 152, fy: 160, duration: 2.45, ease: "sine.inOut", onUpdate: apply }, B);
     tri.forEach(function (p, i) { draw(p, B + 0.2 + i * 0.14, 0.3, 0); });
     // the dots draw in a close, overlapping stagger, from the bottom left dot up through the shape to the top dot
@@ -197,26 +197,26 @@
     var C = cut(dt + 0.35, function () {}, 1.75, { s: 1.75, fx: 160, fy: 78 }, true);   // same scale as the dots sequence; the view just lands on the top of the icon
     var tEnd = C + 0.15;
     // 4) the hand-over: the black fill fades in slowly while the ring light runs round the icon, and the camera sits in on the top right corner for it
-    var H = tEnd + 0.1, LAP = 4.8, out = H + 6.6;
-    tl.to(tileG, { opacity: 1, duration: 2.4, ease: "sine.inOut" }, H);
-    tl.to(ringG, { opacity: 1, duration: 0.5, ease: "power1.out" }, H + 0.2);
-    var rp = { v: 0 }; tl.fromTo(rp, { v: 0 }, { v: (out - H - 0.2) / LAP * RN, duration: out - H - 0.2, ease: "none", immediateRender: false, onUpdate: function () { ringAt(headAt(rp.v / RN)); } }, H + 0.2);
-    tl.to(cam, { s: 3.1, fx: 262, fy: 56, duration: 1.3, ease: "power2.inOut", onUpdate: apply }, H);
-    tl.to(cam, { s: 1, fx: 160, fy: 160, duration: 1.5, ease: "power2.inOut", onUpdate: apply }, H + 2.5);
-    tl.to(tri.concat(crosses), { opacity: 0, duration: 1.4, ease: "sine.inOut" }, H + 0.1);
-    tl.to(main, { opacity: 0, duration: 1.6, ease: "sine.inOut" }, H + 0.6);
-    dots.forEach(function (p, i) { tl.to(p, { opacity: 0, duration: 0.5 }, H + 2.4 + Math.floor(i / 2) * 0.12); });
+    var H = tEnd + 0.1, LAP = 4.8, out = H + 8.6;
+    tl.to(tileG, { opacity: 1, duration: 3.2, ease: "sine.inOut" }, H);
+    tl.to(ringG, { opacity: 1, duration: 0.9, ease: "sine.inOut" }, H + 0.3);
+    var rp = { v: 0 }; tl.fromTo(rp, { v: 0 }, { v: (out - H - 0.3) / LAP * RN, duration: out - H - 0.3, ease: "none", immediateRender: false, onUpdate: function () { ringAt(headAt(rp.v / RN)); } }, H + 0.3);
+    tl.to(cam, { s: 3.1, fx: 262, fy: 56, duration: 2.6, ease: SMOOTH, onUpdate: apply }, H);
+    tl.to(cam, { s: 1, fx: 160, fy: 160, duration: 2.8, ease: "sine.inOut", onUpdate: apply }, H + 3.6);
+    tl.to(tri.concat(crosses), { opacity: 0, duration: 2.2, ease: "sine.inOut" }, H + 0.2);
+    tl.to(main, { opacity: 0, duration: 2.4, ease: "sine.inOut" }, H + 0.9);
+    dots.forEach(function (p, i) { tl.to(p, { opacity: 0, duration: 0.8, ease: "sine.inOut" }, H + 3.6 + Math.floor(i / 2) * 0.15); });
     dotEls.forEach(function (c, i) {
-      tl.fromTo(c, { opacity: 0, attr: { r: 0 } }, { opacity: 1, attr: { r: 22 }, duration: 0.7, ease: "back.out(2)", immediateRender: false }, H + 2.6 + i * 0.12);
-      tl.fromTo(dotSh[i], { opacity: 0, attr: { r: 0 } }, { opacity: 0.38, attr: { r: 21 }, duration: 0.9, ease: "power2.out", immediateRender: false }, H + 2.7 + i * 0.12);
+      tl.fromTo(c, { opacity: 0, attr: { r: 0 } }, { opacity: 1, attr: { r: 22 }, duration: 1.0, ease: "back.out(1.6)", immediateRender: false }, H + 4.0 + i * 0.15);
+      tl.fromTo(dotSh[i], { opacity: 0, attr: { r: 0 } }, { opacity: 0.38, attr: { r: 21 }, duration: 1.3, ease: "power2.out", immediateRender: false }, H + 4.2 + i * 0.15);
     });
-    tl.to(glow, { opacity: 1, duration: 1.6, ease: "power2.out" }, H + 1.8);
-    tl.to(shadow, { attr: { opacity: 0.95 }, duration: 1.1, ease: "power2.out" }, H + 3.2);
+    tl.to(glow, { opacity: 1, duration: 2.4, ease: "power2.out" }, H + 2.6);
+    tl.to(shadow, { attr: { opacity: 0.95 }, duration: 1.8, ease: "power2.out" }, H + 5.4);
     // a beat to look at it, then fade and begin again
-    tl.to(svg, { opacity: 0, duration: 0.7, ease: "power1.in" }, out);
-    tl.set(svg, { opacity: 1 }, out + 0.8);
-    tl.call(function () { cam.s = 1; cam.fx = 160; cam.fy = 160; apply(); g.set(tileG, { opacity: 0 }); g.set(ringG, { opacity: 0 }); ringAt(0); g.set([glow, shadow], { opacity: 0 }); g.set(dotEls, { opacity: 0, attr: { r: 0 } }); g.set(dotSh, { opacity: 0, attr: { r: 0 } }); resetStrokes(); }, null, out + 0.75);
-    tl.to({}, { duration: 0.4 }, out + 1.0);
+    tl.to(svg, { opacity: 0, duration: 1.2, ease: "sine.inOut" }, out);
+    tl.set(svg, { opacity: 1 }, out + 1.3);
+    tl.call(function () { cam.s = 1; cam.fx = 160; cam.fy = 160; apply(); g.set(tileG, { opacity: 0 }); g.set(ringG, { opacity: 0 }); ringAt(0); g.set([glow, shadow], { opacity: 0 }); g.set(dotEls, { opacity: 0, attr: { r: 0 } }); g.set(dotSh, { opacity: 0, attr: { r: 0 } }); resetStrokes(); }, null, out + 1.25);
+    tl.to({}, { duration: 0.5 }, out + 1.4);
 
     if (reduce) { tl.progress((H + 5) / tl.duration()).pause(); return; }
     var started = false;
