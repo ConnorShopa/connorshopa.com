@@ -107,7 +107,7 @@
 .hpUsedAnim .uDots { left: 0; right: 0; bottom: 8px; height: 8px; display: flex; justify-content: center; gap: 6px; }
 .hpUsedAnim .uDots i { position: static; width: 8px; height: 8px; border-radius: 4px; background: #fff; }
 #view-touchtunes .pg .pgMedia .hpUsedAnim img.uIcon { width: 40px !important; height: 40px !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; }
-#view-touchtunes .pg .pgMedia .hpUsedAnim img.uArt { width: 180px !important; height: 180px !important; max-width: none !important; max-height: none !important; border-radius: 6px !important; }
+#view-touchtunes .pg .pgMedia .hpUsedAnim img.uArt { width: 180px !important; height: 180px !important; max-width: none !important; max-height: none !important; border-radius: 20px !important; }
 
 /* the charging bar springs open into the "ready" pill when it completes */
 .hpTimer { position: relative; height: 13cqw; }
@@ -116,3 +116,57 @@
 .hpTimer .tPill { position: absolute; inset: 0; border-radius: inherit; display: flex; align-items: center; gap: 2.4cqw; padding: 0 4.2cqw; color: #fff; font-weight: 600; font-size: 3.3cqw; white-space: nowrap; opacity: 0; background: linear-gradient(180deg, #0c0f27 0%, #04050d 100%); box-shadow: 0 0 0 1.4px rgba(120, 130, 255, 0.95), 0 0 3.4cqw rgba(88, 100, 255, 0.65), inset 0 0 2.6cqw rgba(88, 100, 255, 0.28); }
 .hpTimer .tPill span { flex: 1; min-width: 0; }
 .hpTimer .tPill svg { flex: none; display: block; width: 4.4cqw; height: 4.4cqw; color: rgba(255, 255, 255, 0.6); }
+
+/* the three song-screen buttons that lead into the "used" celebration (Hyper Pass > Intro) */
+.hpUsedAnim .uBtns { inset: 0; }
+.hpUsedAnim .uBtns .hpBtn { position: absolute; }
+.hpUsedAnim .uBtns .hpBtn.hyper { top: 494px; }
+.hpUsedAnim .uBtns .hpBtn .ic img { width: 24px !important; height: 24px !important; max-width: none !important; }
+.hpUsedAnim .uBtns .hpBtn .hpCoin { width: 24px !important; height: 24px !important; }
+/* album art as designed: rounded corners and a soft drop shadow */
+.hpUsedAnim .uArt { border-radius: 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.35); }
+.hpUsedAnim .uBtns .hpBtn > * { position: relative; }
+.hpUsedAnim .uBtns .hpBtn > canvas { position: absolute; }
+.hpUsedAnim .uBtns .hpBtn .tx { display: flex; flex-direction: column; flex: 1; }
+.hpUsedAnim .uBtns .hpBtn .tx > *, .hpUsedAnim .uBtns .hpBtn .ic > * { position: static; }
+.hpUsedAnim .uBtns .hpBtn .ic { display: flex; align-items: center; }
+.hpUsedAnim .uBtns .hpBtn .pr { display: flex; align-items: center; gap: 4px; flex-direction: row-reverse; }
+.hpUsedAnim .uBtns .hpBtn .pr .hpCoin { position: static; }
+.hpUsedAnim img.uArt { border-radius: 20px !important; }
+
+/* Hyper Pass > Intro: the song screen as designed (green until Hyper Pass is pressed), meta data sized and weighted like the design */
+.hpUsedAnim .uBgG { inset: 0; background: linear-gradient(180deg, #0a270a 0%, #0d220d 28%, #121a12 62%, #151615 100%); }
+.hpUsedAnim[data-lead] .uArtW { top: 200px; }
+.hpUsedAnim[data-lead] .uTitle { top: 392px; font-size: 23px; line-height: 28px; font-weight: 700; color: #fff; }
+.hpUsedAnim[data-lead] .uArtist { top: 424px; font-size: 12.5px; line-height: 16px; font-weight: 700; color: #fff; }
+.hpUsedAnim[data-lead] .uTime { top: 446px; font-size: 12px; line-height: 15px; font-weight: 400; color: #a2a8a0; }
+.hpUsedAnim[data-lead] .uIcon { top: 482px; }
+.hpUsedAnim[data-lead] .uRing { top: 502px; }
+.hpUsedAnim[data-lead] .uUsed { top: 538px; }
+.hpUsedAnim[data-lead] .uSub { top: 582px; }
+
+.hpUsedAnim[data-lead] .uGlow { opacity: 0; }
+
+/* Hyper Pass > Intro: a glowing "Hyper Pass" title over a slightly larger phone, both centred in the space right of the menu */
+#view-touchtunes .pg.split .pgMedia.introMedia { justify-self: stretch; width: 100%; max-width: none; display: flex; justify-content: center; align-items: center; }
+#view-touchtunes .pg.split .pgMedia.introMedia figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; width: auto; height: auto; margin: 0; }
+.introTitle { display: flex; justify-content: center; }
+.introTitle .hpBtn.hyper { position: relative; left: auto; top: auto; width: auto; height: 92px; border-radius: 28px; padding: 0 44px 0 34px; gap: 18px; display: inline-flex; }
+.introTitle .hpBtn.hyper .ic { width: 48px; height: 48px; }
+.introTitle .hpBtn.hyper .ic img { width: 48px !important; height: 48px !important; max-width: none !important; }
+.introTitle .hpBtn.hyper .tx { flex: none; transform: none; }
+.introTitle .hpBtn.hyper .tt { font-size: 40px; line-height: 46px; font-weight: 800; white-space: nowrap; }
+#view-touchtunes .pg.split .pgMedia.introMedia .phoneBlank { height: min(56cqh, 520px) !important; width: auto !important; aspect-ratio: 0.4618; }
+
+@container (min-width: 1001px) { #view-touchtunes .pg.split:has(.introMedia) { grid-template-columns: max-content minmax(0, 1fr) !important; } }
+#view-touchtunes .pg.split .pgMedia.introMedia .phoneBlank { height: min(62cqh, 560px) !important; }
+
+/* Intro: "Hyper Pass" title with a soft glow, under the phone */
+.introTitle { flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #fff; }
+.introTitle .itRow { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 56px; line-height: 60px; letter-spacing: -0.02em; white-space: nowrap; text-shadow: 0 0 10px rgba(205, 200, 255, 0.95), 0 0 26px rgba(130, 118, 255, 0.8), 0 0 54px rgba(110, 96, 255, 0.55); animation: itGlow 3.4s ease-in-out infinite; }
+.introTitle .itRow img { width: 46px !important; height: 46px !important; max-width: none !important; filter: drop-shadow(0 0 8px rgba(205, 200, 255, 0.95)) drop-shadow(0 0 20px rgba(120, 106, 255, 0.7)); }
+.introTitle .itSub { font-weight: 700; font-size: 18px; line-height: 22px; color: #fff; }
+@keyframes itGlow { 0%, 100% { text-shadow: 0 0 8px rgba(205, 200, 255, 0.8), 0 0 22px rgba(130, 118, 255, 0.65), 0 0 46px rgba(110, 96, 255, 0.4); } 50% { text-shadow: 0 0 12px rgba(215, 210, 255, 1), 0 0 30px rgba(130, 118, 255, 0.95), 0 0 62px rgba(110, 96, 255, 0.7); } }
+@media (prefers-reduced-motion: reduce) { .introTitle .itRow { animation: none; } }
+#view-touchtunes .pg.split .pgMedia.introMedia figure { gap: 28px; }
+#view-touchtunes .pg.split .pgMedia.introMedia .phoneBlank { height: min(56cqh, 520px) !important; }

@@ -60,7 +60,7 @@
   var hideCall = null;
   var locked = false;    // true while the project card is using the dot (see window.bubble below)
   var ctl = null;        // the tween that is growing / shrinking the dot
-  var SEL = "a:not(.noLink):not(.hlOff), .viewClose, .viewBackArrow, .viewHead, .viewNav, .projNav, .pill, .lockBtn:not(.dlBtn):not(.earlyBtn)";
+  var SEL = "a:not(.noLink):not(.hlOff), .viewClose, .viewBackArrow, .viewHead, .viewNav, .projNav, .pill, .ttTab, .deckOpen, .lockBtn:not(.dlBtn):not(.earlyBtn)";
 
   // The dot is centred on its x / y; quickTo makes it trail whatever target we give it.
   gsap.set(dot, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
@@ -128,7 +128,7 @@
       radius = w / 2;
     }
     // filter chips: the bubble is exactly the chip (what the active button would wrap), no extra padding
-    if (currentLink && (currentLink.classList.contains("pill") || currentLink.classList.contains("viewHead") || currentLink.classList.contains("filtersLogo"))) {
+    if (currentLink && (currentLink.classList.contains("pill") || currentLink.classList.contains("viewHead") || currentLink.classList.contains("filtersLogo") || currentLink.classList.contains("ttTab"))) {
       w = base.width;
       h = base.height;
       radius = h / 2;

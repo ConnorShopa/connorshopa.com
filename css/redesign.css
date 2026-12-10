@@ -3014,12 +3014,12 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .ccHero .cc-pin { animation: none; } }
 /* centred in its card, like the Hyper Pass hero */
-#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero) { grid-template-columns: 1fr !important; justify-items: center; align-items: center; }
-#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero) .pgText { display: none; }
-#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero) .pgMedia { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; margin: 0 !important; grid-column: auto !important; grid-row: auto !important; justify-self: auto !important; align-self: auto !important; width: auto !important; max-width: none; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero, .mobHero) { grid-template-columns: 1fr !important; justify-items: center; align-items: center; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero, .mobHero) .pgText { display: none; }
+#view-touchtunes.ttDeck .pg.split.deckCard:has(.ccHero, .mobHero) .pgMedia { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; margin: 0 !important; grid-column: auto !important; grid-row: auto !important; justify-self: auto !important; align-self: auto !important; width: auto !important; max-width: none; }
 
 /* Onboarding hero: [ framed Lottie over the check-in card ] [ sign-up screen ]; sizes follow the hero's width (--u = 1px at 434px wide) */
-.ccHero { --u: calc(var(--hw, 434px) / 434); width: min(434px, calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px))); display: grid; grid-template-columns: 300fr 116fr; column-gap: 4.15%; align-items: center; transform: translateY(-14px); }
+.ccHero { --u: calc(var(--hw, 434px) / 434); width: min(434px, calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px))); display: grid; grid-template-columns: 1fr; align-items: center; }
 .ccHero .ccCol { display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--u)); }
 .ccHero .closest-card { width: 100%; }
 .ccHero .ccFrame { width: calc(204 * var(--u)); height: calc(158 * var(--u)); box-sizing: border-box; padding: calc(12 * var(--u)); border-radius: calc(26 * var(--u)); background: none; border: 0; pointer-events: none; }
@@ -3028,8 +3028,8 @@ html.view-open.view-dark #mouse-circle { mix-blend-mode: normal; }
 .ccHero .ccScreen { display: block; height: calc(250 * var(--u)); width: auto; filter: drop-shadow(0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.45)); pointer-events: none; }
 
 /* Onboarding card colour */
-#view-touchtunes.ttDeck .pg.split.deckCard.hasBg:has(.ccHero) { background: linear-gradient(180deg, #473580 0%, #070724 100%); }
-#view-touchtunes.ttDeck .pg.split.deckCard.hasBg:has(.ccHero) { background-origin: border-box; background-clip: border-box; }
+#view-touchtunes.ttDeck .pg.split.deckCard.hasBg:has(.ccHero, .mobHero) { background: linear-gradient(180deg, #473580 0%, #070724 100%); }
+#view-touchtunes.ttDeck .pg.split.deckCard.hasBg:has(.ccHero, .mobHero) { background-origin: border-box; background-clip: border-box; }
 
 /* phone frames in the deep views (Hyper Pass, Gifts & Dedications): 375 x 812 like the iOS screens, with a fine edge so they read as devices */
 #view-touchtunes .pg.split .pgMedia .phoneBlank.ttPhone { aspect-ratio: 375 / 812; position: relative; }
@@ -3122,3 +3122,118 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 /* the dots follow the cards down */
 #view-touchtunes.ttDeck .deckDots { top: calc(var(--deck-top) + (100% - var(--deck-top) - 44px) / 2 + var(--deck-h, 400px) / 2 + 26px); }
 #view-touchtunes .deckIntro .ttHead { font-size: 16pt; }
+
+/* Onboarding deep view: blank for now, no menu */
+#view-touchtunes .pg.split:has(.onbBlank) .pgText > :not(.ttTabs):not(.ttRule) { display: none; }
+
+/* Inception: "Fast Pass Flow" over the two phones, each with its own title underneath */
+#view-touchtunes .pg.split .pgMedia.incPhones { display: grid; grid-template-columns: auto auto; column-gap: 1.8cqw; row-gap: 2.4cqh; justify-content: center; align-content: center; }
+#view-touchtunes .pg.split .pgMedia.incPhones .phTitle { grid-column: 1 / -1; margin: 0; text-align: center; font-weight: 600; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.7); }
+#view-touchtunes .pg.split .pgMedia.incPhones figure { width: auto; height: auto; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2cqh; }
+#view-touchtunes .pg.split .pgMedia.incPhones figcaption.phCap { text-align: center; font-weight: 600; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.7); }
+
+/* selected-work cards: title 20pt, subtitle 16pt */
+#view-touchtunes.ttDeck .deckCard .deckTitle { font-size: 20pt; }
+#view-touchtunes.ttDeck .deckCard .deckSub { font-size: 12pt; line-height: 1.2; }
+
+/* Results: placeholder metrics, centred between the menu and the right edge */
+@container (min-width: 1001px) { #view-touchtunes .pg.split:has(.resMedia) { grid-template-columns: max-content minmax(0, 1fr) !important; } }
+#view-touchtunes .pg.split .pgMedia.resMedia { justify-self: stretch; width: 100%; max-width: none; display: flex; justify-content: center; align-items: center; text-align: center; }
+#view-touchtunes .pg.split .pgMedia.resMedia .resPh { margin: 0; font-size: 24pt; line-height: 1.3; font-weight: 600; color: #fff; }
+
+/* =====================================================================================================
+   TouchTunes as a vertical list: the cards scroll freely (snapping softly to the one in view) on the right, and the sentence
+   for the card in view sits on the left, left aligned (js/views.js: showText)
+   ===================================================================================================== */
+#view-touchtunes.ttDeck.ttList { --deck-w: min(36cqw, 560px); --deck-h: min(60cqh, 440px); --tt-left: 6.5cqw; }
+#view-touchtunes.ttDeck.ttList .deckTrack {
+  inset: 0 0 0 58cqw; flex-direction: column; align-items: center; gap: clamp(20px, 3.4cqh, 36px);
+  overflow-x: hidden; overflow-y: auto; scroll-snap-type: y proximity; overscroll-behavior-y: contain;
+  padding: calc(50% - var(--deck-h) / 2) 0 calc(50% - var(--deck-h) / 2);
+  padding-top: calc(50cqh - var(--deck-h) / 2); padding-bottom: calc(50cqh - var(--deck-h) / 2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 87%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 87%, transparent 100%);
+}
+#view-touchtunes.ttDeck.ttList .deckTrack::after { display: none; }
+#view-touchtunes.ttDeck.ttList .pg.split.deckCard { flex: 0 0 auto; width: var(--deck-w); scroll-snap-align: center; }
+#view-touchtunes.ttDeck.ttList .deckDots { display: none !important; }
+#view-touchtunes.ttDeck.ttList .deckIntro { left: var(--tt-left); top: calc(50% - 90px); transform: none; width: 52cqw; text-align: left; }
+#view-touchtunes.ttDeck.ttList .deckIntro .ttHead { text-align: left; text-wrap: pretty; }
+#view-touchtunes.ttDeck.ttList .deckIntro .w { display: inline-block; }
+#view-touchtunes.ttDeck.ttList .deckSel { left: var(--tt-left); top: calc(50% - 90px - 40px); }
+@container (max-width: 1000px) {
+  #view-touchtunes.ttDeck.ttList { --deck-w: 84cqw; --deck-h: min(calc(var(--deck-w) * 0.8), 46cqh); }
+  #view-touchtunes.ttDeck.ttList .deckTrack { inset: 250px 0 0 0; padding-top: calc(50% - var(--deck-h) / 2); padding-top: 24px; padding-bottom: 40cqh; }
+  #view-touchtunes.ttDeck.ttList .deckIntro { top: 130px; width: 87cqw; }
+  #view-touchtunes.ttDeck.ttList .deckSel { top: 96px; }
+}
+#view-touchtunes.ttDeck.ttList .deckIntro .ttHead { font-size: 24pt; line-height: 1.7; }
+
+/* the sentence keeps the lines it is written in; a line marked nw never wraps */
+#view-touchtunes.ttDeck.ttList .deckIntro .ttLine { display: block; }
+#view-touchtunes.ttDeck.ttList .deckIntro .ttLine::after { content: none; }
+#view-touchtunes.ttDeck.ttList .deckIntro .ttLine.nw { white-space: nowrap; }
+#view-touchtunes.ttDeck.ttList .deckIntro .ttHead { line-height: 2.1; }
+
+/* empty placeholder card (holds the intro sentence) and the "Selected work" label below it */
+#view-touchtunes.ttDeck.ttList .deckSel { display: none !important; }
+#view-touchtunes.ttDeck.ttList .pg.ttPh { background: none !important; box-shadow: none !important; border: 0 !important; pointer-events: none; }
+#view-touchtunes.ttDeck.ttList .pg.ttPh::before, #view-touchtunes.ttDeck.ttList .pg.ttPh::after { display: none !important; }
+#view-touchtunes.ttDeck.ttList .deckSelRow { flex: 0 0 auto; width: var(--deck-w); box-sizing: border-box; font-size: 12pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: #FAFAFA; text-align: left; }
+#view-touchtunes.ttDeck.ttList .pg.ttPh { display: flex; align-items: center; justify-content: center; }
+#view-touchtunes.ttDeck.ttList .ttPhLot { width: min(56%, 240px); aspect-ratio: 1; pointer-events: none; }
+.ttPill .ttHp { height: 0.78em; width: auto; margin: -0.1em 0.05em -0.1em -0.15em; vertical-align: middle; }
+#view-touchtunes.ttDeck.ttList .deckIntro { top: 50%; transform: translateY(-50%); }
+@container (max-width: 1000px) { #view-touchtunes.ttDeck.ttList .deckIntro { top: 130px; transform: none; } }
+
+/* TouchTunes Mobile deep view: the lottie grid */
+#view-touchtunes .pg.split:has(.lotGrid) .pgMedia { position: static; width: 100%; height: 100%; min-height: 0; align-items: center; justify-content: center; overflow-y: auto; overflow-x: hidden; padding: 6cqh 4cqw 6cqh 9.6cqw; margin-right: -8cqw; width: auto; box-sizing: border-box; justify-self: stretch; }
+.lotGrid { width: 100%; margin: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.lotRow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; max-width: 100%; }
+.lotTile { position: relative; max-width: 100%; box-sizing: border-box; overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #222222 0%, #000000 100%); }
+/* half stroke (inside): 12% white at the top fading to 0% at the bottom */
+.lotTile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.lotTile .lottieBox { margin: 0; width: 100%; border-radius: 0; background: none; }
+.lotTile .lottieBox svg { display: block; width: 100%; height: 100%; }
+
+.lotTile.pad { padding: 8px 16px; }
+.lotRow:last-child { align-items: flex-start; }
+
+/* TouchTunes Mobile > Workflow: Conversations + Sketching → Prototyping + Testing → Dev validation + Componentization → Handoff */
+#view-touchtunes .pg.split:has(.wfFlow) .pgMedia { position: static; width: 100%; min-width: 79.4cqw; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6cqh 12cqw 6cqh 9.6cqw; margin-right: -8cqw; box-sizing: border-box; justify-self: stretch; }
+.wfFlow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }
+@container (max-width: 1000px) { .wfFlow { flex-wrap: wrap; gap: 12px; } }
+.wfStage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 18px; min-width: 0; box-sizing: border-box; position: relative; border-radius: 28px; background: linear-gradient(180deg, #222222 0%, #000000 100%); color: #fff; text-align: center; }
+.wfStage::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.wfItem { font-size: 16px; white-space: nowrap; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.wfPlus { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.45); line-height: 1; }
+.wfArrow svg { width: 22px; height: 22px; }
+.wfArrow { display: inline-flex; flex: none; color: rgba(255,255,255,0.5); }
+
+.deckOpen { font-size: 12pt; }
+.deckOpen, .deckOpen:hover { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* TouchTunes Mobile deep view: pages that centre one piece of media between the menu and the right edge */
+#view-touchtunes .pg.split:has(.ctrMedia) .pgMedia.ctrMedia { position: static; width: 100%; min-width: 79.4cqw; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6cqh 12cqw 6cqh 9.6cqw; margin-right: -8cqw; box-sizing: border-box; justify-self: stretch; }
+.ctrMedia figure { margin: 0; display: flex; justify-content: center; }
+.ctrMedia .ccHero { --u: 1px; width: 434px; display: block; transform: none; }
+.obRow { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.obLot { width: 330px; margin: 0; }
+.obScreen { display: block; height: 380px; width: auto; filter: drop-shadow(0 12px 27px rgba(0, 0, 0, 0.45)); pointer-events: none; }
+
+/* Onboarding: the Rubin Mac app, drawn like a macOS app icon (glassy gloss, fine edge, soft drop shadow) with its name underneath */
+.rubinApp { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.38)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); }
+.rubinIcon { position: relative; width: 168px; height: 168px; border-radius: 27.3%; overflow: hidden; }
+.rubinIcon img { display: block; width: 100%; height: 100%; }
+.rubinIcon::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 38%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.0) 60%, rgba(0, 0, 0, 0.14) 100%); pointer-events: none; }
+.rubinIcon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.rubinApp figcaption { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+
+/* Workflow: Rubin sits above the flow */
+#view-touchtunes .pg.split:has(.wfFlow) .pgMedia { flex-direction: column; gap: 44px; }
+#view-touchtunes .pg.split .pgMedia .rubinIcon img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+
+/* TouchTunes Mobile card hero: the old app icon evolving into the new one */
+.evoHero { width: calc(var(--deck-w, 520px) - 2 * var(--deck-pad, 28px)); height: calc(var(--deck-h, 440px) * 0.6); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 30px; }
+.evoHero svg { display: block; flex: none; width: min(134px, calc(var(--deck-w, 520px) * 0.294)); height: auto; aspect-ratio: 1; overflow: visible; }
+.wfApps { display: flex; align-items: flex-start; justify-content: center; gap: 44px; }
+.evoHero { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); }   /* the zoomed linework and the glow fade out at the edges instead of being cut */

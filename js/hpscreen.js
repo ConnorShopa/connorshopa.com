@@ -120,7 +120,7 @@
     if (isToggle) { fitChip(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChip); if (window.ResizeObserver) new ResizeObserver(fitChip).observe(box); window.addEventListener("load", fitChip); }
     if (isToggle && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       // charging (the bar fills, the countdown runs down fast) -> the bar morphs into the chip -> ready (Fast Pass / Queue + chip) -> Hyper Pass button + Cancel -> the button is tapped -> the album art and song details light up -> back to ready
-      var fill = scr.querySelector(".chFill"), txt = scr.querySelector(".chT"), order = SHOW_CHARGING ? ["c", "m", "a", "b"] : ["a", "b"], idx = 0, t0 = 0, raf = 0;
+      var fill = scr.querySelector(".chFill"), txt = scr.querySelector(".chT"), order = SHOW_CHARGING ? ["c", "m", "a", "b"] : (box.getAttribute("data-seq") === "full" ? ["a", "b", "t", "u"] : ["a", "b"]), idx = 0, t0 = 0, raf = 0;
       function draw(p) { fill.style.width = (p * 100).toFixed(1) + "%"; var s = Math.max(0, Math.round(3560 * (1 - p))); txt.textContent = Math.floor(s / 60) + "m " + (s % 60 < 10 ? "0" : "") + (s % 60) + "s"; }
       function enter(i) {
         var st = order[i]; cancelAnimationFrame(raf); fitChip();
@@ -132,6 +132,6 @@
     }
   }
   function init(root) { Array.prototype.forEach.call((root || document).querySelectorAll("[data-hpscreen]:not([data-ready])"), build); }
-  window.hpScreens = { init: init };
+  window.hpScreens = { init: init, ring: ring, hyper: HYPER, coin: coin };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); }); else init();
 })();

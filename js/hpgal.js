@@ -115,19 +115,23 @@
   // the "Hyper Pass used" phone: the beam of light under the song drains away, the Hyper Pass mark pops in with a ring and the confirmation rises. Then the beam surges back and it starts over.
   function used(box) {
     if (box._on) return; box._on = 1;
+    var lead = box.getAttribute("data-lead") === "button" && !!window.hpScreens;
     box.innerHTML =
       '<div class="uStage">' +
-        '<div class="uBg"></div>' +
-        '<i class="uPill l"></i><i class="uPill r"></i>' +
+        '<div class="uBg"></div>' + (lead ? '<div class="uBgG"></div>' : '') +
+        
         '<div class="uBeam"><div class="uBeamW"></div><div class="uBeamC"></div></div>' +
-        '<div class="uArtW"><div class="uGlow"></div><img class="uArt" src="assets/dedication/album.png" alt=""></div>' +
+        '<div class="uArtW"><div class="uGlow"></div><img class="uArt" src="assets/hpscreen/album_art.png" alt=""></div>' +
         '<b class="uTitle">Song Title</b><span class="uArtist">Artist Name</span><span class="uTime">25:35</span>' +
         '<div class="uRing"></div><div class="uRing r2"></div>' +
         '<img class="uIcon" src="' + IMG + 'hyperpass_icon.svg" alt="">' +
         '<b class="uUsed">Hyper Pass used</b><span class="uSub">Your song will play next</span>' +
-        '<div class="uDots"><i></i><i></i><i></i><i></i><i></i></div>' +
+        (lead ? '<div class="uBtns">' + window.hpScreens.hyper +
+          '<div class="hpBtn fast"><span class="ic"><img src="' + IMG + 'action_icon.svg" alt=""></span><span class="tx"><span class="tt">Fast Pass</span><span class="st">Play 7th</span></span><span class="pr">2.0' + window.hpScreens.coin() + '</span></div>' +
+          '<div class="hpBtn queue"><span class="ic"><img src="' + IMG + 'queue_icon.svg" alt=""></span><span class="tx"><span class="tt">Queue song</span></span><span class="pr">1.0' + window.hpScreens.coin() + '</span></div></div>' : "") +
       '</div>';
     var $ = function (s) { return box.querySelector(s); }, st = $(".uStage");
+    if (lead) window.hpScreens.ring($(".uBtns .hpBtn.hyper"));
     function fit() { box.style.setProperty("--gs", (box.clientWidth / 375) || 1); }
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -139,6 +143,7 @@
       st.querySelectorAll("*").forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); e.style.removeProperty("opacity"); e.style.removeProperty("transform"); });
       $(".uBeam").style.opacity = beam ? 1 : 0; $(".uBeam").style.transform = beam ? "none" : "translateY(30%) scaleY(.4)";
       txt.forEach(function (q) { $(q).style.opacity = beam ? 0 : 1; });
+      if (lead && beam) { $(".uBgG").style.opacity = 1; $(".uBtns").style.opacity = 1; $(".uBeam").style.opacity = 0; }
       $(".uTime").style.opacity = beam ? 1 : 0.5; $(".uRing").style.opacity = 0; $(".uRing.r2").style.opacity = 0;
     }
     state(true);
@@ -147,14 +152,31 @@
       state(true);
       an(st, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
       while (alive()) {
+        if (lead) {
+          // the song stays on screen; the glowing Hyper Pass button is pressed, the buttons drop away and a beam of light rises to the art
+          var btn = $(".uBtns"), art = $(".uArtW"), hy = $(".uBtns .hpBtn.hyper");
+          $(".uBeam").style.opacity = 0; $(".uTime").style.opacity = 1; hy.style.transform = "none"; $(".uGlow").style.opacity = 0;
+          await an(btn, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "ease-out" }); if (!alive()) return;
+          await T(1800); if (!alive()) return;
+          await an(hy, [{ transform: "none" }, { transform: "scale(.95)" }], { duration: 140 }); if (!alive()) return;
+          an(btn, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(40px)" }], { duration: 420, easing: "ease-in" }).then(function () { hy.style.transform = "none"; });
+          an($(".uBgG"), [{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-in-out" });
+          await T(200); if (!alive()) return;
+          an($(".uBeam"), [{ opacity: 0, transform: "translateY(34%) scaleY(.35)" }, { opacity: 1, transform: "none" }], { duration: 800, easing: "cubic-bezier(.4,0,.3,1)" });
+          await T(620); if (!alive()) return;
+          // the light reaches the art: it flares
+          an(art, [{ transform: "scale(1)", filter: "brightness(1)" }, { transform: "scale(1.04)", filter: "brightness(1.15)", offset: 0.4 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 900, easing: "ease-out" });
+          an($(".uGlow"), [{ opacity: 0, transform: "scale(.92)" }, { opacity: 0.5, transform: "scale(1.08)", offset: 0.45 }, { opacity: 0.32, transform: "scale(1)" }], { duration: 1100, easing: "ease-out" });
+          await T(150); if (!alive()) return;
+        }
         // the beam breathes under the song
         var br = $(".uBeamC").animate([{ opacity: 0.75, transform: "scaleX(.92)" }, { opacity: 1, transform: "scaleX(1.08)" }, { opacity: 0.75, transform: "scaleX(.92)" }], { duration: 2200, iterations: 2, easing: "ease-in-out" });
-        var gl = $(".uGlow").animate([{ opacity: 0.85, transform: "scale(1)" }, { opacity: 1, transform: "scale(1.06)" }, { opacity: 0.85, transform: "scale(1)" }], { duration: 2200, iterations: 2, easing: "ease-in-out" });
-        await T(3600); if (!alive()) return; br.cancel(); gl.cancel();
+        var gl = lead ? { cancel: function () {} } : $(".uGlow").animate([{ opacity: 0.85, transform: "scale(1)" }, { opacity: 1, transform: "scale(1.06)" }, { opacity: 0.85, transform: "scale(1)" }], { duration: 2200, iterations: 2, easing: "ease-in-out" });
+        await T(lead ? 0 : 3600); if (!alive()) return; br.cancel(); gl.cancel();
         // Hyper Pass is used: the beam drains down, the song dims a touch and the mark pops in with a ring
         an($(".uBeam"), [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(34%) scaleY(.35)" }], { duration: 750, easing: "cubic-bezier(.55,0,.75,.35)" });
         an($(".uTime"), [{ opacity: 1 }, { opacity: 0.5 }], { duration: 500 });
-        await T(520); if (!alive()) return;
+        await T(lead ? 220 : 520); if (!alive()) return;
         an($(".uIcon"), [{ opacity: 0, transform: "scale(.3) rotate(-120deg)" }, { opacity: 1, transform: "scale(1) rotate(0deg)" }], { duration: POPS.duration, easing: POPS.easing });
         an($(".uRing"), [{ opacity: 0.9, transform: "translate(-50%,-50%) scale(.25)" }, { opacity: 0, transform: "translate(-50%,-50%) scale(2.6)" }], { duration: 900, easing: "cubic-bezier(.2,.7,.3,1)" });
         an($(".uRing.r2"), [{ opacity: 0.6, transform: "translate(-50%,-50%) scale(.25)" }, { opacity: 0, transform: "translate(-50%,-50%) scale(3.6)" }], { duration: 1200, delay: 140, easing: "cubic-bezier(.2,.7,.3,1)" });
@@ -164,6 +186,7 @@
         // and back: the words lift away and the beam surges up again
         txt.forEach(function (q, i) { an($(q), [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px) scale(.96)" }], { duration: 320, delay: i * 50, easing: "ease-in" }); });
         await T(420); if (!alive()) return;
+        if (lead) { an($(".uBeam"), [{ opacity: 1 }, { opacity: 0 }], { duration: 500 }); an($(".uBgG"), [{ opacity: 0 }, { opacity: 1 }], { duration: 700 }); an($(".uGlow"), [{ opacity: 0.32 }, { opacity: 0 }], { duration: 600 }); await T(750); if (!alive()) return; continue; }
         an($(".uTime"), [{ opacity: 0.5 }, { opacity: 1 }], { duration: 500 });
         an($(".uBeam"), [{ opacity: 0, transform: "translateY(34%) scaleY(.35)" }, { opacity: 1, transform: "none" }], { duration: SPR.duration, easing: SPR.easing });
         await T(900); if (!alive()) return;

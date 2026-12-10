@@ -55,19 +55,20 @@
   function wireDeck(sec) {
     var body = sec.querySelector(".viewBody");
     var all = Array.prototype.slice.call(body.querySelectorAll(".pg"));
+    var LIST = true; // the cards are a vertical list, with the sentence for the card in view on the left
     var SKIP_INTRO = true; // the Intro card is left out for now: set to false to bring it back
     // the Intro card is gone, but its sentence stays above the project cards, centred
-    var introHead = all[0] && all[0].querySelector(".ttHead");
+    var introHead = all[0] && all[0].querySelector(".ttHead"), introHTML = introHead ? introHead.outerHTML : "";
     if (introHead && !sec.querySelector(".deckIntro")) { var intro = document.createElement("div"); intro.className = "deckIntro"; intro.setAttribute("data-fixed-size", ""); intro.appendChild(introHead.cloneNode(true)); sec.appendChild(intro); var selT = document.createElement("div"); selT.className = "deckSel"; selT.setAttribute("data-fixed-size", ""); selT.textContent = "Selected work"; sec.appendChild(selT); }
     if (SKIP_INTRO && all.length > 1) { all[0].parentNode.removeChild(all[0]); all.shift(); }
-    var ONLY_MAIN = ["Onboarding", "Hyper Pass", "Gifts & Dedications"]; // only these cards (and their own pages) are shown for now: set to [] to bring the other cards back
+    var ONLY_MAIN = ["TouchTunes Mobile", "Hyper Pass", "Gifts & Dedications"]; // only these cards (and their own pages) are shown for now: set to [] to bring the other cards back
     if (ONLY_MAIN.length) all = all.filter(function (pg) {
       var l = pg.querySelector(".ttLabel"), nm = l ? l.textContent.trim() : "", par = l ? (l.getAttribute("data-parent") || "") : "";
       var keep = ONLY_MAIN.indexOf(nm) > -1 || ONLY_MAIN.indexOf(par) > -1;
       if (!keep && pg.parentNode) pg.parentNode.removeChild(pg);
       return keep;
     });
-    sec.classList.add("ttDeck");
+    sec.classList.add("ttDeck"); if (LIST) sec.classList.add("ttList");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function labelEl(pg) { return pg.querySelector(".ttLabel"); }
     function labelOf(pg) { var l = labelEl(pg); return l ? l.textContent.trim() : ""; }
@@ -84,6 +85,7 @@
         var bg = pg.querySelector("[data-bg]"); if (bg) { pg.style.setProperty("--card-bg", bg.getAttribute("data-bg")); pg.classList.add("hasBg"); }
         var nm = labelOf(pg); if (nm) { var nameEl = document.createElement("span"); nameEl.className = "deckName"; var ttl = document.createElement("span"); ttl.className = "deckTitle"; ttl.textContent = nm; nameEl.appendChild(ttl); var sb = labelEl(pg).getAttribute("data-sub"); if (sb) { var sub = document.createElement("span"); sub.className = "deckSub"; sub.textContent = sb; nameEl.appendChild(sub); } pg.appendChild(nameEl); } // the card's name, bottom left
         track.appendChild(pg);
+        if (pg.classList.contains("ttPh")) { var st = document.createElement("div"); st.className = "deckSelRow"; st.textContent = "Select work"; track.appendChild(st); }
         pg.addEventListener("click", function () { if (row.cur !== i) row.goTo(i); else if (pg._open) pg._open(); });
       });
       body.appendChild(track);
@@ -94,18 +96,20 @@
       });
       sec.appendChild(dots);
       row.movePill = function () {}; // the active dot morphs into a bar by itself (CSS on .deckDot.on)
-      row.centreOf = function (i) { var c = pgs[i]; return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; };
+      row.vert = LIST && !off;
+      row.centreOf = function (i) { var c = pgs[i]; return row.vert ? c.offsetTop + c.offsetHeight / 2 - track.clientHeight / 2 : c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; };
       row.mark = function (instant) {
-        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
-        pgs.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        var mid = row.vert ? track.scrollTop + track.clientHeight / 2 : track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        pgs.forEach(function (c, i) { var d = Math.abs((row.vert ? c.offsetTop + c.offsetHeight / 2 : c.offsetLeft + c.offsetWidth / 2) - mid); if (d < bd) { bd = d; best = i; } });
         var changed = best !== row.cur; row.cur = best;
         pgs.forEach(function (c, i) { c.classList.toggle("isActive", i === best); });
         row.dotEls.forEach(function (b, i) { b.classList.toggle("on", i === best); });
         if (changed || instant) row.movePill(best, instant);
+        if ((changed || instant) && row.onActive) row.onActive(best, !!instant);
       };
       row.goTo = function (i) {
         i = Math.max(0, Math.min(pgs.length - 1, i));
-        track.scrollTo({ left: row.centreOf(i), behavior: reduce ? "auto" : "smooth" });
+        track.scrollTo(row.vert ? { top: row.centreOf(i), behavior: reduce ? "auto" : "smooth" } : { left: row.centreOf(i), behavior: reduce ? "auto" : "smooth" });
       };
       track.addEventListener("scroll", function () { cancelAnimationFrame(row.raf); row.raf = requestAnimationFrame(function () { row.mark(); }); }, { passive: true });
       row.mark(true);
@@ -113,11 +117,42 @@
       return row;
     }
 
+    if (LIST) { var ph = document.createElement("div"); ph.className = "pg split ttPh"; ph.setAttribute("aria-hidden", "true"); ph.innerHTML = '<div class="lottieBox ttPhLot" data-lottie="assets/touchtunes-splash.json"></div>'; if (window.initLotties) window.initLotties(ph); mainPgs.unshift(ph); } // an empty first card: the sentence on the left belongs to it
     var mainRow = makeRow(mainPgs, false);
+    // the sentence on the left follows the card in view: the old words lift away one after another, the new ones rise in
+    var introEl = sec.querySelector(".deckIntro"), texts = mainPgs.map(function (pg, i) { var t = pg.querySelector("template.deckText"); return t ? t.innerHTML : (i === 0 ? introHTML : i === 1 ? '<p class="ttHead"><span class="ttLine">I design the mobile app, evolving it from a legacy jukebox remote control to the social music experience</span></p>' : ""); }), curTxt = -1, tgen = 0;
+    function wrapWords(root) {
+      var items = [];
+      (function walk(n) {
+        Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (t) { if (!t) return; if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(" ")); else { var w = document.createElement("span"); w.className = "w"; w.textContent = t; frag.appendChild(w); items.push(w); } });
+            n.replaceChild(frag, c);
+          } else if (c.nodeType === 1) { if (c.classList.contains("ttPill")) items.push(c); else walk(c); }
+        });
+      })(root);
+      return items;
+    }
+    function showText(i, instant) {
+      if (!introEl || i === curTxt) return; if (curTxt > -1 && texts[i] === texts[curTxt]) { curTxt = i; return; } curTxt = i; var my = ++tgen;
+      var old = Array.prototype.slice.call(introEl.querySelectorAll(".w, .ttPill"));
+      function enter() {
+        if (my !== tgen) return; introEl.innerHTML = texts[i] || ""; var items = wrapWords(introEl);
+        if (reduce || instant) return;
+        items.forEach(function (el, k) { el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: k * 28, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
+      }
+      if (instant || reduce || !old.length) { enter(); return; }
+      old.forEach(function (el, k) { el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-14px)" }], { duration: 240, delay: Math.min(k * 9, 160), easing: "ease-in", fill: "forwards" }); });
+      setTimeout(enter, 240 + Math.min(old.length * 9, 160));
+    }
+    if (LIST) mainRow.onActive = function (i, instant) { showText(i, instant); };
+    mainRow.mark(true);
+    if (window.initLotties) window.initLotties(sec);
     // "Selected work" sits exactly 16px above the cards, whatever size the view is
     var selEl = sec.querySelector(".deckSel");
     function placeSel() {
-      if (!selEl || !mainRow.pgs.length) return;
+      if (LIST || !selEl || !mainRow.pgs.length) return;
       var card = mainRow.pgs[0], tr = mainRow.track;
       if (!card.offsetHeight) return;
       selEl.style.top = Math.round(tr.offsetTop + card.offsetTop - 16 - selEl.offsetHeight) + "px";
@@ -143,10 +178,11 @@
       var ob = document.createElement("button"); ob.type = "button"; ob.className = "deckOpen"; ob.innerHTML = "See more <span aria-hidden=\"true\">&rsaquo;</span>";
       ob.addEventListener("click", function (e) { e.stopPropagation(); if (parentCard.classList.contains("isActive")) go(); else mainRow.goTo(mainPgs.indexOf(parentCard)); });
       parentCard.appendChild(ob);
+      if (window.bindHover) window.bindHover(parentCard);   // and on "See more"
     });
     active = mainRow;
     if (window.giftHero) window.giftHero.init(body); // the Gifting Credits card plays the send-a-gift animation
-    if (window.onbHero) window.onbHero.init(body); // the Onboarding card plays its Lottie
+    if (window.onbHero) window.onbHero.init(body); if (window.evoHero) window.evoHero.init(body); // the Onboarding card plays its Lottie
     if (window.giftRecv) window.giftRecv.init(body);
     if (window.dedHero) window.dedHero.init(body);
     if (window.dedFlow) window.dedFlow.init(body);
@@ -205,11 +241,12 @@
     arrow.addEventListener("click", closeSub);
 
     window.addEventListener("resize", function () {
-      [mainRow].concat(Object.keys(subRows).map(function (k) { return subRows[k]; })).forEach(function (r) { r.track.scrollLeft = r.centreOf(Math.max(r.cur, 0)); r.movePill(Math.max(r.cur, 0), true); r.mark(); });
+      [mainRow].concat(Object.keys(subRows).map(function (k) { return subRows[k]; })).forEach(function (r) { if (r.vert) r.track.scrollTop = r.centreOf(Math.max(r.cur, 0)); else r.track.scrollLeft = r.centreOf(Math.max(r.cur, 0)); r.movePill(Math.max(r.cur, 0), true); r.mark(); });
     });
     var lock = 0;
     sec.addEventListener("wheel", function (e) {
       if (stepsOn) return; // the pages inside Hyper Pass listen for themselves
+      if (LIST) { if (!mainRow.track.contains(e.target) && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { e.preventDefault(); mainRow.track.scrollTop += e.deltaY; } return; } // the list scrolls freely, from anywhere in the view
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes scroll the row themselves
       e.preventDefault();
       if (Math.abs(e.deltaY) < 12 || Date.now() < lock) return;
@@ -250,7 +287,7 @@
     });
     var parts = function (pg) {
       var txt = Array.prototype.slice.call(pg.querySelectorAll(".ttTxt"));
-      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone, .phCap, .hpTile")); // case-study pictures (and their captions) come and go with their page, like the words
+      var shots = Array.prototype.slice.call(pg.querySelectorAll(".hpShot, .ttPhone, .phCap, .phTitle, .hpTile, .hpHero")); // case-study pictures (and their captions) come and go with their page, like the words
       // a page that isn't a TouchTunes sentence (Nanni): its blocks of text and its pictures are what move
       if (!txt.length) {
         Array.prototype.forEach.call(pg.children, function (c) {
@@ -281,6 +318,7 @@
         sec.querySelector(".viewBody").appendChild(col);
       }
       col.appendChild(tabs);
+      if (window.bindHover) window.bindHover(tabs);   // the cursor bubble on every menu item
       var rule = document.createElement("span"); rule.className = "ttRule"; col.appendChild(rule); // the thin line between the tabs and the sentence
     }
     // the nav column is as wide as its longest label (so a long label never runs into the line beside it), and at least its share of the card
