@@ -3514,3 +3514,109 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 
 .obNote .ttHead, .obNote .ttLine { white-space: nowrap; }
 .obNote .ttHead { display: flex; flex-direction: column; align-items: center; }
+#view-touchtunes .pgMedia .plNoteText { margin-top: 64px; }
+
+/* Places: smaller phones, an arrow between them, captions underneath */
+#view-touchtunes .pgMedia:has(.obLocPhone) figure.obLocPhone, #view-touchtunes .pgMedia:has(.obLocPhone) figure.obMapPhone { flex-direction: column; align-items: center; gap: 14px; margin-right: 0; }
+#view-touchtunes .pgMedia:has(.obLocPhone) .phoneBlank.ttPhone { height: 40cqh; }
+#view-touchtunes .pgMedia:has(.obLocPhone) .obArrow { margin: 0 22px; align-self: center; transform: translateY(-14px); }
+#view-touchtunes .pgMedia:has(.obLocPhone) .plCap { font-size: 14pt; font-weight: 600; letter-spacing: -0.01em; color: #FAFAFA; white-space: nowrap; }
+/* the list drawer floats above the map */
+#view-touchtunes .obMapPhone .phoneBlank.ttPhone { position: relative; }
+#view-touchtunes .obMapPhone .phoneBlank.ttPhone::after { content: ""; position: absolute; left: 1%; right: 1%; top: 71.9%; bottom: 0; border-radius: 6.5% 6.5% 0 0 / 3% 3% 0 0; box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.75), 0 -2px 8px rgba(0, 0, 0, 0.6); pointer-events: none; }
+
+#view-touchtunes .pgMedia:has(.obLocPhone) { padding-left: 24%; }
+#view-touchtunes .obMapPhone .phoneBlank.ttPhone::after { box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.9), 0 -3px 10px rgba(0, 0, 0, 0.8); }
+#view-touchtunes .pgMedia:has(.obLocPhone) figure.obLocPhone { margin-left: 90px; }
+
+/* Places: the check-in card floats over a half-cut app screen with skeleton content behind it */
+#view-touchtunes .pgMedia:has(.ccScreen) figure:has(.ccScreen) { display: block; }
+.ccScreen { position: relative; width: 480px; height: 300px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.2); border-bottom: 0; border-radius: 46px 46px 0 0; background: linear-gradient(#141414, #050505); box-shadow: 0 2.2cqh 2.6cqh rgba(0, 0, 0, 0.45); }
+.ccScreen i, .ccScreen b { display: block; }
+.ccScreen .sk { height: 18px; border-radius: 6px; background: rgba(255, 255, 255, 0.13); }
+.ccScreen .sk.s { height: 14px; margin-top: 10px; background: rgba(255, 255, 255, 0.08); }
+.ccScreen .w120 { width: 120px; } .ccScreen .w140 { width: 140px; } .ccScreen .w150 { width: 150px; } .ccScreen .w190 { width: 190px; height: 22px; } .ccScreen .w200 { width: 200px; } .ccScreen .w220 { width: 220px; } .ccScreen .w230 { width: 230px; }
+.ccSkHead { position: absolute; left: 28px; right: 28px; top: 30px; display: flex; justify-content: space-between; align-items: center; }
+.ccSkHead .skPill { width: 84px; height: 36px; border-radius: 18px; border: 1.5px solid rgba(255, 255, 255, 0.2); }
+.ccSkRow { position: absolute; left: 28px; right: 28px; display: flex; align-items: center; gap: 16px; }
+.ccSkRow.r1 { top: 86px; } .ccSkRow.r2 { top: 170px; } .ccSkRow.r3 { top: 254px; }
+.ccSkRow .skArt { flex: none; width: 64px; height: 64px; border-radius: 8px; background: rgba(255, 255, 255, 0.14); }
+.ccSkRow .skDots { margin-left: auto; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); box-shadow: 0 -9px 0 rgba(255, 255, 255, 0.2), 0 9px 0 rgba(255, 255, 255, 0.2); }
+.ccSkNav { position: absolute; left: 22px; right: 22px; top: 226px; height: 78px; border-radius: 39px; background: rgba(20, 20, 20, 0.96); border: 1.5px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-around; align-items: center; padding: 0 22px; }
+.ccSkNav i { width: 26px; height: 26px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); }
+.ccFloat { position: absolute; left: 0; right: 0; top: 140px; display: flex; justify-content: center; }
+.ccScreen .ccHero { --u: 1px; width: 434px; box-shadow: none; filter: drop-shadow(0 0 22px rgba(150, 100, 255, 0.5)); }
+#view-touchtunes .pgMedia .plNoteText { margin-top: 36px; }
+.ccScreen { zoom: 0.72; }
+#view-touchtunes .pgMedia.giftStack { height: auto !important; min-height: 100%; overflow: visible !important; }
+
+/* check-in card in the app's blue */
+.ccHero .closest-card { --cc-fill: #0d2e4a; --cc-stroke: linear-gradient(135deg, #2b8be0, #12426c, #1d65a6, #2b8be0); }
+.ccHero .cc-button { background: #2a4760; border-color: rgba(255, 255, 255, 0.3); }
+.ccHero .cc-label { color: rgba(255, 255, 255, 0.62); }
+.ccScreen .ccHero { filter: drop-shadow(0 0 22px rgba(40, 140, 230, 0.55)); }
+/* the toggle's active state is white */
+.obToggle[aria-checked="true"] .obTrack { background: #fff; box-shadow: none; }
+.obToggle[aria-checked="true"] .obTrack i { background: #3a2f6b; box-shadow: none; }
+/* customize-a-dedication fills its phone */
+#view-touchtunes .giftSec .dedFig .phoneBlank.ttPhone .dedFlow { width: 100%; height: 100%; overflow: hidden; }
+#view-touchtunes .pg.split .pgMedia .giftSec .dedFig .phoneBlank.ttPhone { background: linear-gradient(#2c2158, #1a1238); }
+#view-touchtunes .pg.split .pgMedia .giftSec .dedFig .phoneBlank.ttPhone .dedFlow { width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; overflow: hidden; }
+
+/* flipped: the screen's bottom is the phone's bottom, with the app's own glass tab bar */
+.ccScreen { border: 2px solid rgba(255, 255, 255, 0.2); border-top: 0; border-radius: 0 0 46px 46px; }
+.ccScreen .ccHero, #view-touchtunes .pgMedia .ccScreen .ccHero { filter: drop-shadow(0 0 12px rgba(40, 140, 230, 0.22)) !important; box-shadow: none !important; }
+.ccScreen .ccHero .closest-card { box-shadow: none !important; }
+.ccScreen .ccNav { position: absolute; left: 50%; bottom: 14px; width: 420px; height: auto; transform: translateX(-50%); border-radius: 999px; }
+.ccSkHead { top: 14px; } .ccSkRow.r1 { top: 66px; } .ccSkRow.r2 { top: 146px; } .ccSkRow.r3 { top: 226px; }
+.ccFloat { top: 118px; }
+
+.obNote .obStats { display: flex; flex-direction: column; align-items: flex-start; }
+.obNote .obStats .ttLine { text-align: left; }
+
+/* the note lives to the left of the phone again, left-aligned */
+.obStage { margin-top: 0; }
+.obStage .obNote { left: auto; right: calc(50% + 190px); top: 24%; width: max-content; max-width: 34cqw; justify-content: flex-start; transform: translateX(-14px); }
+.obStage:has(.obToggle[aria-checked="true"]) .obNote { transform: none; }
+.obNote .ttHead, .obNote .ttLine { text-align: left; white-space: nowrap; }
+.obNote .ttHead { align-items: flex-start; }
+.obNote .obStats { align-items: flex-start; }
+.obStage .obNote { right: calc(50% + 160px); }
+.ccScreen .ccNav { width: 462px; bottom: 10px; }
+.ccFloat { top: 104px; }
+#view-touchtunes .pgMedia .ccScreen img.ccNav { width: 436px !important; max-width: none !important; height: auto !important; left: 50% !important; }
+/* toggle: a springier, squishier switch with a real shadow under the dot */
+.obTrack i { box-shadow: 0 4px 9px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.45) !important; transition: none !important; }
+.obToggle[aria-checked="true"] .obTrack i { box-shadow: 0 4px 9px rgba(20, 10, 60, 0.6), 0 1px 2px rgba(20, 10, 60, 0.5) !important; }
+.obToggle[aria-checked="false"] .obTrack i { transform: translateX(0); animation: obKnobOff 0.62s both; }
+.obToggle[aria-checked="true"] .obTrack i { transform: translateX(20px); animation: obKnobOn 0.62s both; }
+.obToggle[aria-checked="true"] .obTrack { animation: obTrackOn 0.62s both; }
+.obToggle[aria-checked="false"] .obTrack { animation: obTrackOff 0.5s both; }
+.obToggle:active .obTrack i { width: 24px; }
+.obTrack i { transform-origin: 50% 50%; }
+@keyframes obKnobOn { 0% { transform: translateX(0) scale(1, 1); } 30% { transform: translateX(25px) scale(1.4, 0.78); } 55% { transform: translateX(17px) scale(0.86, 1.14); } 75% { transform: translateX(21.5px) scale(1.06, 0.96); } 100% { transform: translateX(20px) scale(1, 1); } }
+@keyframes obKnobOff { 0% { transform: translateX(20px) scale(1, 1); } 30% { transform: translateX(-4px) scale(1.4, 0.78); } 55% { transform: translateX(3px) scale(0.86, 1.14); } 75% { transform: translateX(-1px) scale(1.06, 0.96); } 100% { transform: translateX(0) scale(1, 1); } }
+@keyframes obTrackOn { 0% { transform: scale(1); } 25% { transform: scale(1.12, 0.9); } 60% { transform: scale(0.97, 1.05); } 100% { transform: scale(1); } }
+@keyframes obTrackOff { 0% { transform: scale(1); } 25% { transform: scale(1.08, 0.92); } 100% { transform: scale(1); } }
+.obToggle .obTxt { transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1); }
+.obToggle[aria-checked="false"] .obTxt:first-child, .obToggle[aria-checked="true"] .obTxt:last-child { transform: scale(1.06); }
+/* Social & Profile: smaller phones, tighter spacing between the animations, and room for the frame shadows */
+#view-touchtunes .giftSec { overflow: visible; --ph: min(calc(var(--sh, 100cqh) * 0.5), calc((var(--sw, 100cqw) - 10cqw) / 1.1)); height: calc(var(--ph) + 12cqh); }
+#view-touchtunes .giftSec.one { --ph: min(calc(var(--sh, 100cqh) * 0.5), calc((var(--sw, 100cqw) - 10cqw) / 1.0)); }
+#view-touchtunes .giftSec.lotSec { height: auto; min-height: calc(var(--ph) + 12cqh); padding: 4cqh 0; box-sizing: border-box; }
+#view-touchtunes .pgMedia.giftStack { padding: 3cqh 0 6cqh; box-sizing: border-box; }
+/* toggle, smoother and more liquid: one soft stretch and a gentle settle */
+.obToggle[aria-checked="false"] .obTrack i { animation: obKnobOff 0.55s cubic-bezier(0.45, 0, 0.2, 1) both; }
+.obToggle[aria-checked="true"] .obTrack i { animation: obKnobOn 0.55s cubic-bezier(0.45, 0, 0.2, 1) both; }
+.obToggle[aria-checked="true"] .obTrack { animation: obTrackOn 0.55s ease-in-out both; }
+.obToggle[aria-checked="false"] .obTrack { animation: obTrackOff 0.55s ease-in-out both; }
+@keyframes obKnobOn { 0% { transform: translateX(0) scale(1, 1); } 45% { transform: translateX(21px) scale(1.22, 0.92); } 75% { transform: translateX(19.2px) scale(0.98, 1.02); } 100% { transform: translateX(20px) scale(1, 1); } }
+@keyframes obKnobOff { 0% { transform: translateX(20px) scale(1, 1); } 45% { transform: translateX(-1px) scale(1.22, 0.92); } 75% { transform: translateX(0.8px) scale(0.98, 1.02); } 100% { transform: translateX(0) scale(1, 1); } }
+@keyframes obTrackOn { 0% { transform: scale(1); } 40% { transform: scale(1.04, 0.96); } 100% { transform: scale(1); } }
+@keyframes obTrackOff { 0% { transform: scale(1); } 40% { transform: scale(1.03, 0.97); } 100% { transform: scale(1); } }
+.obToggle .obTxt { transition: opacity 0.35s ease, transform 0.4s ease; }
+.obToggle:active .obTrack i { width: 22px; }
+/* Places: card sits 4px above the tab bar; the two phones sit closer, further from the half-phone */
+.ccFloat { top: 134px; }
+#view-touchtunes .pgMedia:has(.obLocPhone) .obArrow { margin: 0 4px; }
+#view-touchtunes .pgMedia:has(.obLocPhone) figure:has(.ccScreen) { margin-left: 64px; }
