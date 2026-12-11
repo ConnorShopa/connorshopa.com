@@ -4472,5 +4472,5 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 .actRow.vert .actStrip { transform: none !important; }
 
 /* Gifting: the profile QR card, beside the gift credits */
-#view-touchtunes .giftSec.four figure.qrFig { width: calc(var(--ph) * 0.68); }
+#view-touchtunes .giftSec.four figure.qrFig { width: calc(var(--ph) * 0.62); align-self: center; }
 #view-touchtunes .giftSec.four figure.qrFig img { display: block; width: 100%; height: auto; max-width: none; pointer-events: none; }
