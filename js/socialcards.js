@@ -30,7 +30,7 @@
     });
     var st = 0, TILE = 122, GAP = 18, firstRun = true, prevRow = {};
     function plan(s) {
-      var S = WS[s], out = {}, rows = S.rows.length, rh = rows * TILE + (rows - 1) * GAP, top0 = (560 - rh) / 2;
+      var S = WS[s], out = {}, rows = S.rows.length, rh = rows * TILE + (rows - 1) * GAP, top0 = (440 - rh) / 2;
       S.rows.forEach(function (row, r) {
         var total = 0; row.forEach(function (idx, n) { total += (idx === S.open ? WP[idx].w : TILE) + (n ? GAP : 0); });
         var x = (D - total) / 2;
@@ -51,7 +51,8 @@
           if (!animate) gsap.set(e, { opacity: 0 }); else gsap.to(e, { opacity: 0, duration: 0.2, ease: "power1.out" });
           prevRow[i] = undefined; return;
         }
-        var props = { x: p.x * k, y: p.y * k, width: p.w * k, height: TILE * k, backgroundColor: p.open ? it.bd : it.bd };
+        var props = { x: p.x * k, y: p.y * k, width: p.w * k, height: TILE * k, backgroundColor: it.bd, boxShadow: p.open ? "0 calc(var(--u) * 0px) 0 0 rgba(0,0,0,0)" : "0 0 0 0 rgba(0,0,0,0)" };
+        props.boxShadow = p.open ? (14 * k) + "px " + (22 * k) + "px " + (44 * k) + "px rgba(5,2,25,.55)" : "0px 0px 0px rgba(5,2,25,0)";
         if (!animate) { gsap.set(e, Object.assign({ opacity: 1 }, props)); }
         else if (was === undefined || was !== p.row) {
           // joins from nowhere or changes row: it fades out where it was, then fades in at its new place once the others have made room
@@ -91,10 +92,10 @@
 
   /* ---------- Favorites ---------- */
   var FV = [
-    { img: "fav-porter", bd: "#4cae4f", t: "Get Your Wish", a: "Porter Robinson", p: "13 plays" },
-    { img: "fav-mgmt", bd: "#4a6cf0", t: "Kids", a: "MGMT", p: "36 plays" },
-    { img: "fav-tame", bd: "#7a2040", t: "Dracula", a: "Tame Impala", p: "12 plays" },
-    { img: "fav-m83", bd: "#8a1f45", t: "Raconte Moi Une Histoire", a: "M83", p: "2 plays" }
+    { img: "fav-porter", bd: "rgba(81,155,80,.12)", t: "Get Your Wish", a: "Porter Robinson", p: "13 plays" },
+    { img: "fav-mgmt", bd: "rgba(120,69,135,.12)", t: "Kids", a: "MGMT", p: "36 plays" },
+    { img: "fav-tame", bd: "rgba(92,75,56,.12)", t: "Dracula", a: "Tame Impala", p: "12 plays" },
+    { img: "fav-m83", bd: "rgba(63,47,64,.12)", t: "Raconte Moi Une Histoire", a: "M83", p: "2 plays" }
   ];
   function initFav(root) {
     root.innerHTML = '<div class="lvHead"><b>Favorites</b><i class="lvShare">' + SHARE + '</i></div>' +

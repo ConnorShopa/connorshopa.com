@@ -3659,11 +3659,11 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 
 /* live carousel cards: 591-wide design, 1u = card width / 591 */
 .crLive { background: linear-gradient(to bottom, #262626, #0a0a0a); border: 0; border-radius: calc(var(--crw) * 58 / 591); box-sizing: border-box; overflow: hidden; --u: calc(var(--crw) / 591); color: #fff; box-shadow: 0 18px 28px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.3); }
-.crLive[data-kind="top"] { aspect-ratio: 591 / 929; } .crLive[data-kind="weekly"] { aspect-ratio: 591 / 790; } .crLive[data-kind="fav"] { aspect-ratio: 591 / 676; }
+.crLive[data-kind="top"] { aspect-ratio: 591 / 929; } .crLive[data-kind="weekly"] { aspect-ratio: 591 / 625; } .crLive[data-kind="fav"] { aspect-ratio: 591 / 676; }
 .crLive .lvHead { position: absolute; left: calc(var(--u) * 27); right: calc(var(--u) * 27); top: calc(var(--u) * 36); display: flex; justify-content: space-between; align-items: center; }
 .crLive .lvHead b { font-size: calc(var(--u) * 36); font-weight: 700; letter-spacing: -0.01em; }
 .crLive .lvShare { width: calc(var(--u) * 30); height: calc(var(--u) * 30); display: block; opacity: 0.85; }
-.crLive .wpArea { position: absolute; left: 0; top: calc(var(--u) * 155); width: 100%; height: calc(var(--u) * 560); }
+.crLive .wpArea { position: absolute; left: 0; top: calc(var(--u) * 140); width: 100%; height: calc(var(--u) * 440); }
 .crLive .wpItem { position: absolute; left: 0; top: 0; border: 0; border-radius: calc(var(--u) * 26); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; will-change: transform, width; }
 .crLive .wpItem img { flex: none; height: calc(var(--u) * 110) !important; width: calc(var(--u) * 110) !important; max-width: none !important; max-height: none !important; object-fit: cover; display: block; margin: 0 0 0 calc(var(--u) * 6); border-radius: calc(var(--u) * 21); }
 .crLive .wpTxt { display: flex; flex-direction: column; padding: 0 calc(var(--u) * 14) 0 calc(var(--u) * 16); min-width: 0; opacity: 0; white-space: nowrap; }
@@ -3779,3 +3779,155 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 
 /* Onboarding note: same text size as the Hyper Pass deep view */
 #view-touchtunes .pg.split .obStage .obNote .ttHead, .obStage .obNote .ttHead { font-size: 20px !important; line-height: 1.9; }
+
+/* ================= TouchTunes as one story ================= */
+@property --sg-top { syntax: "<color>"; inherits: false; initial-value: #03070F; }
+@property --sg-bot { syntax: "<color>"; inherits: false; initial-value: #03070F; }
+#view-touchtunes.ttStory { background: linear-gradient(180deg, var(--sg-top) 0%, var(--sg-bot) 100%); transition: --sg-top .5s ease, --sg-bot .5s ease; --tt-row: max(1.9cqw, 26px); --tt-gap: max(.5cqw, 6px); }
+#view-touchtunes.ttStory .pgMedia { --deck-w: 480px; --deck-h: 440px; --deck-pad: 28px; --deck-inner: calc(var(--deck-h) - 2 * var(--deck-pad)); }
+/* the menu: small group headings, items indented under them */
+#view-touchtunes .ttStoryMenu .ttTab { font-size: 15px; }
+#view-touchtunes .ttStoryMenu .ttStorySub { margin-left: 1.1cqw; font-size: 14px; height: calc(var(--tt-row) * 0.92); }
+#view-touchtunes .ttStoryMenu .ttGroupTab { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(250,250,250,.4); margin-top: 10px; height: calc(var(--tt-row) * .8); }
+#view-touchtunes .ttStoryMenu .ttGroupTab:hover, #view-touchtunes .ttStoryMenu .ttGroupTab.inGroup { color: rgba(250,250,250,.85); }
+#view-touchtunes .ttStoryMenu .ttGroupTab.on { color: #FAFAFA; }
+/* every part of the story reads the same: words left-aligned at one size, the picture on the right */
+#view-touchtunes.ttStory .pg.split .ttHead { font-size: 20px !important; line-height: 1.9; text-align: left; }
+#view-touchtunes.ttStory .pg.split .pgText { align-items: flex-start; text-align: left; }
+#view-touchtunes.ttStory .ttPhLot { width: 240px; aspect-ratio: 1; margin: 0 auto; }
+#view-touchtunes.ttStory .hpHero { --hp-h: calc(var(--deck-inner) - 8px); filter: drop-shadow(0 2.2cqh 2.6cqh rgba(0,0,0,.55)); }
+
+#view-touchtunes.ttStory .stHero .ttLine { white-space: normal; display: block; }
+#view-touchtunes.ttStory .stHero .pgText { max-width: min(520px, 42cqw); }
+#view-touchtunes.ttStory .pgMedia .hpShot { max-height: 62cqh; max-width: 100%; width: auto; height: auto; }
+
+/* the Places block sits dead centre of its screen */
+#view-touchtunes .pgMedia:has(.plBlock) { align-items: center !important; }
+
+/* the active menu item is a chip like the coloured ones in the sentences: purple for TouchTunes Mobile, blue for Hyper Pass (same size as before) */
+#view-touchtunes .ttStoryMenu .ttTab { --pill: #8a43f0; --pill2: #6a2bd2; }
+#view-touchtunes .ttStoryMenu .ttTab[data-grp="Hyper Pass"] { --pill: #4a8af7; --pill2: #2f67dc; }
+#view-touchtunes .ttStoryMenu .ttTab.on::before { background: linear-gradient(180deg, var(--pill) 0%, var(--pill2) 100%); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 5px rgba(0,0,0,.28); }
+#view-touchtunes .ttStoryMenu .ttTab.on, #view-touchtunes .ttStoryMenu .ttGroupTab.on { color: #fff; }
+/* the Places screen's media has no spare padding underneath, so its block is centred on the screen */
+#view-touchtunes .pgMedia:has(.plBlock) { padding-bottom: 0 !important; }
+
+/* the Places block is a touch smaller so it clears the close button once centred */
+#view-touchtunes .pgMedia:has(.plBlock) .phoneBlank.ttPhone { height: 35cqh; }
+#view-touchtunes .plBlock { gap: 34px; }
+
+/* 24px between the menu's divider line and the left edge of the words, on every section */
+#view-touchtunes.ttStory .pg.split .pgText { padding-left: calc(var(--tt-nav-w) + 25px); }
+/* the single-picture sections (Intro, Select work, Hyper Pass): the picture is centred between the words and the right edge of the view */
+#view-touchtunes.ttStory .pg.split.stHeroPg { grid-template-columns: auto minmax(0, 1fr) !important; }
+#view-touchtunes.ttStory .pg.split.stHeroPg > .pgMedia { justify-self: stretch !important; display: flex; justify-content: center; align-items: center; margin: 0 !important; padding: 0 !important; width: auto; max-width: none; }
+
+/* white chips for the top-level items */
+#view-touchtunes .ttStoryMenu .ttTab:not(.ttStorySub):not(.ttGroupTab).on::before { background: linear-gradient(180deg,#ffffff 0%,#e9e9f0 100%); border-color:transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(0,0,0,.12); }
+#view-touchtunes .ttStoryMenu .ttTab:not(.ttStorySub):not(.ttGroupTab).on { color:#14122b; }
+/* second paragraph under Select work */
+#view-touchtunes .ttHead.ttPara2 { margin-top: 44px !important; }
+#view-touchtunes .pg.stHeroPg .ttHead.ttPara2 .ttLine { white-space: normal; }
+#view-touchtunes .pg.stHeroPg .ttHead.ttPara2 .ttLine + .ttLine { margin-top: 20px; display:block; }
+
+/* ---- centred story: content above, text below, one column right of the menu ---- */
+#view-touchtunes.ttStory .ttNavWrap { position:absolute; left:7.6cqw; top:50%; width:var(--tt-nav-w); height:calc(var(--tt-n,1)*(var(--tt-row) + var(--tt-gap)) - var(--tt-gap)); transform:translateY(-50%); z-index:3; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) { --stl: calc(7.6cqw + var(--tt-nav-w) + 25px); display:flex!important; flex-direction:column; align-items:center; justify-content:center; gap:28px; grid-template-columns:none!important; grid-template-rows:none!important; padding:70px 7.6cqw 40px var(--stl)!important; box-sizing:border-box; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgMedia { order:0; position:relative!important; left:auto!important; right:auto!important; top:auto!important; margin:0!important; padding:0!important; width:auto!important; max-width:100%!important; align-self:center!important; flex:none; display:flex; justify-content:center; align-items:center; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgText { order:1; padding:0!important; margin:0!important; min-height:0!important; width:auto!important; max-width:min(760px,100%)!important; align-self:center!important; align-items:center!important; justify-content:flex-start!important; text-align:center!important; flex:none; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) .ttHead { text-align:center!important; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) .ttLine { display:block; text-align:center; white-space:normal; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) .pgText { text-align:center; align-items:center; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgMedia.ttDuo, #view-touchtunes.ttStory .pg.split > .pgMedia.hpGal { width:min(100%,760px)!important; }
+/* softer chip edge */
+#view-touchtunes .ttStoryMenu .ttTab.on::before { border-color: transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 10px -4px rgba(0,0,0,.12), 0 3px 10px rgba(0,0,0,.18) !important; }
+#view-touchtunes .ttStoryMenu .ttTab:not(.ttStorySub):not(.ttGroupTab).on::before { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -6px 10px -4px rgba(0,0,0,.06), 0 3px 10px rgba(0,0,0,.18) !important; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgMedia.pgMedia { margin:0!important; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgMedia.incPhones { flex-wrap:wrap; justify-content:center; column-gap:24px; }
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgMedia.incPhones .phTitle { position:static!important; flex:0 0 100%; text-align:center; margin:0 0 10px!important; transform:none!important; }
+/* centred story: the blank (Evolution) phone sits in the middle of the row, the note under the switch */
+#view-touchtunes.ttStory .obStage .obBlankFig, #view-touchtunes.ttStory .obStage > figure.obBlankFig { left:0!important; right:0!important; margin:0 auto!important; }
+#view-touchtunes.ttStory .obStage .obNote { left:0!important; right:0!important; top:calc(100% + 40px)!important; width:auto!important; max-width:none!important; translate:none!important; justify-content:center!important; text-align:center!important; transform:translateY(10px); }
+#view-touchtunes.ttStory .obStage:has(.obToggle[aria-checked="true"]) .obNote { transform:none; }
+#view-touchtunes.ttStory .obNote .ttHead, #view-touchtunes.ttStory .obNote .ttLine, #view-touchtunes.ttStory .obNote .obStats .ttLine { text-align:center!important; }
+#view-touchtunes.ttStory .obNote .ttHead, #view-touchtunes.ttStory .obNote .obStats { align-items:center!important; }
+/* centred story: Places is its own screenful (no peeking over the first one) */
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone):has(.obToggle[aria-checked="true"]) { grid-template-rows: 100% 100% !important; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) > .pgMedia:has(.obLocPhone) { margin-top: 0 !important; height: 100% !important; align-items: center !important; }
+#view-touchtunes.ttStory .obStage { margin-top: -70px !important; }
+/* one-line sentence under Select work */
+#view-touchtunes.ttStory .pg.split.stHeroPg > .pgText { max-width: min(1000px,100%) !important; }
+#view-touchtunes.ttStory .pg.stHeroPg .ttHead.ttPara2 .ttLine:first-child { white-space: nowrap !important; }
+#view-touchtunes.ttStory .obNote .obStats { flex-direction:row!important; flex-wrap:wrap; justify-content:center; column-gap:26px; align-items:center!important; }
+#view-touchtunes.ttStory .obNote .obStats .ttLine { white-space:nowrap!important; }
+#view-touchtunes.ttStory .obNote .ttHead { line-height:1.6 !important; }
+/* even softer chips: flat-ish gradient, no dark inner edge, a diffuse glow instead */
+#view-touchtunes .ttStoryMenu .ttTab.on::before { background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 92%, #fff) 0%, var(--pill) 55%, color-mix(in srgb, var(--pill) 82%, var(--pill2)) 100%) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 12px color-mix(in srgb, var(--pill) 38%, transparent) !important; }
+#view-touchtunes .ttStoryMenu .ttTab:not(.ttStorySub):not(.ttGroupTab).on::before { background: linear-gradient(180deg, #fff 0%, #f6f6fa 100%) !important; box-shadow: inset 0 1px 0 #fff, 0 3px 12px rgba(255,255,255,.18) !important; }
+/* Feedback Ideation: the three ideas sit side by side so the picture can be bigger */
+#view-touchtunes.ttStory .pg.split:not(:has(.obStage, .giftStack)) > .pgText:has(.fbCol) { max-width: min(980px,100%) !important; }
+#view-touchtunes .ttHead:has(.fbCol) { display:flex !important; gap:40px; align-items:flex-start; justify-content:center; }
+#view-touchtunes .fbCol { display:flex; flex-direction:column; align-items:center; max-width:270px; }
+#view-touchtunes .fbCol .ttLine { text-align:center; }
+#view-touchtunes .fbCol { max-width: 290px; }
+#view-touchtunes.ttStory .pg.stHeroPg .ttHead.ttPara2 .ttLine:first-child { font-size: 18px !important; }
+
+/* Social & Profile sections as pages of their own: picture above, words below */
+#view-touchtunes .pg.gsPg .giftSec, #view-touchtunes .pg.gsPg .giftSec.one, #view-touchtunes .pg.gsPg .giftSec.four, #view-touchtunes .pg.gsPg .giftSec.lotSec, #view-touchtunes .pg.gsPg .giftSec.crSec { height:auto!important; min-height:0!important; padding:0!important; width:auto!important; align-self:center!important; justify-content:center!important; overflow:visible; gap:14px; }
+#view-touchtunes .pg.gsPg .giftSec, #view-touchtunes .pg.gsPg .giftSec.one { --ph: calc(var(--sh, 750px) * 0.42); }
+#view-touchtunes .pg.gsPg .giftSec.four { --ph: calc(var(--sh, 750px) * 0.34); }
+#view-touchtunes .pg.gsPg .giftSec.crSec { --crw: calc(var(--sh, 750px) * 0.2); }
+#view-touchtunes .pg.gsPg .giftSec .gsMedia { margin:0!important; justify-content:center!important; }
+#view-touchtunes .pg.gsPg .giftSec.lotSec .gsMedia { width:max-content; }
+
+#view-touchtunes .pg.gsPg .ttLine, #view-touchtunes .pg.gsPg .ttTxt { white-space: normal !important; }
+#view-touchtunes.ttStory .pg.gsPg > .pgText { max-width: min(720px,100%) !important; }
+#view-touchtunes.ttStory .pg.gsPg > .pgMedia { height:auto !important; min-height:0 !important; max-height:none !important; }
+#view-touchtunes.ttStory .obNote .obStats { margin-top: 18px; }
+/* Onboarding: exactly two screens (no extra gap between them); the Places screen is a little smaller and the note stays on screen under it */
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) { row-gap: 0 !important; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) > .pgMedia:has(.obLocPhone) { align-items: flex-start !important; padding-top: 36px !important; box-sizing: border-box; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) .plBlock { scale: .85; transform-origin: 50% 0; }
+#view-touchtunes.ttStory .obStage .obNote { translate: 0 var(--sy, 0px) !important; }
+
+/* Onboarding in the story: no scrolling. The Places screen cross-fades in over the phone and the note stays exactly where it is. */
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone), #view-touchtunes.ttStory .pg.split:has(.obLocPhone):has(.obToggle[aria-checked="true"]) { overflow: hidden !important; grid-template-rows: 100% !important; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) > .pgMedia:has(.obLocPhone), #view-touchtunes.ttStory .pg.split:has(.obToggle[aria-checked="true"]) > .pgMedia:has(.obLocPhone) { grid-row: 1 !important; align-self: start !important; height: 78% !important; align-items: center !important; padding-top: 0 !important; opacity: 0 !important; transform: none !important; transition: opacity .5s ease !important; transition-delay: 0s !important; pointer-events: none; }
+#view-touchtunes.ttStory .pg.onbPlaces > .pgMedia:has(.obLocPhone) { opacity: 1 !important; transition-delay: .25s !important; }
+#view-touchtunes.ttStory .obStage > :not(.obNote) { transition: opacity .4s ease; }
+#view-touchtunes.ttStory .pg.onbPlaces .obStage > :not(.obNote) { opacity: 0 !important; pointer-events: none !important; }
+#view-touchtunes.ttStory .obStage .obNote { translate: none !important; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) .plBlock { scale: 1; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) > .pgMedia.obShots { grid-row: 1 !important; grid-column: 2 !important; }
+#view-touchtunes.ttStory .pg.split.onbPlaces:has(.obLocPhone) > .pgMedia:has(.obLocPhone), #view-touchtunes.ttStory .pg.split.onbPlaces:has(.obToggle[aria-checked="true"]) > .pgMedia:has(.obLocPhone) { opacity: 1 !important; transition-delay: .25s !important; }
+#view-touchtunes.ttStory .pg.split:has(.obLocPhone) .plBlock { scale: .88; transform-origin: 50% 50%; }
+#view-touchtunes.ttStory .plBlock { align-items: center !important; }
+#view-touchtunes.ttStory .plBlock .plHalf { align-self: center !important; margin-left: auto !important; margin-right: auto !important; left: auto !important; }
+#view-touchtunes.ttStory .plBlock figure.plHalf { display: flex !important; justify-content: center; }
+/* reaction tiles: no black card behind them */
+#view-touchtunes .lotTile { background: none !important; box-shadow: none !important; }
+#view-touchtunes .lotTile::after { display: none !important; }
+/* more air between the phones and the text on Social pages */
+#view-touchtunes.ttStory .pg.gsPg { gap: 56px !important; }
+#view-touchtunes.ttStory .pg.gsPg > .pgText { margin-top: 24px; }
+/* customize-a-dedication animation sits between the credits and dedication phones, as tall as they are */
+#view-touchtunes .giftSec.four figure.dedFig { width: calc(var(--ph) * 0.893) !important; align-self: flex-start; flex: none; }
+#view-touchtunes .giftSec.four figure.dedFig .dedFlow { width: calc(var(--ph) * 0.893) !important; height: var(--ph) !important; }
+#view-touchtunes .giftSec.four figure.dedFig figcaption.phCap { width: 100% !important; white-space: nowrap !important; margin-left: 0; text-align: center; }
+/* carousel: no black frame, no clipping; cards melt away when pushed off the side */
+#view-touchtunes .cardCar { overflow: visible !important; background: none !important; box-shadow: none !important; }
+#view-touchtunes .giftSec.four figure.dedFig .dedFlow { scale: 1; }
+/* Inception: two lines */
+#view-touchtunes.ttStory .pg:has(.incPhones) .pgText { max-width: none; width: min(1100px, 100%); }
+#view-touchtunes.ttStory .pg:has(.incPhones) .ttLine { white-space: nowrap !important; }
+/* Profile: the static card row takes the width its three cards need, so the phones beside it never overlap */
+#view-touchtunes .giftSec.crSec .cardCar { width: calc(var(--crw) * 3.3) !important; }
+/* Profile: the card row on top, the two About me phones side by side beneath it */
+#view-touchtunes .giftSec.crSec .gsMedia { flex-direction: column !important; align-items: center !important; gap: 28px !important; }
+#view-touchtunes .giftSec.crSec .prRow { display: flex; gap: 22px; justify-content: center; align-items: flex-start; --ph: calc(var(--sh, 750px) * 0.30); }
+#view-touchtunes .giftSec.crSec .prRow figure { width: calc(var(--ph) * 0.4618); flex: none; }
+/* Selected work paragraph 2: two lines, same size, no wrapping */
+#view-touchtunes.ttStory .pg.stHeroPg .ttHead.ttPara2 .ttLine { white-space: nowrap !important; font-size: 18px !important; }
+#view-touchtunes.ttStory .pg.stHeroPg .ttHead.ttPara2 .ttLine:nth-child(2) { margin-top: 6px !important; }
+/* Favorites: no "x plays" line */
+.crLive .fvTxt u { display: none !important; }
