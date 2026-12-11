@@ -209,7 +209,7 @@
           var nm = pg.querySelector(".deckName"); if (nm && nm.parentNode) nm.parentNode.removeChild(nm);
           body.appendChild(pg);
         });
-        stepCtls[name] = wireSteps(sec, { group: name, pgs: list, enabled: function () { return stepsOn && subOpen === name; } });
+        stepCtls[name] = wireSteps(sec, { group: name, clickOnly: true, pgs: list, enabled: function () { return stepsOn && subOpen === name; } });
       }
       stepCtl = stepCtls[name];
       // each group of sub pages has its own tabs and pages: only the open group shows
@@ -343,7 +343,7 @@
     cue.type = "button"; cue.className = "ttScroll"; cue.setAttribute("aria-label", "Next page");
     cue.innerHTML = '<span class="ttMouse"><span class="ttWheel"></span></span><span class="ttScrollText">Scroll to see more</span>';
     cue.addEventListener("click", function () { go(1); });
-    sec.appendChild(cue);
+    if (!(opts && opts.clickOnly)) sec.appendChild(cue); // click-only views have no "scroll to see more" cue
     var cueState = function () { cue.classList.toggle("gone", cur >= pgs.length - 1); };
     cueState();
 
@@ -399,11 +399,18 @@
     sec.addEventListener("wheel", function (e) {
       if (!on()) return;
       var pg = pgs[cur]; // a page taller than the card scrolls inside itself first, and only steps to the next page once it is at the end
+      var sw = opts && opts.clickOnly && pg && pg.querySelector(".obToggle"); // the Previous / Evolution switch answers to the wheel too
+      if (sw) {
+        var on2 = sw.getAttribute("aria-checked") === "true";
+        if (!on2) { e.preventDefault(); if (e.deltaY >= 12 && Date.now() - (sw._wheelAt || 0) > 1500) { sw._wheelAt = Date.now(); sw.click(); } return; }
+        if (e.deltaY <= -12 && pg.scrollTop <= 1) { e.preventDefault(); if (Date.now() - (sw._wheelAt || 0) > 1500) { sw._wheelAt = Date.now(); sw.click(); } return; }
+      }
       if (pg && pg.scrollHeight > pg.clientHeight + 2 && getComputedStyle(pg).overflowY !== "visible") {
         var mx = pg.scrollHeight - pg.clientHeight;
         if ((e.deltaY > 0 && pg.scrollTop < mx - 1) || (e.deltaY < 0 && pg.scrollTop > 0)) { e.preventDefault(); pg.scrollTop = Math.max(0, Math.min(mx, pg.scrollTop + e.deltaY)); return; }
       }
       e.preventDefault();
+      if (opts && opts.clickOnly) return; // sections change only from the menu links
       if (Math.abs(e.deltaY) < 12) return;
       go(e.deltaY > 0 ? 1 : -1);
     }, { passive: false });
@@ -412,10 +419,11 @@
     sec.addEventListener("touchend", function (e) {
       if (y0 === null || !e.changedTouches[0] || !on()) return;
       var dy = e.changedTouches[0].clientY - y0; y0 = null;
-      if (Math.abs(dy) > 50) go(dy < 0 ? 1 : -1);
+      if (Math.abs(dy) > 50 && !(opts && opts.clickOnly)) go(dy < 0 ? 1 : -1);
+      else if (Math.abs(dy) > 50 && opts && opts.clickOnly) { var pg2 = pgs[cur], sw2 = pg2 && pg2.querySelector(".obToggle"); if (sw2) { var o2 = sw2.getAttribute("aria-checked") === "true"; if ((dy < 0 && !o2) || (dy > 0 && o2 && pg2.scrollTop <= 1)) sw2.click(); } }
     }, { passive: true });
     document.addEventListener("keydown", function (e) {
-      if (gone() || !on()) return;
+      if (gone() || !on() || (opts && opts.clickOnly)) return;
       if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") go(1);
       else if (e.key === "ArrowUp" || e.key === "PageUp") go(-1);
     });

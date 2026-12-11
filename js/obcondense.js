@@ -49,31 +49,31 @@
     // the Lottie ends on the TouchTunes dots: it doesn't loop, the skewed album art takes its place
     tl.to(P.lot, { opacity: 0, duration: 0.45, ease: "power1.inOut" }, dur)
       .fromTo(P.tiles, { scale: 0 }, { scale: 1, duration: 0.55, ease: "back.out(2.2)", stagger: { each: 0.06, from: "random" } }, dur + 0.1);
-    var tType = dur + 1.2, o = { n: 0 };
+    var tType = dur + 0.8, o = { n: 0 };
     tl.call(function () { P.email.classList.add("typing"); }, null, tType)
-      .to(o, { n: EMAIL.length, duration: 1.5, ease: "none", onUpdate: function () { P.typed.textContent = EMAIL.slice(0, Math.round(o.n)); } }, tType)
-      .call(function () { P.cont.classList.add("ready"); }, null, tType + 1.6)
-      .to(P.cont, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, tType + 2.2)
-      .call(function () { P.digs.forEach(function (x) { x.classList.remove("on"); }); }, null, tType + 2.55);
+      .to(o, { n: EMAIL.length, duration: 0.8, ease: "none", onUpdate: function () { P.typed.textContent = EMAIL.slice(0, Math.round(o.n)); } }, tType)
+      .call(function () { P.cont.classList.add("ready"); }, null, tType + 0.85)
+      .to(P.cont, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, tType + 1.2)
+      .call(function () { P.digs.forEach(function (x) { x.classList.remove("on"); }); }, null, tType + 1.5);
     // the sign-in options give way to the code boxes on the same screen
-    var tSwap = tType + 2.55;
-    tl.to(P.swap, { opacity: 0, y: -10, duration: 0.35, ease: "power1.in" }, tSwap)
-      .to(P.code, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.06 }, tSwap + 0.3);
+    var tSwap = tType + 1.5;
+    tl.to(P.swap, { opacity: 0, y: -10, duration: 0.25, ease: "power1.in" }, tSwap)
+      .to(P.code, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.05 }, tSwap + 0.2);
     // five digits roll in one by one with a blur, like iOS, then it moves on to "Ready to play"
-    var tCode = tSwap + 1.1;
+    var tCode = tSwap + 0.65;
     P.digs.forEach(function (d, k) {
-      var t = tCode + k * 0.42, num = d.querySelector("i"), ghost = document.createElement("b");
+      var t = tCode + k * 0.22, num = d.querySelector("i"), ghost = document.createElement("b");
       tl.call(function () {
         P.digs.forEach(function (x) { x.classList.remove("on"); }); d.classList.add("on");
         num.textContent = CODE[k]; ghost.textContent = String((+CODE[k] + 3 + k * 2) % 10); d.appendChild(ghost);
       }, null, t)
-        .fromTo(num, { yPercent: 70, opacity: 0, filter: "blur(7px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power3.out" }, t)
-        .fromTo(ghost, { yPercent: 0, opacity: 0.9, filter: "blur(0px)" }, { yPercent: -80, opacity: 0, filter: "blur(7px)", duration: 0.3, ease: "power2.in", onComplete: function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); } }, t);
+        .fromTo(num, { yPercent: 70, opacity: 0, filter: "blur(7px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power3.out" }, t)
+        .fromTo(ghost, { yPercent: 0, opacity: 0.9, filter: "blur(0px)" }, { yPercent: -80, opacity: 0, filter: "blur(7px)", duration: 0.22, ease: "power2.in", onComplete: function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); } }, t);
     });
-    var tVer = tCode + 5 * 0.42 + 0.2;
+    var tVer = tCode + 5 * 0.22 + 0.15;
     tl.call(function () { P.verify.classList.add("ready"); }, null, tVer)
-      .to(P.verify, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, tVer + 0.5);
-    var tDone = tVer + 0.95;
+      .to(P.verify, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, tVer + 0.3);
+    var tDone = tVer + 0.6;
     tl.call(function () { P.digs.forEach(function (x) { x.classList.remove("on"); }); P.s.setAttribute("data-step", "3"); }, null, tDone)
       .to(P.ready, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, tDone + 0.35);
   }
