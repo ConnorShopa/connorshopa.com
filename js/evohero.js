@@ -215,6 +215,7 @@
 
     if (reduce) { tl.progress((H + 5) / tl.duration()).pause(); return; }
     var started = false;
+    if (host.closest(".ttStory")) { tl.pause(0); host._tl2 = tl; return; }   // in the story, the page it sits on starts it each time it is arrived at
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { started = true; tl.play(); } else if (started) tl.pause();
     }).observe(host); else tl.play();

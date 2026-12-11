@@ -274,30 +274,35 @@
     function find(name, par) { return all.filter(function (pg) { return nameOf(pg) === name && parOf(pg) === (par || ""); })[0]; }
     var intro = all[0], sel = find("TouchTunes Mobile"), hp = find("Hyper Pass");
     var mob = ["Onboarding", "Social & Profile"].map(function (n) { return find(n, "TouchTunes Mobile"); }).filter(Boolean);
+    if (mob[0]) { var ol = labelEl(mob[0]); if (ol) ol.textContent = "Onboarding Improvements"; }
     var wf = find("Workflow", "TouchTunes Mobile");
     // Social & Profile is five sections in one scrolling page: each becomes a page of its own (a menu item each), picture above, words below
     var socPg = mob[1];
     if (socPg && socPg.querySelector(".giftStack")) {
-      var gsList = Array.prototype.slice.call(socPg.querySelectorAll(".giftSec")).sort(function (x, y) { return (y.classList.contains("crSec") ? 1 : 0) - (x.classList.contains("crSec") ? 1 : 0); }), lab0 = socPg.querySelector(".ttLabel"), made = [];
+      var tix, gsList = Array.prototype.slice.call(socPg.querySelectorAll(".giftSec")).sort(function (x, y) { return (y.classList.contains("crSec") ? 1 : 0) - (x.classList.contains("crSec") ? 1 : 0); }), lab0 = socPg.querySelector(".ttLabel"), made = [];
       gsList.forEach(function (gs) {
         var t = gs.querySelector(".gsText"), h3 = t && t.querySelector("h3"), pp = t && t.querySelector("p"), title = h3 ? h3.textContent.trim() : "Lorem ipsum";
-        title = ["Profile", "Social", "Gifting & Dedicating", "Playlists"][made.length] || title;
+        var two = gs.classList.contains("partTwo"); if (!two) tix = (typeof tix === "number" ? tix + 1 : 0);
+        title = ["Profile Enrichment", "Playlists", "Social", "Gifting & Dedicating"][tix] || title;
         var np = socPg.cloneNode(false); np.removeAttribute("id"); np.classList.add("gsPg");
         var tx = document.createElement("div"); tx.className = "pgText";
         var lb = lab0.cloneNode(false); lb.textContent = title; tx.appendChild(lb);
         var hd = document.createElement("p"); hd.className = "ttHead";
-        [title, pp ? pp.textContent.trim() : ""].forEach(function (str) { if (!str) return; var ln = document.createElement("span"); ln.className = "ttLine"; ln.textContent = str; hd.appendChild(ln); });
+        var ownLines = pp ? pp.querySelectorAll(":scope > .ttLine") : [];
+        [(title === "Profile Enrichment" || title === "Social" || title === "Gifting & Dedicating" || title === "Playlists") ? "" : title, ownLines.length ? "" : (pp ? pp.textContent.trim() : "")].forEach(function (str) { if (!str) return; var ln = document.createElement("span"); ln.className = "ttLine"; ln.textContent = str; hd.appendChild(ln); });
+        Array.prototype.forEach.call(ownLines, function (ln) { hd.appendChild(ln.cloneNode(true)); });
         tx.appendChild(hd);
         var md = document.createElement("div"); md.className = "pgMedia gsPage";
         if (t) t.parentNode.removeChild(t);
         md.appendChild(gs);
         np.appendChild(tx); np.appendChild(md);
-        socPg.parentNode.insertBefore(np, socPg); made.push(np);
+        if (two) np.setAttribute("data-notab", "1"); socPg.parentNode.insertBefore(np, socPg); made.push(np);
       });
       socPg.parentNode.removeChild(socPg);
       mob = [mob[0]].concat(made);
     }
     var hpSub = all.filter(function (pg) { return parOf(pg) === "Hyper Pass"; });
+    hpSub = hpSub.filter(function (pg) { var l = labelEl(pg); if (l && l.textContent.trim() === "Results") { if (pg.parentNode) pg.parentNode.removeChild(pg); return false; } return true; });
     if (!intro || !sel || !hp || !wf) return wireDeck(sec);
     // the Intro's picture: the TouchTunes dots animation that used to open the project
     var im = intro.querySelector(".pgMedia");
@@ -318,7 +323,7 @@
       pg.style.removeProperty("--card-bg"); body.appendChild(pg);
     });
     var menu = [{ page: 0 }, { page: 1 }, { page: 2 }];
-    mob.forEach(function (pg, k) { menu.push({ page: 3 + k, sub: true }); });
+    mob.forEach(function (pg, k) { if (pg.getAttribute("data-notab")) return; menu.push({ page: 3 + k, sub: true }); });
     hpSub.forEach(function (pg, k) { menu.push(k === 0 ? { page: 3 + mob.length } : { page: 3 + mob.length + k, sub: true }); });
     sec.classList.add("ttStory", "ttStepsOn");
     var ctl = wireSteps(sec, { group: "story", story: true, pgs: order, menu: menu, enabled: function () { return !sec.hidden && sec.style.visibility !== "hidden"; } });
@@ -339,7 +344,7 @@
     if (sec.id === "view-touchtunes" && !opts) return wireStory(sec);
     var on = function () { return !opts || !opts.enabled || opts.enabled(); }; // the Hyper Pass pages share the TouchTunes view with the deck: they only listen while they are showing
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var d = reduce ? 0 : 1;
+    var d = reduce ? 0 : 0.8; // page transitions run at 0.8x duration (a quicker scroll between sections)
     var pgs = (opts && opts.pgs) || Array.prototype.slice.call(sec.querySelectorAll(".viewBody .pg"));
     var cur = 0, busy = false;
     sec.style.setProperty("--tt-n", pgs.length); // the nav list is this many rows tall; every page's text block is as tall, so the sentence sits level with the middle of the list
@@ -419,10 +424,11 @@
       }
     }
     function markTab(animate) {
+      var act = cur; while (act > 0 && pgs[act] && pgs[act].getAttribute("data-notab")) act--; // a continuation page keeps its section's tab lit
       var group = parents[cur] || labels[cur]; // the open group: the current page's parent, or the page itself
       btns.forEach(function (b, i) {
         if (!b) return;
-        b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false");
+        b.classList.toggle("on", i === act); b.setAttribute("aria-selected", i === act ? "true" : "false");
         if (parents[i]) b.classList.toggle("open", parents[i] === group);
         else b.classList.toggle("inGroup", i !== cur && labels[i] === parents[cur]); // the parent stays lit while one of its sub pages is showing
       });
@@ -454,7 +460,7 @@
       function apply() { sec.style.setProperty("--sg-top", to[0]); sec.style.setProperty("--sg-bot", to[1]); }
       if (instant || !prev || reduce) { apply(); return; }
       sec.style.setProperty("--sg-top", SG["TouchTunes"][0]); sec.style.setProperty("--sg-bot", SG["TouchTunes"][1]);
-      sec._sgT = setTimeout(apply, 420);
+      sec._sgT = setTimeout(apply, 340);
     }
     function pageBg(n, instant) {
       if (opts && opts.story) { storyBg(n, instant); return; }
@@ -476,7 +482,11 @@
       // the pills bounce in, one after the other, once their words are arriving
       gsap.fromTo(inn.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5 * d, ease: "back.out(0.6)", stagger: 0.12 * d, delay: 0.5 * d,
         onComplete: function () { busy = false; } });
-      cur = n; pgs.forEach(function (q) { q.scrollTop = 0; q.classList.remove("onbPlaces"); });
+      var leaving = pgs[cur]; cur = n;
+      if (opts && opts.story) pgs.forEach(function (q, qi) { q.querySelectorAll(".evoHero").forEach(function (h) { var t = h._tl2; if (!t) return; if (qi === n) t.restart(); else t.pause(0); }); }); // the icon sketch begins from the start every time its page is reached
+      // the page being left keeps its second state (the cards, the Places screen) until it has faded out, so the first state never flashes before the next section
+      pgs.forEach(function (q) { q.scrollTop = 0; if (q === leaving && !reduce) return; q.classList.remove("onbPlaces"); q.classList.remove("profCards"); });
+      if (leaving && !reduce) setTimeout(function () { if (pgs[cur] !== leaving) { leaving.classList.remove("onbPlaces"); leaving.classList.remove("profCards"); } }, 900);
       sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot, .ttPhone"));
       pageBg(n); // the blank phone steps aside on pages that have their own picture
       markTab(true);
@@ -496,8 +506,8 @@
       pageBg(0, true); sizeNav(); markTab(false);
       if (animate && !reduce) {
         var p0 = parts(pgs[0]);
-        gsap.fromTo(p0.txt, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.09, delay: 0.25 });
-        gsap.fromTo(p0.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(0.6)", stagger: 0.12, delay: 0.55 });
+        gsap.fromTo(p0.txt, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "power3.out", stagger: 0.072, delay: 0.2 });
+        gsap.fromTo(p0.pills, { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(0.6)", stagger: 0.096, delay: 0.44 });
       }
     }
 
@@ -505,6 +515,12 @@
     // a story moves one beat at a time: the Previous / Evolution switch, then a page's own sections one screen at a time, then on to the next page
     function storyStep(dir) {
       var pg = pgs[cur], sw = pg && pg.querySelector(".obToggle");
+      if (pg && pg.querySelector(".prRow") && pg.querySelector(".cardCar")) { // Profile Enrichment: the phones, then the cards in their place (a cross-fade)
+        var onC = pg.classList.contains("profCards");
+        if (dir > 0 && !onC) { pg.classList.add("profCards"); return true; }
+        if (dir < 0 && onC) { pg.classList.remove("profCards"); return true; }
+        return false;
+      }
       if (sw && pg.querySelector(".obLocPhone")) { // Onboarding: the switch, then the Places screen in place of the phone (a cross-fade, not a scroll)
         var onB = sw.getAttribute("aria-checked") === "true";
         if (pg.classList.contains("onbPlaces")) { if (dir < 0) { pg.classList.remove("onbPlaces"); return true; } return false; }
