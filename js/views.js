@@ -432,7 +432,7 @@
         if (parents[i]) b.classList.toggle("open", parents[i] === group);
         else b.classList.toggle("inGroup", i !== cur && labels[i] === parents[cur]); // the parent stays lit while one of its sub pages is showing
       });
-      heads.forEach(function (h) { h.classList.toggle("inGroup", !!h._range && cur >= h._range[0] && cur <= h._range[1]); });
+      heads.forEach(function (h) { h.classList.toggle("inGroup", !!h._range && cur >= h._range[0] && cur <= h._range[1]); });      if (tabs && sec.classList.contains("ttNarrow") && btns[act]) { var bb = btns[act]; tabs.scrollTo({ left: Math.max(0, bb.offsetLeft - (tabs.clientWidth - bb.offsetWidth) / 2), behavior: animate ? "smooth" : "auto" }); }
     }
 
     // the scroll cue at the bottom centre: a mouse with a wheel that rolls; it goes away on the last page
@@ -471,6 +471,45 @@
     window.addEventListener("resize", function () { sizeNav(); markTab(false); });
     if (window.ResizeObserver) new ResizeObserver(function () { sizeNav(); }).observe(sec); // a view built while hidden has no label widths until it opens
 
+    // phone / tablet: each part's picture is laid out at a fixed design size and scaled down to the room left over, so the whole picture always fits above its words
+    function hiddenIn(e, root) { // hidden by its own opacity / visibility / display, between the element and the picture (the page itself fading does not count)
+      for (var n = e; n && n !== root; n = n.parentNode) { var c = getComputedStyle(n); if (c.display === "none" || c.visibility === "hidden" || parseFloat(c.opacity) < 0.05) return true; }
+      return false;
+    }
+    function fitStory(only) {
+      if (!(opts && opts.story)) return;
+      var narrow = sec.clientWidth > 0 && sec.clientWidth <= 1000; sec.classList.toggle("ttNarrow", narrow);
+      pgs.forEach(function (pg) {
+        if (only && pg !== only) return;
+        var ms = [].slice.call(pg.querySelectorAll(":scope > .pgMedia")), t = pg.querySelector(":scope > .pgText"); if (!ms.length) return;
+        if (!narrow) { ms.forEach(function (m) { ["--fit", "--fx", "--fy", "--dw", "--dh", "margin"].forEach(function (k) { m.style.removeProperty(k); }); }); return; }
+        var cs = getComputedStyle(pg), padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        var availW = pg.clientWidth - padX, availH = (pg.clientHeight - padY - (t ? t.offsetHeight : 0) - 18 * ms.length) / ms.length, info = [];
+        ms.forEach(function (m) {
+          m.style.removeProperty("margin"); m.style.setProperty("--fit", 1); m.style.setProperty("--fx", "0px"); m.style.setProperty("--fy", "0px"); m.style.setProperty("--dw", "1000px"); m.style.setProperty("--dh", "560px");
+          var r = m.getBoundingClientRect(), L = 1e9, T = 1e9, R = -1e9, B = -1e9, ex = r.width * 0.25, ey = r.height * 0.25;
+          m.querySelectorAll("*:not(svg *)").forEach(function (e) {
+            if (hiddenIn(e, m)) return;
+            if (e.children.length && !/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) && !(e.childNodes.length && [].some.call(e.childNodes, function (c) { return c.nodeType === 3 && c.textContent.trim(); }))) return; // only the things you can see, not the empty boxes around them
+            var b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2) return;
+            var cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2; if (cx < r.left - ex || cx > r.right + ex || cy < r.top - ey || cy > r.bottom + ey) return; // parked off to the side for another state
+            L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom);
+          });
+          if (L > R) { L = r.left; R = r.right; T = r.top; B = r.bottom; } // nothing measurable yet: fit the whole picture box
+          var bw = R - L, bh = B - T, k = Math.max(0.12, Math.min(availW / bw, availH / bh, 2));
+          m.style.setProperty("margin", ((k - 1) * 280).toFixed(1) + "px " + ((k - 1) * 500).toFixed(1) + "px", "important");
+          m.style.setProperty("--fit", k.toFixed(4)); info.push([bw, bh, k].map(function (v) { return Math.round(v * 100) / 100; }).join("x"));
+          m.style.setProperty("--fx", (((r.left + r.right) / 2 - (L + R) / 2) * k).toFixed(1) + "px"); m.style.setProperty("--fy", (((r.top + r.bottom) / 2 - (T + B) / 2) * k).toFixed(1) + "px");
+        });
+        pg.setAttribute("data-fit", info.join(" | ") + " avail " + Math.round(availW) + "x" + Math.round(availH));
+      });
+    }
+    sec._fitStory = fitStory;
+    fitStory(); setTimeout(function () { fitStory(); }, 400); setTimeout(function () { fitStory(); }, 1500);
+    setInterval(function () { if (sec.classList.contains("ttNarrow") && sec.getClientRects().length) fitStory(); }, 900); // pictures change as they play (toggles, lotties, steps), so the page on show is re-fitted about once a second
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitStory(); });
+    window.addEventListener("resize", function () { fitStory(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { fitStory(); }).observe(sec);
     function goTo(n) {
       if ((busy && !(opts && opts.story)) || n === cur || n < 0 || n >= pgs.length) return;
       busy = true;
@@ -489,7 +528,7 @@
       if (leaving && !reduce) setTimeout(function () { if (pgs[cur] !== leaving) { leaving.classList.remove("onbPlaces"); leaving.classList.remove("profCards"); } }, 900);
       sec.classList.toggle("onShot", !!pgs[n].querySelector(".hpShot, .ttPhone"));
       pageBg(n); // the blank phone steps aside on pages that have their own picture
-      markTab(true);
+      markTab(true); setTimeout(function () { fitStory(); }, 60);
       cueState();
     }
     var go = function (delta) { goTo(cur + delta); };
