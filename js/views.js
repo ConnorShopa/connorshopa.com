@@ -484,22 +484,29 @@
         var ms = [].slice.call(pg.querySelectorAll(":scope > .pgMedia")), t = pg.querySelector(":scope > .pgText"); if (!ms.length) return;
         if (!narrow) { ms.forEach(function (m) { ["--fit", "--fx", "--fy", "--dw", "--dh", "margin"].forEach(function (k) { m.style.removeProperty(k); }); }); return; }
         var cs = getComputedStyle(pg), padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-        var availW = pg.clientWidth - padX, availH = (pg.clientHeight - padY - (t ? t.offsetHeight : 0) - 18 * ms.length) / ms.length, info = [];
+        var availW = pg.clientWidth - padX, info = [], boxes = [];
+        ms.forEach(function (m) { m.style.removeProperty("margin"); m.style.setProperty("--fit", 1); m.style.setProperty("--fx", "0px"); m.style.setProperty("--fy", "0px"); m.style.setProperty("--dw", "1000px"); m.style.setProperty("--dh", "560px"); });
         ms.forEach(function (m) {
-          m.style.removeProperty("margin"); m.style.setProperty("--fit", 1); m.style.setProperty("--fx", "0px"); m.style.setProperty("--fy", "0px"); m.style.setProperty("--dw", "1000px"); m.style.setProperty("--dh", "560px");
-          var r = m.getBoundingClientRect(), L = 1e9, T = 1e9, R = -1e9, B = -1e9, ex = r.width * 0.25, ey = r.height * 0.25;
+          var r = m.getBoundingClientRect(), L = 1e9, T = 1e9, R = -1e9, B = -1e9, ex = r.width * 0.25, ey = r.height * 0.25, any = false;
           m.querySelectorAll("*:not(svg *)").forEach(function (e) {
             if (hiddenIn(e, m)) return;
-            if (e.children.length && !/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) && !(e.childNodes.length && [].some.call(e.childNodes, function (c) { return c.nodeType === 3 && c.textContent.trim(); }))) return; // only the things you can see, not the empty boxes around them
-            var b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2) return;
-            var cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2; if (cx < r.left - ex || cx > r.right + ex || cy < r.top - ey || cy > r.bottom + ey) return; // parked off to the side for another state
-            L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom);
+            var cs2 = getComputedStyle(e), boxy = (cs2.backgroundImage !== "none") || (cs2.backgroundColor !== "rgba(0, 0, 0, 0)" && cs2.backgroundColor !== "transparent") || parseFloat(cs2.borderTopWidth) > 0;
+            if (e.children.length && !boxy && !/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) && !(e.childNodes.length && [].some.call(e.childNodes, function (c) { return c.nodeType === 3 && c.textContent.trim(); }))) return; // only the things you can see, not the empty boxes around them
+            var bb = e.getBoundingClientRect(); if (bb.width < 2 || bb.height < 2) return;
+            var cx = (bb.left + bb.right) / 2, cy = (bb.top + bb.bottom) / 2; if (cx < r.left - ex || cx > r.right + ex || cy < r.top - ey || cy > r.bottom + ey) return; // parked off to the side for another state
+            any = true; L = Math.min(L, bb.left); T = Math.min(T, bb.top); R = Math.max(R, bb.right); B = Math.max(B, bb.bottom);
           });
-          if (L > R) { L = r.left; R = r.right; T = r.top; B = r.bottom; } // nothing measurable yet: fit the whole picture box
-          var bw = R - L, bh = B - T, k = Math.max(0.12, Math.min(availW / bw, availH / bh, 2));
+          boxes.push(any ? { m: m, r: r, L: L, T: T, R: R, B: B, bw: R - L, bh: B - T } : { m: m, r: r, empty: true });
+        });
+        var full = boxes.filter(function (x) { return !x.empty; }), sumH = full.reduce(function (a, x) { return a + x.bh; }, 0);
+        var availH = pg.clientHeight - padY - (t ? t.offsetHeight : 0) - 18 * (full.length + 1) - 24;
+        boxes.forEach(function (x) {
+          var m = x.m, k;
+          if (x.empty) { k = 0.02; m.style.setProperty("--fit", k); m.style.setProperty("margin", ((k - 1) * 280).toFixed(1) + "px " + ((k - 1) * 500).toFixed(1) + "px", "important"); return; }
+          k = Math.max(0.12, Math.min(availW / x.bw, availH / sumH, 2));
           m.style.setProperty("margin", ((k - 1) * 280).toFixed(1) + "px " + ((k - 1) * 500).toFixed(1) + "px", "important");
-          m.style.setProperty("--fit", k.toFixed(4)); info.push([bw, bh, k].map(function (v) { return Math.round(v * 100) / 100; }).join("x"));
-          m.style.setProperty("--fx", (((r.left + r.right) / 2 - (L + R) / 2) * k).toFixed(1) + "px"); m.style.setProperty("--fy", (((r.top + r.bottom) / 2 - (T + B) / 2) * k).toFixed(1) + "px");
+          m.style.setProperty("--fit", k.toFixed(4)); info.push([x.bw, x.bh, k].map(function (v) { return Math.round(v * 100) / 100; }).join("x"));
+          m.style.setProperty("--fx", (((x.r.left + x.r.right) / 2 - (x.L + x.R) / 2) * k).toFixed(1) + "px"); m.style.setProperty("--fy", (((x.r.top + x.r.bottom) / 2 - (x.T + x.B) / 2) * k).toFixed(1) + "px");
         });
         pg.setAttribute("data-fit", info.join(" | ") + " avail " + Math.round(availW) + "x" + Math.round(availH));
       });
