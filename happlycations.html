@@ -58,7 +58,7 @@
                 <ul class="landApps">
                     <li style="--ac:#0C1E44;--on:#fff"><button type="button" class="landApp" data-app="drawl"><span class="landTile"><i class="landRing" aria-hidden="true"></i><img src="assets/homeAssets/drawl_app_icon.svg" alt="" /></span><span class="landName drawl">drawl</span></button><span class="landDl soon hand" aria-disabled="true">Coming soon</span></li>
                     <li style="--ac:#2F4AA3;--on:#fff"><button type="button" class="landApp" data-app="sheep"><span class="landTile"><i class="landRing" aria-hidden="true"></i><img src="assets/homeAssets/sheep_app_icon.svg" alt="" /></span><span class="landName sheep">sheep</span></button><a class="landDl" href="https://apps.apple.com/us/app/sheep-counting-words/id6832144088" target="_blank" rel="noopener">Download</a></li>
-                    <li style="--ac:#DD8D32;--on:#1b1200"><button type="button" class="landApp" data-app="habbot"><span class="landTile"><i class="landRing" aria-hidden="true"></i><img src="assets/homeAssets/habbot_app_icon.svg" alt="" /></span><span class="landName habbot">habbot</span></button><a class="landDl" href="https://testflight.apple.com/join/Z8aRyzPf" target="_blank" rel="noopener">Download</a></li>
+                    <li style="--ac:#DD8D32;--on:#1b1200"><button type="button" class="landApp" data-app="habbot"><span class="landTile"><i class="landRing" aria-hidden="true"></i><img src="assets/homeAssets/habbot_app_icon.svg" alt="" /></span><span class="landName habbot">habbot</span></button><a class="landDl" href="https://apps.apple.com/ca/app/habbot/id6835545974" target="_blank" rel="noopener">Download</a></li>
                 </ul>
                 </nav>
                 <nav class="landTabs" aria-label="Pages">
@@ -110,7 +110,7 @@
                 <div class="happlyApps happlyCtaStack">
                     <div class="happlyCtaSet on" data-app="drawl"><div class="happlyCtas"><span class="happlyCtaWrap"><a class="happlyCta" href="#">Download drawl</a></span><a class="happlyCta2" href="#">Learn more</a></div></div>
                     <div class="happlyCtaSet" data-app="sheep"><div class="happlyCtas"><span class="happlyCtaWrap"><a class="happlyCta" href="https://apps.apple.com/us/app/sheep-counting-words/id6832144088" target="_blank" rel="noopener">Download sheep</a></span><a class="happlyCta2" href="#">Learn more</a></div></div>
-                    <div class="happlyCtaSet" data-app="habbot"><div class="happlyCtas"><span class="happlyCtaWrap"><a class="happlyCta" href="https://testflight.apple.com/join/Z8aRyzPf" target="_blank" rel="noopener">Download habbot</a></span><a class="happlyCta2" href="#">Learn more</a></div></div>
+                    <div class="happlyCtaSet" data-app="habbot"><div class="happlyCtas"><span class="happlyCtaWrap"><a class="happlyCta" href="https://apps.apple.com/ca/app/habbot/id6835545974" target="_blank" rel="noopener">Download habbot</a></span><a class="happlyCta2" href="#">Learn more</a></div></div>
                 </div>
             </div>
         </div>
@@ -312,7 +312,7 @@ function startOut(l, k, from) {
             landRow.addEventListener("focusout", function (e) { if (!e.relatedTarget || !landRow.contains(e.relatedTarget)) rowLeft(); });
             // an app's icon goes straight to the app (no nested page): Sheep to the App Store. Drawl isn't out yet, so it has no link
             // (add its link to STORE when it is)
-            var STORE = { sheep: "https://apps.apple.com/us/app/sheep-counting-words/id6832144088", habbot: "https://testflight.apple.com/join/Z8aRyzPf" };
+            var STORE = { sheep: "https://apps.apple.com/us/app/sheep-counting-words/id6832144088", habbot: "https://apps.apple.com/ca/app/habbot/id6835545974" };
             document.querySelectorAll(".landApp").forEach(function (b) {
                 if (!STORE[b.dataset.app]) b.style.cursor = "default";
                 b.addEventListener("click", function () {
