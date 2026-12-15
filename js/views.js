@@ -499,12 +499,12 @@
           boxes.push(any ? { m: m, r: r, L: L, T: T, R: R, B: B, bw: R - L, bh: B - T } : { m: m, r: r, empty: true });
         });
         var full = boxes.filter(function (x) { return !x.empty; }), sumH = full.reduce(function (a, x) { return a + x.bh; }, 0);
-        var availH = pg.clientHeight - padY - (t ? t.offsetHeight : 0) - 18 * (full.length + 1) - 24;
+        var availH = pg.clientHeight - padY - (t ? t.offsetHeight : 0) - 18 * (full.length + 3);
         boxes.forEach(function (x) {
           var m = x.m, k;
-          if (x.empty) { k = 0.02; m.style.setProperty("--fit", k); m.style.setProperty("margin", ((k - 1) * 280).toFixed(1) + "px " + ((k - 1) * 500).toFixed(1) + "px", "important"); return; }
+          if (x.empty) { k = 0.02; m.style.setProperty("--fit", k); m.style.setProperty("margin", "-280px -500px", "important"); return; }
           k = Math.max(0.12, Math.min(availW / x.bw, availH / sumH, 2));
-          m.style.setProperty("margin", ((k - 1) * 280).toFixed(1) + "px " + ((k - 1) * 500).toFixed(1) + "px", "important");
+          m.style.setProperty("margin", ((k * x.bh - 560) / 2).toFixed(1) + "px " + ((k * x.bw - 1000) / 2).toFixed(1) + "px", "important"); // the box hugs the picture
           m.style.setProperty("--fit", k.toFixed(4)); info.push([x.bw, x.bh, k].map(function (v) { return Math.round(v * 100) / 100; }).join("x"));
           m.style.setProperty("--fx", (((x.r.left + x.r.right) / 2 - (x.L + x.R) / 2) * k).toFixed(1) + "px"); m.style.setProperty("--fy", (((x.r.top + x.r.bottom) / 2 - (x.T + x.B) / 2) * k).toFixed(1) + "px");
         });

@@ -4490,7 +4490,7 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 #view-touchtunes.ttStory.ttNarrow .viewNav.prev { left: 14px !important; } #view-touchtunes.ttStory.ttNarrow .viewNav.next { right: 14px !important; }
 
 /* a page: picture on top, words under it, both centred in what is left under the menu */
-#view-touchtunes.ttStory.ttNarrow .pg.split { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 18px !important; padding: 148px 20px 56px !important; box-sizing: border-box !important; grid-template-columns: none !important; grid-template-rows: none !important; }
+#view-touchtunes.ttStory.ttNarrow .pg.split { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 18px !important; padding: 148px 16px 36px !important; box-sizing: border-box !important; grid-template-columns: none !important; grid-template-rows: none !important; }
 #view-touchtunes.ttStory.ttNarrow .pg.split > .pgMedia { order: 0 !important; flex: none !important; position: relative !important; left: auto !important; right: auto !important; top: auto !important; padding: 0 !important; max-width: none !important; width: var(--dw, 1000px) !important; height: var(--dh, 560px) !important; align-self: center !important; container-type: size; display: flex; justify-content: center; align-items: center; transform-origin: 50% 50%; translate: var(--fx, 0px) var(--fy, 0px) !important; zoom: 1 !important; scale: var(--fit, 1) !important; margin: calc((var(--fit, 1) - 1) * var(--dh, 560px) / 2) calc((var(--fit, 1) - 1) * var(--dw, 1000px) / 2) !important; }
 #view-touchtunes.ttStory.ttNarrow .pg.split > .pgText { order: 1 !important; flex: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 560px !important; min-height: 0 !important; align-self: center !important; align-items: center !important; text-align: center !important; }
 #view-touchtunes.ttStory.ttNarrow .pg.split .ttHead { font-size: 12px !important; line-height: 1.75 !important; text-align: center !important; }
@@ -4501,3 +4501,18 @@ html:has(#view-touchtunes.subOpen) .viewHead.floating { display: none !important
 #view-touchtunes.ttStory.ttNarrow .pg.split .ttLine.nw { white-space: normal !important; }
 #view-touchtunes.ttStory.ttNarrow .pg.split > .pgMedia .giftSec, #view-touchtunes.ttStory.ttNarrow .pg.split > .pgMedia { overflow: visible !important; }
 @media (min-width: 600px) { #view-touchtunes.ttStory.ttNarrow .pg.split .ttHead { font-size: 14px !important; } }
+
+/* the layout the person drew: menu under the header, picture centred in the middle, text at the bottom, 16px at the sides */
+#view-touchtunes.ttStory.ttNarrow .pg.split::before, #view-touchtunes.ttStory.ttNarrow .pg.split::after { content: ""; flex: 1 1 0; min-height: 0; }
+#view-touchtunes.ttStory.ttNarrow .pg.split::before { order: -1; }
+#view-touchtunes.ttStory.ttNarrow .pg.split::after { order: 1; }
+#view-touchtunes.ttStory.ttNarrow .pg.split > .pgText { order: 2 !important; }
+@media (max-width: 600px) {
+  body:has(#view-touchtunes.ttNarrow) .viewHead.floating { top: 99px !important; left: 16px !important; padding: 0 !important; }
+  body:has(#view-touchtunes.ttNarrow) .viewHead.floating .viewLogo { height: 16px !important; width: auto !important; }
+  body:has(#view-touchtunes.ttNarrow) .viewHead.floating .viewWordmark { height: 10px !important; width: auto !important; }
+  #view-touchtunes.ttStory.ttNarrow .ttNavWrap { top: -6px !important; height: 44px !important; }
+  #view-touchtunes.ttStory.ttNarrow .ttStoryMenu { height: 44px !important; align-items: center !important; }
+  #view-touchtunes.ttStory.ttNarrow .ttTab { height: 28px !important; }
+  #view-touchtunes.ttStory.ttNarrow .pg.split { padding: 130px 16px 36px !important; }
+}
